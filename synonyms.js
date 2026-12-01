@@ -3302,6 +3302,456 @@
       { w: 'channel', zh: '水道（沟渠/海峡）', scene: '雨一大，路边排水沟就漫出来，把整条小路都泡了。', tone: '中性，地理与工程都用。', col: 'a drainage channel / a narrow channel between two islands', en: 'Rainwater runs down a narrow channel beside the path.', cn: '雨水沿着小路旁的窄沟流走。' },
       { w: 'crest', zh: '山脊（坡顶）', scene: '爬到坡顶回头一看，山那边居然还藏着一片湖。', tone: '中性，地理与徒步语境。', col: 'reach the crest of the hill / walk along the crest', en: 'We reached the crest of the hill before dark.', cn: '我们在天黑前爬到了坡顶。' }
     ]},
+    { line: '马是统称，母马说的是性别，矮种马说的是个头，纯血马说的是血统和赛场上那种马。', items: [
+      { w: 'horse', zh: '马', scene: '田边围栏里最常见的那种大牲口，你骑它、让它拉车，或者只是路过看一眼。', tone: '中性，最普通的说法，任何场合都能用', col: 'ride a horse, horse riding', en: 'The horse stood quietly by the gate while the vet checked its leg.', cn: '兽医检查马腿的时候，那匹马安静地站在门边。' },
+      { w: 'mare', zh: '母马', scene: '牧场里一直跟着小马驹走的那匹成年马，性别这个词里就说清了。', tone: '中性偏专业，牧业和兽医的场合更常用', col: 'a brood mare, a mare in foal', en: 'The mare kept close to her foal all afternoon.', cn: '那匹母马整个下午都守在小马驹身边。' },
+      { w: 'pony', zh: '矮种马；小马', scene: '给孩子骑的那种小个子马，背只到大人腰那么高，脾气也稳。', tone: '中性，口语里就是“小马”', col: 'a pony ride, pony trekking', en: 'The children took turns on a grey pony at the farm.', cn: '孩子们在农场轮流骑一匹灰色小马。' },
+      { w: 'thoroughbred', zh: '纯血马；良种马', scene: '赛马场上那种身材细长、跑得极快的马，血统有正式登记。', tone: '偏专业，赛马和育种的语境', col: 'a thoroughbred racehorse, thoroughbred stock', en: 'That thoroughbred won three races before it turned four.', cn: '那匹纯血马四岁前就赢了三场比赛。' }
+    ]},
+    { line: '牛在英语里分得很细：ox 是干活的阉牛，buffalo 是水牛，bull 是公牛，cow 是母牛。', items: [
+      { w: 'ox', zh: '阉牛；役牛', scene: '套着犁在田里慢慢走的那种壮牛，专门用来干农活，性情温顺。', tone: '偏书面，也用在“力大如牛”的说法里', col: 'a team of oxen, as strong as an ox', en: 'An ox pulled the wooden plough across the wet field.', cn: '一头役牛拉着木犁走过湿漉漉的田地。' },
+      { w: 'buffalo', zh: '水牛；野牛', scene: '泡在泥水里、角又宽又弯的那种牛，亚洲农田和非洲草原都能见到。', tone: '中性，地理和动物话题里出现', col: 'a water buffalo, a buffalo herd', en: 'A buffalo stood half in the mud to keep itself cool.', cn: '一头水牛半站在泥里给自己降温。' },
+      { w: 'bull', zh: '公牛', scene: '牧场里脾气最冲、脖子上肌肉鼓起的那一头，见人靠近就想顶。', tone: '中性，也用来比喻莽撞的人', col: 'a bull elephant, take the bull by the horns', en: 'The bull lowered its head and refused to move from the track.', cn: '那头公牛低下头，不肯离开小道。' },
+      { w: 'cow', zh: '母牛；奶牛', scene: '每天早上排队进挤奶棚的那一群，口语里也泛指整头牛。', tone: '偏口语，日常最常用', col: 'milk a cow, dairy cows', en: 'Each cow walks into the shed twice a day to be milked.', cn: '每头奶牛每天进两次棚去挤奶。' }
+    ]},
+    { line: '羚羊和瞪羚都是草原上跑得极快的食草动物，deer 是温带的鹿，reindeer 是北极圈里拉雪橇的驯鹿。', items: [
+      { w: 'antelope', zh: '羚羊', scene: '草原上一群细腿动物成片移动，常和斑马混在一起吃草。', tone: '中性，野生动物纪录片和旅游话题', col: 'a herd of antelope, antelope horn', en: 'A herd of antelope crossed the track just ahead of the truck.', cn: '一群羚羊就在卡车前面穿过了土路。' },
+      { w: 'gazelle', zh: '瞪羚', scene: '比羚羊更小更轻，受惊时整群一起弹跳着跑开，像被弹出去一样。', tone: '偏书面，多出现在非洲草原的描述里', col: 'a graceful gazelle, gazelle leap', en: 'The gazelle leapt over the low bush without slowing down.', cn: '那只瞪羚没减速就跃过了矮树丛。' },
+      { w: 'deer', zh: '鹿', scene: '天刚亮时林边出来吃草的那种，公鹿带角，听到一点声音就竖起耳朵。', tone: '中性，英国乡村和打猎话题里很常见', col: 'a deer park, deer stalk', en: 'A deer stopped at the edge of the wood and looked up.', cn: '一只鹿在林子边缘停下，抬起头来看。' },
+      { w: 'reindeer', zh: '驯鹿', scene: '雪地里成群走动、被当地人用来拉雪橇的那种鹿，北欧和北极圈才有。', tone: '中性，地理和节庆话题', col: 'reindeer herding, a reindeer sled', en: 'The reindeer moved slowly across the frozen ground in search of moss.', cn: '驯鹿在冻土上慢慢走动，寻找苔藓。' }
+    ]},
+    { line: '讲体型最大的几种动物：长颈鹿看脖子，大象看鼻子，犀牛看角，河马看它一天泡在水里的样子。', items: [
+      { w: 'giraffe', zh: '长颈鹿', scene: '树顶的叶子只有它够得着，低头喝水时前腿得先分开站。', tone: '中性，动物园和草原话题', col: 'a tall giraffe, a herd of giraffes', en: 'The giraffe reached into the acacia without bending its knees.', cn: '长颈鹿没弯膝盖就够到了金合欢的树冠。' },
+      { w: 'elephant', zh: '大象', scene: '用鼻子卷起树枝、耳朵慢慢扇风的那种巨兽，走路几乎没有声音。', tone: '中性', col: 'a herd of elephants, elephant tusk', en: 'Using its trunk, the elephant sprayed dust over its back.', cn: '大象用鼻子把尘土喷到背上。' },
+      { w: 'rhinoceros', zh: '犀牛', scene: '皮厚、鼻子上长一只或两只角，冲过来时先把头低下去的那种。', tone: '偏书面，口语里常缩成 rhino', col: 'a white rhinoceros, rhino horn', en: 'A rhinoceros stood in the shade and barely moved.', cn: '一头犀牛站在阴凉里，几乎不动。' },
+      { w: 'hippopotamus', zh: '河马', scene: '白天大半身子泡在河里只露背和耳朵，天一黑才上岸吃草。', tone: '偏书面，口语常说 hippo', col: 'a hippopotamus pool, a hippo hide', en: 'Beside the boat, a hippopotamus surfaced and blew out a long breath.', cn: '船边一头河马浮出水面，长长地喷了一口气。' }
+    ]},
+    { line: 'cat 是家里的猫，puma 是美洲那种独来独往的大猫，leopard 是豹，wildcat 是真正的野生猫科小兽。', items: [
+      { w: 'cat', zh: '猫', scene: '沙发上团成一团、一听见开罐头声就过来的那只家猫。', tone: '中性，最普通的说法', col: 'a pet cat, let the cat out of the bag', en: 'The cat sat on the windowsill and watched the birds.', cn: '猫坐在窗台上看着鸟。' },
+      { w: 'puma', zh: '美洲狮', scene: '北美山地里独来独往的一只大猫，毛色单一，尾巴很长。', tone: '中性，野生动物话题里出现', col: 'a puma track, puma habitat', en: 'A puma left tracks in the mud beside the pines.', cn: '一只美洲狮在松林旁的泥地上留下了脚印。' },
+      { w: 'leopard', zh: '豹；花豹', scene: '身上有黑色圆斑、习惯把猎物拖到树上再吃的那种大猫。', tone: '中性，也用在“本性难移”的谚语里', col: 'leopard spots, a snow leopard', en: 'The leopard carried its kill up into the branches.', cn: '那只豹把猎物拖上了树枝。' },
+      { w: 'wildcat', zh: '野猫；野生的猫', scene: '住在荒地或林子边、见人就跑的那种猫，不是家猫走丢的。', tone: '中性，也比喻冒险的、没有获批的（如罢工）', col: 'a wildcat strike, the wildcat population', en: 'A wildcat slipped out of the hedge and was gone before dawn.', cn: '一只野猫从树篱里溜出来，天亮前就不见了。' }
+    ]},
+    { line: '水里的 otter、狡猾的 fox、树上藏坚果的 squirrel，还有被人牵着钻洞的 ferret，都是小型哺乳动物。', items: [
+      { w: 'otter', zh: '水獭', scene: '河边滑进水里、仰面浮着用石头敲贝壳的那一只。', tone: '中性，自然类话题', col: 'a sea otter, otter holt', en: 'The otter rolled onto its back and cracked a shell on a stone.', cn: '水獭翻过身，用石头敲开了一只贝壳。' },
+      { w: 'fox', zh: '狐狸', scene: '天快黑时从篱笆边溜过去，尾巴拖着，回头看你一眼就没了。', tone: '中性，也常带“狡猾”的意味', col: 'a red fox, fox hunt', en: 'A fox slipped along the hedge and vanished behind the barn.', cn: '一只狐狸沿着树篱溜过去，消失在谷仓后面。' },
+      { w: 'squirrel', zh: '松鼠', scene: '在树枝间窜来窜去，秋天忙着把坚果一颗颗埋进草地里。', tone: '中性，公园和树林场景很常见', col: 'a red squirrel, squirrel away', en: 'The squirrel buried an acorn under the bench and dashed away.', cn: '松鼠把一颗橡子埋到长椅下面，窜走了。' },
+      { w: 'ferret', zh: '雪貂；用雪貂捕猎', scene: '身子细长、被人牵着钻进兔子洞，把兔子赶出来。', tone: '中性，英国乡村和宠物话题', col: 'a pet ferret, ferret out', en: 'Down the hole went the ferret, and the rabbit bolted out.', cn: '雪貂钻进洞里，兔子窜了出来。' }
+    ]},
+    { line: '这四种都算啮齿类：dormouse 小得能睡进鸟巢，beaver 会筑坝，marmot 住高山，chinchilla 的毛被拿去做衣服。', items: [
+      { w: 'dormouse', zh: '睡鼠', scene: '整个冬天蜷成一团睡过去，身子只有几厘米长的小老鼠。', tone: '偏书面，童话和自然读物里出现', col: 'a hibernating dormouse, dormouse nest', en: 'A dormouse curled up in the hollow of the old tree.', cn: '一只睡鼠蜷在老树的树洞里。' },
+      { w: 'beaver', zh: '河狸', scene: '用树枝和泥在溪里垒出一道坝，把水面一点点抬高。', tone: '中性，生态话题常见', col: 'a beaver dam, beaver lodge', en: 'The beaver dragged a branch into the stream and wedged it in place.', cn: '河狸把一根树枝拖进溪里，卡在位置上。' },
+      { w: 'marmot', zh: '旱獭；土拨鼠', scene: '高山草坡上站着放哨的那种胖胖的鼠，有人靠近就吹一声。', tone: '中性，山地生态话题', col: 'an alpine marmot, marmot burrow', en: 'A marmot stood upright by its burrow and whistled.', cn: '一只旱獭在洞口直立起来，吹了一声口哨。' },
+      { w: 'chinchilla', zh: '绒鼠；龙猫', scene: '毛又密又软、耳朵很大，野生的住在南美干燥的山岩间。', tone: '中性，宠物和皮毛贸易话题', col: 'a chinchilla coat, chinchilla fur', en: 'The chinchilla sat still while the keeper cleaned the cage.', cn: '管理员清理笼子的时候，那只绒鼠一动不动地坐着。' }
+    ]},
+    { line: '猴子多半有长尾巴，黑猩猩会用工具，大猩猩体型最大，红毛猩猩只住在东南亚的雨林里。', items: [
+      { w: 'monkey', zh: '猴子', scene: '树上荡来荡去、手快爱抢东西的那种，多半拖着一条长尾巴。', tone: '中性，最泛的说法', col: 'a pet monkey, monkey business', en: 'The monkey swung from branch to branch and grabbed a banana.', cn: '猴子在树枝间荡来荡去，抓了一根香蕉。' },
+      { w: 'chimpanzee', zh: '黑猩猩', scene: '会拿草棍钓白蚁、会学人做手势的猿，基因上和人类最接近。', tone: '偏书面，研究和纪录片语境', col: 'a chimpanzee troop, chimpanzee behaviour', en: 'A chimpanzee stripped a twig and fished for termites.', cn: '一只黑猩猩把细枝剥光，伸进洞里钓白蚁。' },
+      { w: 'gorilla', zh: '大猩猩', scene: '体型最大、背上一片银灰的那只，坐在地上慢吞吞地嚼树叶。', tone: '中性，保护区话题', col: 'a silverback gorilla, mountain gorilla', en: 'The gorilla sat in the clearing and ate leaves without hurry.', cn: '大猩猩坐在林间空地上，不慌不忙地吃叶子。' },
+      { w: 'orangutan', zh: '红毛猩猩', scene: '一身红棕色长毛，雨林里用长臂挂在树上慢慢挪动。', tone: '偏书面，只出现在东南亚雨林话题里', col: 'an orphaned orangutan, orangutan habitat', en: 'High in the canopy, the orangutan built a nest of leaves.', cn: '高高的树冠上，红毛猩猩用树叶铺了一个巢。' }
+    ]},
+    { line: '专吃蚂蚁的 anteater、只啃桉树叶的 koala、天黑才飞出来的 bat，还有长着两根长牙的 walrus。', items: [
+      { w: 'anteater', zh: '食蚁兽', scene: '嘴细长、舌头又黏又长，蹲在蚁丘旁边一下一下地舔。', tone: '中性，动物介绍里出现', col: 'a giant anteater, anteater snout', en: 'The anteater pushed its long snout into the mound and waited.', cn: '食蚁兽把长鼻子探进蚁丘，等着。' },
+      { w: 'koala', zh: '考拉；树袋熊', scene: '抱着桉树干睡掉大半天，醒着也只是慢慢嚼叶子。', tone: '中性，澳洲话题里的常客', col: 'a koala colony, koala habitat', en: 'A koala held the trunk with both arms and slept on.', cn: '一只考拉用两条前臂抱着树干，继续睡。' },
+      { w: 'bat', zh: '蝙蝠', scene: '天黑以后从屋檐下飞出来，忽高忽低，靠回声摸清路线。', tone: '中性，也指棒球或板球的球棒', col: 'a fruit bat, bat echolocation', en: 'A bat flew out from under the roof and circled the lamp.', cn: '一只蝙蝠从屋檐下飞出来，绕着灯打转。' },
+      { w: 'walrus', zh: '海象', scene: '北极的海冰上趴着一大群，嘴边垂下两根长牙。', tone: '中性，极地话题', col: 'a walrus tusk, a walrus herd', en: 'The walrus hauled itself onto the ice and lay still.', cn: '那头海象把自己拖上冰面，静静趴着。' }
+    ]},
+    { line: 'amphibian 是两栖动物，aquatic 是“水生的”这个形容词，invertebrate 没有脊椎，vertebrate 有脊椎。', items: [
+      { w: 'amphibian', zh: '两栖动物', scene: '青蛙、蝾螈这一类，小时候在水里用鳃呼吸，长大上岸改用肺。', tone: '偏专业，生物课和讲座用语', col: 'an amphibian species, amphibian decline', en: 'Frogs are amphibians that begin life in water.', cn: '青蛙是生命从水里开始的两栖动物。' },
+      { w: 'aquatic', zh: '水生的；水中的', scene: '描述一种植物或动物一辈子都离不开水的那个形容词。', tone: '偏书面，标签和术语里常见', col: 'aquatic life, aquatic insects', en: 'Aquatic insects spend their larval stage under the surface.', cn: '水生昆虫的幼虫阶段在水面以下度过。' },
+      { w: 'invertebrate', zh: '无脊椎动物', scene: '蚯蚓、蜗牛、昆虫这一类，身体里没有那一根脊骨。', tone: '偏专业，分类学用词', col: 'an invertebrate species, marine invertebrates', en: 'Earthworms are invertebrates that live in the soil.', cn: '蚯蚓是生活在土壤里的无脊椎动物。' },
+      { w: 'vertebrate', zh: '脊椎动物', scene: '鱼、鸟、哺乳动物这一类，背上都有一条脊骨。', tone: '偏专业，讲座和教材里', col: 'a vertebrate skeleton, vertebrate evolution', en: 'Every vertebrate has a backbone of some kind.', cn: '每一种脊椎动物都有某种形式的脊骨。' }
+    ]},
+    { line: 'cold-blooded animal 的体温跟着环境走，warm-blooded animal 自己产热，spineless 是没有脊骨，mollusk 是软体动物。', items: [
+      { w: 'cold-blooded animal', zh: '冷血动物；变温动物', scene: '蜥蜴一早趴在石头上晒太阳，体温随着天气一点点升上来。', tone: '偏专业，也常被借来形容人冷淡', col: 'cold-blooded creatures, a cold-blooded killer', en: 'A cold-blooded animal such as a lizard needs the sun to warm up.', cn: '像蜥蜴这样的冷血动物要靠太阳来加温。' },
+      { w: 'warm-blooded animal', zh: '温血动物；恒温动物', scene: '不管外面多冷，体温总稳在同一个数字附近的那些动物。', tone: '偏专业，讲座里拿来对比用', col: 'warm-blooded creatures, warm-blooded animals', en: 'Birds and mammals are warm-blooded animals that make their own heat.', cn: '鸟和哺乳动物是温血动物，自己产生热量。' },
+      { w: 'spineless', zh: '没有脊椎的；懦弱的', scene: '说动物时指身体里没有脊骨，说人时指遇事不敢站出来。', tone: '中性偏贬，用在人身上带批评', col: 'a spineless creature, a spineless reply', en: 'The spineless creature folded itself flat under the stone.', cn: '那种没有脊骨的生物把自己压平，藏在石头下面。' },
+      { w: 'mollusk', zh: '软体动物', scene: '蜗牛、牡蛎、章鱼这一类，身体很软，多数还背着壳。', tone: '偏专业，海洋生物话题', col: 'a marine mollusk, mollusk shell', en: 'An oyster is a mollusk that builds its own shell.', cn: '牡蛎是一种会自己造壳的软体动物。' }
+    ]},
+    { line: 'carnivore 和 herbivore 是名词，指吃哪一类东西的动物；carnivorous 和 herbivorous 是形容词，用来描述它们。', items: [
+      { w: 'carnivore', zh: '食肉动物', scene: '名单上把只吃肉的动物归成一类，狮子和狼都在这栏里。', tone: '偏专业，也用来开玩笑说只吃肉的人', col: 'a top carnivore, a carnivore diet', en: 'A carnivore such as a wolf hunts for its food.', cn: '像狼这样的食肉动物靠捕猎得到食物。' },
+      { w: 'herbivore', zh: '食草动物', scene: '一天到晚低头啃草、牙齿被磨得很平的那一类。', tone: '偏专业，生态讲座常用', col: 'a large herbivore, herbivore population', en: 'Deer are herbivores that spend most of the day eating plants.', cn: '鹿是食草动物，一天大部分时间都在吃植物。' },
+      { w: 'carnivorous', zh: '食肉的', scene: '放在动物名前当形容词，说明它靠吃肉活着。', tone: '偏书面，教材和标签里', col: 'carnivorous plants, a carnivorous diet', en: 'Carnivorous plants trap insects because the soil gives them little nitrogen.', cn: '食肉植物捕食昆虫，因为土壤给它们的氮太少。' },
+      { w: 'herbivorous', zh: '食草的', scene: '同样是形容词，说明它只吃植物、不捕猎。', tone: '偏书面，多用于分类描述', col: 'herbivorous dinosaurs, herbivorous mammals', en: 'Herbivorous dinosaurs stripped leaves from tall trees.', cn: '食草恐龙把高树上的叶子啃光。' }
+    ]},
+    { line: 'omnivorous 是“什么都吃”，predatory 是“靠捕食的、掠夺性的”，primate 是分类学上的灵长类，beast 是带情绪说的野兽。', items: [
+      { w: 'omnivorous', zh: '杂食的', scene: '既吃果子也吃虫子和小动物，菜单很杂的那种动物。', tone: '偏书面，也常比喻什么都看的人', col: 'an omnivorous diet, an omnivorous reader', en: 'Pigs are omnivorous and will eat almost anything they find.', cn: '猪是杂食的，找到的东西几乎什么都吃。' },
+      { w: 'predatory', zh: '捕食的；掠夺性的', scene: '说动物时是盯着猎物下手，说生意时是压价抢人那种。', tone: '中性偏贬，商业语境里明显带批评', col: 'predatory animals, predatory pricing', en: 'Predatory birds circle above the field before they drop.', cn: '捕食性的鸟在田野上方盘旋，然后俯冲下来。' },
+      { w: 'primate', zh: '灵长类动物', scene: '分类学上的一个大类，猴子、猿和人都算在里面。', tone: '偏专业，讲座和教材用词', col: 'primate species, primate behaviour', en: 'The primate has forward-facing eyes that help it judge distance.', cn: '灵长类动物有朝前的双眼，帮它判断距离。' },
+      { w: 'beast', zh: '野兽', scene: '说大型、凶猛、让人害怕的动物，语气里带着一点情绪。', tone: '偏文学、偏口语，带感情色彩', col: 'a wild beast, beast of burden', en: 'The beast came out of the trees and stood in the road.', cn: '那头野兽从树林里出来，站在路中间。' }
+    ]},
+    { line: 'animal adaptation 是动物熬过环境的本事，animal cognition 是它们怎么想，rear 是把幼崽养大，cross breed 是让两个品种交配。', items: [
+      { w: 'animal adaptation', zh: '动物适应（性）', scene: '讲动物怎么熬过寒冷、干旱或天敌的那一套身体和行为变化。', tone: '偏专业，讲座里的标题词', col: 'a study of animal adaptation, animal adaptation to cold', en: 'Animal adaptation to desert heat includes resting during the day.', cn: '动物对沙漠高温的适应包括白天休息。' },
+      { w: 'animal cognition', zh: '动物认知', scene: '研究动物怎么记路、怎么用工具、怎么判断数量的一门学问。', tone: '偏专业，学术讲座用词', col: 'research into animal cognition, animal cognition tests', en: 'Animal cognition research asks whether birds can count.', cn: '动物认知研究在问鸟到底会不会数数。' },
+      { w: 'rear', zh: '饲养；抚养', scene: '把幼崽从刚出生养到能自己活下去，农场里也指养牲畜。', tone: '偏书面，农业和动物话题', col: 'rear cattle, rear young', en: 'The centre rears orphaned cubs until they can hunt.', cn: '这个中心把失去母兽的幼崽养到能自己捕猎。' },
+      { w: 'cross breed', zh: '杂交；使杂交', scene: '把两个品种配在一起，想得到兼有两边优点的后代。', tone: '中性，农业和园艺话题', col: 'cross breed two varieties, cross breed for hardiness', en: 'Growers cross breed the two lines to get a tougher plant.', cn: '种植者把这两个品系杂交，想得到更强壮的植株。' }
+    ]},
+    { line: '按长在哪儿分：evergreen plant 冬天不落叶，marsh plant 泡在沼泽里，aquatic plant 长在水下，tundra plant 在冻土上贴地长。', items: [
+      { w: 'evergreen plant', zh: '常绿植物', scene: '冬天别的树都光秃秃了，它还挂着一身叶子站在那里。', tone: '中性，园艺和地理话题', col: 'an evergreen plant in the border, evergreen shrubs', en: 'An evergreen plant keeps its leaves through the coldest months.', cn: '常绿植物在最冷的几个月里也留着叶子。' },
+      { w: 'marsh plant', zh: '沼泽植物', scene: '根泡在又软又缺氧的泥里，茎里长着一条条通气的小管。', tone: '偏书面，生态类讲座', col: 'a marsh plant community, marsh plants along the bank', en: 'Along the bank, a marsh plant such as a reed stands in shallow water all year.', cn: '岸边，像芦苇这样的沼泽植物一年到头站在浅水里。' },
+      { w: 'aquatic plant', zh: '水生植物', scene: '整株沉在水面下，或者叶子浮在水上，根扎在河底的泥里。', tone: '偏书面，池塘和河流话题', col: 'an aquatic plant in the pond, aquatic plant growth', en: 'An aquatic plant in the pond slowly filters the water around it.', cn: '池塘里的水生植物慢慢过滤着周围的水。' },
+      { w: 'tundra plant', zh: '苔原植物', scene: '长在北极圈附近，贴地皮长得很矮，一年只绿两三个月。', tone: '偏专业，极地生态话题', col: 'a low tundra plant, tundra plant cover', en: 'A tundra plant grows close to the ground to escape the wind.', cn: '苔原植物贴着地面生长，以避开大风。' }
+    ]},
+    { line: 'conservatory 是玻璃花房，plantation 是整片山种一种作物，aquaculture 是养鱼虾，commercially grow 是当生意来种。', items: [
+      { w: 'conservatory', zh: '温室；玻璃花房', scene: '一栋全玻璃的房子，里面很暖，种着怕冷的花；音乐话题里它指音乐学院。', tone: '中性，两个意思都常见，要看上下文', col: 'a glass conservatory, at the conservatory', en: 'The conservatory stays warm enough for oranges all winter.', cn: '这间玻璃温室整个冬天都暖得能种橘子。' },
+      { w: 'plantation', zh: '种植园', scene: '一整片山坡都种同一种作物，茶树或橡胶树一排排铺过去。', tone: '中性，历史话题里常和殖民、奴隶制一起出现', col: 'a tea plantation, plantation workers', en: 'The plantation covers the whole hillside with tea bushes.', cn: '这片种植园用茶树铺满了整个山坡。' },
+      { w: 'aquaculture', zh: '水产养殖', scene: '在海边或池塘里围出一块水面，把鱼虾养到能上市。', tone: '偏专业，渔业和食品话题', col: 'salmon aquaculture, an aquaculture farm', en: 'Aquaculture now supplies more fish than wild catches do.', cn: '如今水产养殖提供的鱼比野生捕捞还多。' },
+      { w: 'commercially grow', zh: '商业种植；作为商品栽培', scene: '不是为了自家吃，而是成规模种出来卖到市场上。', tone: '偏书面，农业报道里用', col: 'commercially grow for export, commercially grown crops', en: 'Farmers commercially grow these flowers for the winter market.', cn: '农民为了冬季市场商业种植这些花。' }
+    ]},
+    { line: 'broadleaf 说的是叶子宽，fern 是蕨类，chlorophyll 是让叶子发绿的叶绿素，botanical 是“植物学的”。', items: [
+      { w: 'broadleaf', zh: '阔叶的；阔叶树', scene: '叶子宽而平，秋天会变色落下，和针叶树对着说。', tone: '偏专业，林业和园林用词', col: 'broadleaf woodland, broadleaf trees', en: 'Broadleaf woodland turns brown earlier than the pines.', cn: '阔叶林比松林更早变黄。' },
+      { w: 'fern', zh: '蕨类植物', scene: '林下阴湿处一丛一丛，叶子像羽毛，不开花也不结种子。', tone: '中性，园艺和自然话题', col: 'a fern frond, ferns in the shade', en: 'A fern opened its first frond beside the path.', cn: '一株蕨在小路旁展开了第一片叶子。' },
+      { w: 'chlorophyll', zh: '叶绿素', scene: '让叶子发绿、把阳光变成养分的那种色素。', tone: '偏专业，生物课用词', col: 'chlorophyll absorbs light, a chlorophyll test', en: 'Chlorophyll gives the leaf its green colour and captures light.', cn: '叶绿素给叶子绿色，并把光捕捉下来。' },
+      { w: 'botanical', zh: '植物学的；植物的', scene: '写在园子或说明牌前面，表示这里专门收集植物品种。', tone: '偏书面，正式名称里常见', col: 'a botanical garden, botanical name', en: 'The botanical garden keeps a record of every species it grows.', cn: '这座植物园为它种的每一个物种都留了记录。' }
+    ]},
+    { line: 'root 是扎进土里的根，sucker 是从根上冒出的新枝，spring up 是忽然长出来，parent plant 是剪插条的那株母株。', items: [
+      { w: 'root', zh: '根；生根', scene: '往下扎进土里吸水吸肥的那一部分，也可能从一根枝条上长出来。', tone: '中性，最普通的说法', col: 'a deep root, take root', en: 'The root of the cutting reached the water within a week.', cn: '插条的根一周之内就伸到了水里。' },
+      { w: 'sucker', zh: '根出条；萌蘖', scene: '从母株的根上直接冒出来的一根新枝，要分开才好独立长。', tone: '偏园艺专业，日常里也说吸盘', col: 'remove a sucker, root sucker', en: 'A sucker grew from the root and stole strength from the tree.', cn: '一根萌蘖从根上长出来，抢走了树的养分。' },
+      { w: 'spring up', zh: '迅速长出；涌现', scene: '下过一场雨，没过几天地里忽然冒出绿油油的一片。', tone: '中性，书面和口语都能用', col: 'spring up overnight, spring up in the garden', en: 'New shoots spring up a few days after the first rain.', cn: '第一场雨过后几天，新芽就冒了出来。' },
+      { w: 'parent plant', zh: '母株；亲本植株', scene: '剪插条、取种子时对着的那一株，后代都从它身上来。', tone: '偏园艺专业，繁殖话题用', col: 'a cutting from the parent plant, parent plant stock', en: 'Take the cutting from the parent plant in the early morning.', cn: '清早从母株上剪下插条。' }
+    ]},
+    { line: 'specimen 是收起来供研究的标本，antibody 是身体对抗病菌的抗体，carbohydrate 是碳水化合物，one-celled 是“单细胞的”。', items: [
+      { w: 'specimen', zh: '标本；样本', scene: '装在玻璃瓶里或夹在纸板上，贴好标签让人研究的那一件。', tone: '偏专业，实验室和博物馆用词', col: 'a leaf specimen, a blood specimen', en: 'Each specimen was labelled with the place and date of collection.', cn: '每份标本都标了采集的地点和日期。' },
+      { w: 'antibody', zh: '抗体', scene: '身体遇到病菌后自己造出来的东西，专门去认那种病菌。', tone: '偏专业，医学和生物话题', col: 'produce antibodies, antibody levels', en: 'The body makes an antibody for each new infection it meets.', cn: '身体每遇到一种新感染，就为它造出相应的抗体。' },
+      { w: 'carbohydrate', zh: '碳水化合物', scene: '米饭、面包、土豆里最多的那一类养分，给身体供能。', tone: '偏专业，营养标签和讲座里', col: 'a source of carbohydrate, refined carbohydrates', en: 'Rice is the main carbohydrate in many daily diets.', cn: '米饭是许多日常饮食里主要的碳水化合物。' },
+      { w: 'one-celled', zh: '单细胞的', scene: '整个身体只有一个细胞，肉眼看不见，要靠显微镜才看清。', tone: '偏专业，生物课用词', col: 'a one-celled organism, one-celled algae', en: 'A one-celled organism can still move and feed itself.', cn: '单细胞生物也一样能移动、能进食。' }
+    ]},
+    { line: '四个词都跟定位有关：latitude 是南北方向的纬度，longitude 是东西方向的经度，hemisphere 是赤道分出来的半个地球，horizon 是眼睛看到的天与地相接的那条线。', items: [
+      { w: 'latitude', zh: '纬度', scene: '中文：听人报出某座城市的纬度，好知道它离赤道有多远。', tone: '中文：地理课与地图说明里的中性术语，日常口语很少单独说。', col: 'at a latitude of forty degrees north', en: 'The town sits at a latitude of forty degrees north, so winters are long.', cn: '这座小镇位于北纬四十度，所以冬季漫长。' },
+      { w: 'longitude', zh: '经度', scene: '中文：航海图上每个港口都标着经度，用来算时差。', tone: '中文：总与 latitude 成对出现，正式而中性。', col: 'measure longitude from the prime meridian', en: 'Sailors measured longitude by comparing clocks on board.', cn: '水手们靠比对船上的时钟来测经度。' },
+      { w: 'hemisphere', zh: '半球', scene: '中文：老师说澳大利亚在南半球，所以十二月正是夏天。', tone: '中文：地理与常识讨论都用，常带 north 或 south 修饰。', col: 'in the southern hemisphere', en: 'In the southern hemisphere, December falls in the middle of summer.', cn: '在南半球，十二月正是盛夏。' },
+      { w: 'horizon', zh: '地平线', scene: '中文：站在海边看太阳一点点落到那条线上。', tone: '中文：写景时用，也能比喻眼界，中性偏书面。', col: 'the sun sank below the horizon', en: 'The sun sank below the horizon just as the ferry left the harbour.', cn: '渡轮刚离港，太阳就沉到地平线以下了。' }
+    ]},
+    { line: '四个词都是地貌名词：plain 是大片平坦的陆地，basin 是被高地围住的低地或整个流域，sea floor 是海水下面的海底，riverbed 是河水曾经或正在流过的河床。', items: [
+      { w: 'plain', zh: '平原', scene: '中文：火车穿过一望无际的平原，窗外全是麦田。', tone: '中文：地理描述的中性词，常与 vast、open 一起用。', col: 'a vast open plain', en: 'The train crossed a vast open plain covered with wheat.', cn: '火车穿过一片种满小麦的辽阔平原。' },
+      { w: 'basin', zh: '盆地；流域', scene: '中文：地图上那块被群山围住的低地标着盆地的符号。', tone: '中文：地理术语，也指整条河的流域，正式。', col: 'a river basin', en: 'The whole river basin depends on snowmelt from the mountains.', cn: '整个流域都依赖山上的融雪。' },
+      { w: 'sea floor', zh: '海底', scene: '中文：纪录片拍到海底的岩石上长着奇怪的生物。', tone: '中文：海洋与地质纪录片的说法，比 seabed 更口语一点。', col: 'rock samples from the sea floor', en: 'The robot collected rock samples from the sea floor.', cn: '机器人从海底采集了岩石样本。' },
+      { w: 'riverbed', zh: '河床', scene: '中文：夏天河水干了，孩子在河床上捡石头。', tone: '中文：地理描写与日常闲谈都能用，中性。', col: 'a dry riverbed', en: 'We walked along the dry riverbed looking for smooth stones.', cn: '我们沿着干涸的河床走，找光滑的石头。' }
+    ]},
+    { line: '四个词从火山说到地球内部：lava 是喷出地表的岩浆，crater 是火山口或撞出来的坑，crust 是地球最外面那层薄壳，mantle 是地壳下面厚厚的幔层。', items: [
+      { w: 'lava', zh: '熔岩（喷出地表的岩浆）', scene: '中文：游客隔着安全线看火山口里缓缓流动的熔岩。', tone: '中文：地理与新闻里的常用词，画面感很强。', col: 'glowing lava flowing down the slope', en: 'Glowing lava flowed down the slope for three days.', cn: '发光的熔岩顺着山坡流了三天。' },
+      { w: 'crater', zh: '火山口；坑', scene: '中文：山顶有个又圆又深的坑，边上全是黑色碎石。', tone: '中文：中性术语，火山与陨石两种场合都可用。', col: 'the rim of the crater', en: 'We stood on the rim of the crater and looked down into the mist.', cn: '我们站在火山口边缘，向下望着雾气。' },
+      { w: 'crust', zh: '地壳', scene: '中文：课本用鸡蛋壳比喻地壳，说它薄得惊人。', tone: '中文：地质课上的基础术语，正式，也可指面包皮。', col: 'a thin layer of crust', en: 'The crust is only a few kilometres thick beneath the ocean.', cn: '海洋下面的地壳只有几公里厚。' },
+      { w: 'mantle', zh: '地幔', scene: '中文：老师说地幔里的岩石虽然很热，却因压力太大而不流动。', tone: '中文：地质学的正式术语，日常几乎用不到。', col: 'rock from the upper mantle', en: 'Heat rises slowly through the mantle towards the crust.', cn: '热量缓慢穿过地幔向地壳上升。' }
+    ]},
+    { line: '四个词都是分类用的形容词：maritime 指与海运或沿海有关的，nautical 专指航海技术与海里单位，terrestrial 指陆地或陆生的，glacial 指冰川造成的、也形容慢得惊人。', items: [
+      { w: 'maritime', zh: '海事的；沿海的', scene: '中文：这座城市靠港口和造船吃饭，人称海事城市。', tone: '中文：正式，常见于法律、贸易与城市介绍。', col: 'a maritime museum', en: 'The town has a maritime museum full of old maps and ship models.', cn: '这座镇上的海事博物馆里满是旧地图和船模。' },
+      { w: 'nautical', zh: '航海的（技术性）', scene: '中文：船员说的海里是航海专用的距离单位。', tone: '中文：技术性较强，多半只跟航海、海里这类固定搭配。', col: 'a nautical mile', en: 'One nautical mile is slightly longer than a land mile.', cn: '一海里比一陆里略长一点。' },
+      { w: 'terrestrial', zh: '陆地的；陆生的', scene: '中文：纪录片把这集分成海洋生物和陆地生物两半。', tone: '中文：科学分类用语，与 marine 相对，正式。', col: 'terrestrial animals', en: 'Terrestrial animals here have adapted to very little rainfall.', cn: '这里的陆生动物已经适应了极少的降水。' },
+      { w: 'glacial', zh: '冰川的；极缓慢的', scene: '中文：山谷被冰川磨成 U 形，两边岩壁笔直。', tone: '中文：地质描述用，也可比喻速度慢，略带书面味。', col: 'a glacial valley', en: 'The glacial valley is now a favourite route for hikers.', cn: '那条冰川谷现在是徒步者喜爱的路线。' }
+    ]},
+    { line: '四个词讲水汽与风里的微粒：evaporate 是水受热变成水汽的过程，vapor 是那团看不见的水汽本身，water wave 是水面上起伏的浪，dust 是被风带起来的细土。', items: [
+      { w: 'evaporate', zh: '蒸发', scene: '中文：晒在院里的湿衣服半小时就干了，水全蒸发了。', tone: '中文：中性的科学动词，实验报告和日常都能用。', col: 'evaporate in the sun', en: 'The puddles evaporate quickly in the hot afternoon sun.', cn: '下午的烈阳下，水洼很快就蒸发了。' },
+      { w: 'vapor', zh: '水汽；蒸汽', scene: '中文：水壶嘴冒出的白气其实是凝结的水汽。', tone: '中文：书面与科学的说法，美式拼写，日常多说 steam。', col: 'water vapor in the air', en: 'Water vapor in the air turns into dew on cold nights.', cn: '空气里的水汽在冷夜里变成露水。' },
+      { w: 'water wave', zh: '水波；浪', scene: '中文：风一吹，湖面就起了一层小小的水波。', tone: '中文：物理与自然描写的说法，比 wave 更明确指水面。', col: 'the height of a water wave', en: 'A strong wind raised water waves high enough to rock the boat.', cn: '大风掀起的水波高得让船摇晃起来。' },
+      { w: 'dust', zh: '灰尘；尘土', scene: '中文：旱季的土路上，车一过就扬起一阵尘土。', tone: '中文：日常与写景都能用，中性，不可数。', col: 'a cloud of dust', en: 'A cloud of dust followed every car along the dry road.', cn: '干燥的路上，每辆车后面都扬起一团尘土。' }
+    ]},
+    { line: '四个词从学科讲到体感：meteorology 是研究天气的学科，arctic 形容极冷的或北极的，tropical condition 指湿热的热带气候条件，shady 形容有树荫挡住太阳的。', items: [
+      { w: 'meteorology', zh: '气象学', scene: '中文：大学开了气象学课程，学生要学着看云图和气压。', tone: '中文：正式学科名，口语里说天气就够了。', col: 'a degree in meteorology', en: 'She took a degree in meteorology and now forecasts storms.', cn: '她读了气象学学位，现在做风暴预报。' },
+      { w: 'arctic', zh: '北极的；极冷的', scene: '中文：营地夜里冷得像个冰库，大家都说这简直是北极的天气。', tone: '中文：可实指北极，也可夸张地形容极冷，口语常用。', col: 'arctic weather', en: 'The heating broke down and the flat turned arctic overnight.', cn: '暖气坏了，公寓一夜之间冷得像北极。' },
+      { w: 'tropical condition', zh: '热带气候条件', scene: '中文：温室里模仿热带条件，湿度常年很高。', tone: '中文：科技与农业语境，正式，通常用复数。', col: 'plants that need tropical conditions', en: 'These orchids only flower under tropical conditions.', cn: '这些兰花只有在热带条件下才开花。' },
+      { w: 'shady', zh: '背阴的；阴凉的', scene: '中文：午后大家把椅子搬到树荫下那块背阴的地方。', tone: '中文：日常形容词，另有可疑的意思，靠上下文分辨。', col: 'a shady corner of the garden', en: 'We found a shady corner of the garden and ate lunch there.', cn: '我们在花园里找了个阴凉的角落吃午饭。' }
+    ]},
+    { line: '四个词都出现在招聘启事和工资单上：vacant position 是等人来填的空缺职位，full-time job 是全职岗位，part-time job 是兼职岗位，bonus 是工资之外另外发的奖金。', items: [
+      { w: 'vacant position', zh: '空缺职位', scene: '中文：公司网站上挂着一个空缺职位，招前台接待。', tone: '中文：招聘广告与人事文件里的正式说法。', col: 'advertise a vacant position', en: 'The hotel advertised a vacant position for a night receptionist.', cn: '酒店登出一个前台夜班接待的空缺职位。' },
+      { w: 'full-time job', zh: '全职工作', scene: '中文：她毕业后想先找一份全职工作，稳定下来再说。', tone: '中文：中性常用，与兼职相对，不加褒贬。', col: 'a full-time job with flexible hours', en: 'He took a full-time job in the city and rented a small flat.', cn: '他在城里找了份全职工作，租了个小公寓。' },
+      { w: 'part-time job', zh: '兼职工作', scene: '中文：学生周末在咖啡馆做兼职，挣点生活费。', tone: '中文：中性常用，校园打工的话题里出现频率很高。', col: 'a part-time job at a cafe', en: 'She works a part-time job at a cafe on Saturday mornings.', cn: '她周六上午在咖啡馆做兼职。' },
+      { w: 'bonus', zh: '奖金', scene: '中文：年底公司发了奖金，同事们一起去吃饭庆祝。', tone: '中文：中性，职场与广告都常见，也可引申为额外好处。', col: 'an annual bonus', en: 'Staff get an annual bonus if the shop meets its target.', cn: '店铺达到目标，员工就能拿到年终奖金。' }
+    ]},
+    { line: '四个词凑成一次调查的全套：interview 是那场访谈本身，respondent 是回答问卷或接受调查的人，interviewee 是被采访的那一方，interpretation 是对数据或话语所做的解读。', items: [
+      { w: 'interview', zh: '访谈；面试', scene: '中文：研究者在社区中心约了六个人，每人聊一小时。', tone: '中文：中性通用，求职面试和研究访谈都用它。', col: 'conduct an interview', en: 'The team will conduct twenty interviews before the end of term.', cn: '小组会在学期结束前做完二十场访谈。' },
+      { w: 'respondent', zh: '受访者；答卷人', scene: '中文：问卷回收后统计出三百份有效答卷。', tone: '中文：社会调查的正式说法，范围比 interviewee 更宽。', col: 'a respondent to the survey', en: 'Every respondent to the survey was over sixty years old.', cn: '这份调查的每位受访者都六十岁以上。' },
+      { w: 'interviewee', zh: '被访谈者', scene: '中文：镜头对着被采访的店主，他讲自己开店三十年。', tone: '中文：中性术语，与 interviewer 成对，用于访谈实录。', col: 'a nervous interviewee', en: 'The interviewee paused for a long time before answering the last question.', cn: '被访者在回答最后一个问题前停顿了很久。' },
+      { w: 'interpretation', zh: '解读；阐释', scene: '中文：同一组数据，两位学者给出了完全不同的解读。', tone: '中文：学术与正式讨论用，强调主观理解，语气客观。', col: 'a different interpretation of the data', en: 'Her interpretation of the answers differs from that of her colleague.', cn: '她对答案的解读和同事的不一样。' }
+    ]},
+    { line: '四个词是校园里的岗位：research assistant 帮教授做实验、整理数据，consultant 是从外面请来提供专业意见的顾问，coordinator 负责把各方安排协调起来，student officer 是替学生办事的职务。', items: [
+      { w: 'research assistant', zh: '研究助理', scene: '中文：研究生每周做十小时研究助理，帮着录入数据。', tone: '中文：学术岗位的正式名称，简历与招聘常用。', col: 'work as a research assistant', en: 'She worked as a research assistant in the psychology lab for a year.', cn: '她在心理学实验室做了一年研究助理。' },
+      { w: 'consultant', zh: '顾问', scene: '中文：学校从外面请顾问来看看食堂排队问题怎么解决。', tone: '中文：中性偏正式，商业与教育语境都用。', col: 'an independent consultant', en: 'The college hired a consultant to review its timetabling.', cn: '学院请了一位顾问来审查排课安排。' },
+      { w: 'coordinator', zh: '协调员', scene: '中文：活动当天，协调员拿着对讲机安排每个环节。', tone: '中文：中性职务名，强调协调而不是决策。', col: 'the course coordinator', en: 'The course coordinator emails everyone when a room changes.', cn: '教室一有变动，课程协调员就给所有人发邮件。' },
+      { w: 'student officer', zh: '学生事务专员；学生干部', scene: '中文：新生遇到问题，就去找学生事务处那位专员问。', tone: '中文：学校与学生会文件里的职位名，中性。', col: 'a student officer at the union', en: 'A student officer explained how to appeal against a mark.', cn: '一位学生事务专员讲解了怎样对分数提出申诉。' }
+    ]},
+    { line: '四个词都是同住或同楼的人：dorm-mate 是住同一个宿舍房间的室友，team mate 是一起做项目或打球的队友，floor senior 是宿舍楼里管这一层的高年级学生，floor coordinator 负责整层的联络与活动。', items: [
+      { w: 'dorm-mate', zh: '同宿舍室友', scene: '中文：两个住同一间宿舍的人，作息却完全相反。', tone: '中文：校园口语，比 roommate 更明确指宿舍里的人。', col: 'my dorm-mate on the second floor', en: 'My dorm-mate plays music at midnight almost every night.', cn: '我的同宿舍室友几乎每天半夜放音乐。' },
+      { w: 'team mate', zh: '队友', scene: '中文：小组作业里那位队友把全部资料都整理好了。', tone: '中文：中性，学习小组与运动队都能用，英式常分开写。', col: 'a reliable team mate', en: 'One team mate did all the slides while the others wrote the report.', cn: '一位队友做了全部幻灯片，其他人写报告。' },
+      { w: 'floor senior', zh: '楼层学长（管本层）', scene: '中文：新生不知道去哪领钥匙，就去问住在本层的高年级学生。', tone: '中文：宿舍管理制度里的说法，中性偏正式。', col: 'ask the floor senior for a spare key', en: 'The floor senior knocked on every door to remind us about the fire drill.', cn: '楼层学长挨个敲门，提醒我们消防演练的事。' },
+      { w: 'floor coordinator', zh: '楼层协调员', scene: '中文：楼层协调员组织本层同学每月聚一次餐。', tone: '中文：比 floor senior 更偏行政，出现在宿舍通知里。', col: 'the floor coordinator of the hall', en: 'The floor coordinator booked the common room for a film night.', cn: '楼层协调员订下了公共活动室办电影之夜。' }
+    ]},
+    { line: '四个词在校园里指四样具体东西：dorm president 是宿舍楼里选出来的学生负责人，student accommodation 是学校提供或推荐的住宿统称，storeroom 是堆杂物的小库房，school square 是校园里那片开阔的广场。', items: [
+      { w: 'dorm president', zh: '宿舍楼长（学生）', scene: '中文：宿舍楼长在群里通知本周要检查卫生。', tone: '中文：校园口语里的学生职务，语气随意。', col: 'run for dorm president', en: 'He was elected dorm president in his second week.', cn: '他在第二周就被选为宿舍楼长。' },
+      { w: 'student accommodation', zh: '学生住宿', scene: '中文：录取信后面附了一份学生住宿的价格和房型说明。', tone: '中文：招生与租房文件里的统称，正式。', col: 'on-campus student accommodation', en: 'Student accommodation is guaranteed for first-year students only.', cn: '只有一年级学生保证能分到学生住宿。' },
+      { w: 'storeroom', zh: '储藏室', scene: '中文：折叠椅和旧投影仪都堆在楼梯下那间储藏室里。', tone: '中文：中性具体名词，日常与后勤都用。', col: 'a locked storeroom', en: 'The spare chairs are kept in the storeroom beside the lift.', cn: '备用椅子放在电梯旁的储藏室里。' },
+      { w: 'school square', zh: '校园广场', scene: '中文：放学后学生都聚在校园广场上等社团招新。', tone: '中文：描述校园地点的中性说法，多见于导览与通知。', col: 'meet in the school square', en: 'The club fair will be held in the school square on Wednesday.', cn: '社团招新周三在校园广场举行。' }
+    ]},
+    { line: '四个词是校园里的四类建筑：administrating office 办注册、盖章这些手续，language centre 上语言课、练口语，academic conference hall 办讲座与学术会议，data centre 摆满服务器、管数据与网络。', items: [
+      { w: 'administrating office', zh: '行政办公室', scene: '中文：新生报到第一天先去行政办公室交材料、领学生证。', tone: '中文：校园导览与注册通知里的正式说法。', col: 'the administrating office on the ground floor', en: 'Take the form to the administrating office before Friday.', cn: '周五之前把表格交到行政办公室。' },
+      { w: 'language centre', zh: '语言中心', scene: '中文：学生在语言中心预约一对一的口语练习。', tone: '中文：中性机构名，国际学生常挂在嘴边。', col: 'a course at the language centre', en: 'The language centre runs free conversation classes on Tuesdays.', cn: '语言中心每周二开免费会话课。' },
+      { w: 'academic conference hall', zh: '学术会议厅', scene: '中文：能坐两百人的学术会议厅里挤满了听讲座的人。', tone: '中文：正式，见于会议通知与校园地图。', col: 'book the academic conference hall', en: 'The keynote will be given in the academic conference hall at nine.', cn: '主题演讲九点在学术会议厅举行。' },
+      { w: 'data centre', zh: '数据中心', scene: '中文：整栋数据中心里全是机柜，风扇声一直不停。', tone: '中文：技术与后勤语境的正式说法，英式拼作 centre。', col: 'servers in the data centre', en: 'All student records are stored in the data centre on campus.', cn: '所有学生记录都存在校园的数据中心里。' }
+    ]},
+    { line: '四个词是校园周边最常被问到的四处场所：tennis courts 是打网球的场地，entertainment centre 是学生放松娱乐的场所，student bank 是开在校园里、专给学生办业务的银行网点，paper shop 是卖报纸、文具和零食的小店。', items: [
+      { w: 'tennis courts', zh: '网球场', scene: '中文：傍晚网球场全满，不预约根本排不上。', tone: '中文：日常具体名词，导览与预约系统都这么写。', col: 'floodlit tennis courts', en: 'The tennis courts are floodlit until ten in the evening.', cn: '网球场有灯光，一直开到晚上十点。' },
+      { w: 'entertainment centre', zh: '娱乐中心', scene: '中文：周末学生去娱乐中心打台球、唱歌。', tone: '中文：中性场所名，校园指南里常见。', col: 'the student entertainment centre', en: 'The entertainment centre stays open until midnight at weekends.', cn: '娱乐中心周末开到半夜。' },
+      { w: 'student bank', zh: '学生银行（校内网点）', scene: '中文：开学时学生银行门口排长队，都是来开账户的。', tone: '中文：校园生活指南里的说法，中性。', col: 'open an account at the student bank', en: 'The student bank waives the monthly fee for anyone with a campus card.', cn: '学生银行对有校园卡的人免收月费。' },
+      { w: 'paper shop', zh: '报刊文具店', scene: '中文：考试前大家去报刊文具店买答题用的铅笔。', tone: '中文：英式日常说法，比文具店更口语。', col: 'a paper shop near the gate', en: 'I bought an exam pad and two pens at the paper shop.', cn: '我在报刊文具店买了一本答题纸和两支笔。' }
+    ]},
+    { line: '四个词是做手工或记笔记要用的东西：stationery 是纸笔本子这类文具的统称，coloured pens 是各种颜色的笔，cardboard 是做模型用的硬纸板，clip 是夹纸用的小夹子。', items: [
+      { w: 'stationery', zh: '文具（统称）', scene: '中文：开学前家长带孩子去买了一整套文具。', tone: '中文：正式而概括，商店招牌与采购单常用，不可数。', col: 'a box of stationery', en: 'The department orders stationery at the start of every term.', cn: '系里每学期初都会订购文具。' },
+      { w: 'coloured pens', zh: '彩色笔', scene: '中文：做海报时用彩色笔把标题写得又粗又亮。', tone: '中文：日常说法，英式拼写 coloured，美式写 colored。', col: 'a pack of coloured pens', en: 'She labelled each folder with coloured pens so she could find them fast.', cn: '她用彩色笔给每个文件夹做标记，好快速找到。' },
+      { w: 'cardboard', zh: '硬纸板', scene: '中文：搬家时把书全装进硬纸板箱里，一箱一箱往外搬。', tone: '中文：中性材料名，不可数，手工与包装都用。', col: 'a sheet of cardboard', en: 'They built a model of the bridge out of cardboard and glue.', cn: '他们用硬纸板和胶水做了个桥梁模型。' },
+      { w: 'clip', zh: '夹子；回形针', scene: '中文：一叠资料用夹子夹住，免得被风吹散。', tone: '中文：具体小物件名，日常口语，也可指视频片段。', col: 'a metal clip', en: 'Hold the pages together with a clip before you hand them in.', cn: '交之前先用夹子把这几页夹在一起。' }
+    ]},
+    { line: '四个词都围绕一杯咖啡：black coffee 是不加奶的黑咖啡，white coffee 是加了牛奶的咖啡，coffee pot 是煮咖啡或装咖啡的壶，caffeine 是让人提神的咖啡因。', items: [
+      { w: 'black coffee', zh: '黑咖啡（不加奶）', scene: '中文：早上有人只要一杯黑咖啡，糖和奶都不加。', tone: '中文：咖啡馆点单的常用说法，中性。', col: 'a strong black coffee', en: 'He drinks black coffee with no sugar before every lecture.', cn: '他每次上课前都喝一杯不加糖的黑咖啡。' },
+      { w: 'white coffee', zh: '加奶咖啡', scene: '中文：点单时说要素咖啡加奶，服务员就记成加奶咖啡。', tone: '中文：英式与东南亚咖啡馆的点单说法，中性。', col: 'a white coffee with one sugar', en: 'She asked for a white coffee and a slice of cake.', cn: '她点了一杯加奶咖啡和一块蛋糕。' },
+      { w: 'coffee pot', zh: '咖啡壶', scene: '中文：会议室的咖啡壶空了，有人去茶水间再煮一壶。', tone: '中文：具体器物名，厨房与办公室都用。', col: 'a glass coffee pot', en: 'Someone left the coffee pot on the hot plate all morning.', cn: '有人把咖啡壶在加热板上搁了一上午。' },
+      { w: 'caffeine', zh: '咖啡因', scene: '中文：他说晚上不碰含咖啡因的饮料，否则一宿睡不着。', tone: '中文：科学与健康语境的术语，不可数。', col: 'cut down on caffeine', en: 'Too much caffeine gave her a headache by the afternoon.', cn: '咖啡因摄入太多，她到下午就头疼了。' }
+    ]},
+    { line: '四个词在菜单和饮食讨论里分工不同：dairy 指牛奶、奶酪这类乳制品，liquor 是蒸馏出来的烈酒，alcoholic 形容含酒精的，convenience food 是拆开加热就能吃的方便食品。', items: [
+      { w: 'dairy', zh: '乳制品', scene: '中文：超市把牛奶、黄油和奶酪都摆在乳制品冷柜里。', tone: '中文：中性，营养标签上常用，作集合名词不可数。', col: 'a dairy product', en: 'She avoids dairy because it upsets her stomach.', cn: '她不吃乳制品，因为胃会不舒服。' },
+      { w: 'liquor', zh: '烈酒', scene: '中文：这家店只卖烈酒，啤酒得去隔壁买。', tone: '中文：美式偏多，指蒸馏烈酒，正式与商用都可以。', col: 'a bottle of liquor', en: 'The shop is not allowed to sell liquor after ten at night.', cn: '这家店晚上十点以后不准卖烈酒。' },
+      { w: 'alcoholic', zh: '含酒精的', scene: '中文：菜单上含酒精的饮品旁边都标了个小图标。', tone: '中文：中性的分类形容词，指人时又变成酗酒者的意思。', col: 'alcoholic drinks', en: 'No alcoholic drinks are served in the student bar before noon.', cn: '学生酒吧中午之前不供应含酒精的饮品。' },
+      { w: 'convenience food', zh: '方便食品', scene: '中文：加班的人图省事，晚饭常靠方便食品解决。', tone: '中文：中性偏商业，营养讨论里常带一点贬义。', col: 'a diet of convenience food', en: 'Living on convenience food for a month left him short of vitamins.', cn: '靠方便食品过了一个月，他缺维生素。' }
+    ]},
+    { line: '四个词在早餐桌和货架上各占一个位置：doughnut 是油炸后裹糖的甜甜圈，toast 是烤过的面包片，pastry 是酥皮做的点心，bakery 是卖这些的烘焙店。', items: [
+      { w: 'doughnut', zh: '甜甜圈', scene: '中文：孩子挑了一个撒满糖霜的甜甜圈当早饭。', tone: '中文：日常口语，美式拼写，也常写成 donut。', col: 'a jam doughnut', en: 'He bought a jam doughnut and ate it on the bus.', cn: '他买了个果酱甜甜圈，在公交车上就吃了。' },
+      { w: 'toast', zh: '烤面包片', scene: '中文：早餐只有两片烤面包和一杯茶。', tone: '中文：日常高频词，不可数，另有敬酒的意思。', col: 'a slice of toast', en: 'She had two slices of toast with butter and marmalade.', cn: '她吃了两片抹黄油和果酱的烤面包。' },
+      { w: 'pastry', zh: '酥皮点心', scene: '中文：烤箱里那盘点心冒着热气，满屋都是黄油味。', tone: '中文：中性，可数指一个点心，也可当集合名词。', col: 'a flaky pastry', en: 'The pastry is filled with apple and cinnamon.', cn: '这酥皮点心里包的是苹果和肉桂。' },
+      { w: 'bakery', zh: '面包店', scene: '中文：早上七点面包店刚开门，屋里全是热面包的味。', tone: '中文：中性地点名词，街角小店和工厂式都用。', col: 'a small bakery on the corner', en: 'The bakery sells out of fresh bread by nine every morning.', cn: '那家面包店每天早上九点前就把新鲜面包卖光了。' }
+    ]},
+    { line: '四个词在餐厅菜单上各管一段：salad 是凉拌的蔬菜或水果盘，sea food 是海产做成的菜，speciality 是这家店最拿手的招牌菜，cuisine 指某个地区或国家的整套烹饪风格。', items: [
+      { w: 'salad', zh: '沙拉', scene: '中文：她中午只吃一份沙拉，配两片面包。', tone: '中文：中性常用，可数时指一份，不可数时指食材。', col: 'a green salad', en: 'The salad comes with tomatoes, cucumber and a light dressing.', cn: '这份沙拉里有番茄、黄瓜和清淡的酱汁。' },
+      { w: 'sea food', zh: '海鲜', scene: '中文：沿海城市的餐馆主打海鲜，虾蟹都是当天到的。', tone: '中文：菜单上常见的写法，也拼作 seafood，中性。', col: 'fresh sea food', en: 'The market sells fresh sea food straight off the boats.', cn: '市场卖的海鲜都是刚从船上卸下来的。' },
+      { w: 'speciality', zh: '招牌菜；特产', scene: '中文：服务员推荐了店里的招牌菜，说是祖传做法。', tone: '中文：中性偏商业，英式拼写，美式多写 specialty。', col: 'the house speciality', en: 'Their speciality is a slow-cooked lamb stew.', cn: '他们的招牌菜是慢炖羊肉。' },
+      { w: 'cuisine', zh: '菜系；烹饪风格', scene: '中文：这条街上能吃到好几个国家的菜系。', tone: '中文：正式而概括，用于地区或国家的烹饪传统。', col: 'local cuisine', en: 'The course introduces the cuisine of southern Italy.', cn: '这门课介绍意大利南部的菜系。' }
+    ]},
+    { line: '四个词从味道说到营养：bitter 是苦味，spicy 是辣、香料味重，canned 指装在罐子里保存的，malnourished 形容长期营养不足、瘦弱无神的。', items: [
+      { w: 'bitter', zh: '苦的', scene: '中文：这杯茶泡得太久，喝起来发苦。', tone: '中文：中性味觉形容词，也可形容人怨恨，靠上下文分辨。', col: 'a bitter taste', en: 'The medicine has a bitter taste that children hate.', cn: '这药有股孩子讨厌的苦味。' },
+      { w: 'spicy', zh: '辣的；香辛的', scene: '中文：这道菜放了很多辣椒，吃一口就辣得冒汗。', tone: '中文：点单时常用，中性，也可说传闻很刺激。', col: 'spicy food', en: 'He loves spicy food but his flatmate cannot eat chilli at all.', cn: '他爱吃辣，他的室友却一点辣椒都不能吃。' },
+      { w: 'canned', zh: '罐装的', scene: '中文：宿舍里常备几罐罐头，懒得做饭时开一罐。', tone: '中文：中性加工描述，标签上写 canned 或 tinned。', col: 'canned soup', en: 'We ate canned soup for dinner because the shops were shut.', cn: '商店关门了，我们晚饭就喝了罐装汤。' },
+      { w: 'malnourished', zh: '营养不良的', scene: '中文：医生看那孩子又瘦又没精神，判断他长期营养不良。', tone: '中文：医学与新闻用词，正式，语气较重。', col: 'severely malnourished', en: 'The rescue team found malnourished animals in the closed zoo.', cn: '救援队在关闭的动物园里发现了营养不良的动物。' }
+    ]},
+    { line: '听力里说做菜的步骤单子用 recipe，说食物含多少能量说 calorie，配料表上的增香剂是 aromatizer，而尝出来的那种味道用 flavor；一个指方子，一个是数字，一个是添加剂，一个是味觉。', items: [
+      { w: 'recipe', zh: '食谱；烹饪方法', scene: '中文：室友站在灶台边，一手拿手机看步骤，一手往锅里撒盐。', tone: '中文：日常口语，厨房和家常菜话题里最常听到。', col: 'follow a recipe / a recipe for soup', en: 'She cooked the soup from a family recipe.', cn: '她照家里的方子做了这道汤。' },
+      { w: 'calorie', zh: '卡路里；热量单位', scene: '中文：健身房里有人盯着跑步机上的数字，算那块蛋糕要跑多久才能抵掉。', tone: '中文：中性偏专业，营养标签和减重话题常用。', col: 'burn calories / low in calories', en: 'This yoghurt has only eighty calories per pot.', cn: '这罐酸奶只有八十卡。' },
+      { w: 'aromatizer', zh: '增香剂；食用香精', scene: '中文：超市里有人拿起一瓶饮料翻到背面，把配料表念到最后一行皱了皱眉。', tone: '中文：书面、偏食品工业的说法，日常口语几乎不用。', col: 'add an aromatizer / an artificial aromatizer', en: 'The label lists an aromatizer among the ingredients.', cn: '配料表里列了一种增香剂。' },
+      { w: 'flavor', zh: '味道；风味', scene: '中文：咖啡馆店员问客人要不要试试这个月新出的季节限定口味。', tone: '中文：日常口语，美式拼写，吃喝话题都用得上。', col: 'a strong flavor / a flavor of garlic', en: 'The soup has a mild flavor of garlic.', cn: '这汤有一点淡淡的蒜味。' }
+    ]},
+    { line: '谈国家往教育里投多少钱说 input in education，谈这笔钱怎么分到各校用 financial allocation，谈钱从税收里来是 tax revenue，而把教育当成可买卖的服务来讲就扯到 service trade。', items: [
+      { w: 'input in education', zh: '教育投入', scene: '中文：听证会上有人举手，问政府今年到底往学校投了多少钱。', tone: '中文：正式，政策讨论和报告里常见。', col: 'increase input in education / government input in education', en: 'The report calls for greater input in education.', cn: '报告呼吁加大教育投入。' },
+      { w: 'financial allocation', zh: '财政拨款；经费分配', scene: '中文：校长在会上摊开一张表，说今年的经费怎么分还没最后定。', tone: '中文：公文与会议用语，偏正式。', col: 'financial allocation for schools / a fair financial allocation', en: 'The financial allocation for rural schools was delayed.', cn: '农村学校的财政拨款被拖延了。' },
+      { w: 'tax revenue', zh: '税收；税收收入', scene: '中文：新闻里说修图书馆那笔钱来自对烟酒征的税。', tone: '中文：新闻与经济学语境，正式。', col: 'raise tax revenue / a source of tax revenue', en: 'Part of the tax revenue goes to public libraries.', cn: '一部分税收收入拨给了公共图书馆。' },
+      { w: 'service trade', zh: '服务贸易', scene: '中文：做小组报告的同学把留学算进服务贸易，说这也是一种出口。', tone: '中文：学术与经贸语境，正式。', col: 'service trade barriers / talks on service trade', en: 'Education is often discussed under service trade.', cn: '教育常被放在服务贸易的题目下讨论。' }
+    ]},
+    { line: '评估学校运转得好不好说 efficiency in school management，调整教师配置说 optimize the teaching staff，方案的骨架叫 basic framework，而把片区统一规划真正做起来是 practice regional planning。', items: [
+      { w: 'efficiency in school management', zh: '学校管理效率', scene: '中文：督学来听课，一边翻表格一边问这所学校的运转效率怎么样。', tone: '中文：评估与行政语境，正式。', col: 'improve efficiency in school management / a study of efficiency in school management', en: 'The paper measures efficiency in school management.', cn: '这篇论文衡量学校的管理效率。' },
+      { w: 'optimize the teaching staff', zh: '优化教师队伍', scene: '中文：校长在开学讲话里说，要让老师的搭配更合理一些。', tone: '中文：行政与改革语境，正式。', col: 'optimize the teaching staff structure / a plan to optimize the teaching staff', en: 'The district plans to optimize the teaching staff next year.', cn: '这个区计划明年优化教师队伍。' },
+      { w: 'basic framework', zh: '基本框架', scene: '中文：小组讨论时有人先画出几条线，说先把骨架搭好再往里填内容。', tone: '中文：通用，报告和方案里都常见。', col: 'establish a basic framework / within the basic framework', en: 'They agreed on a basic framework before writing the plan.', cn: '写方案之前他们先商定了基本框架。' },
+      { w: 'practice regional planning', zh: '实行区域规划', scene: '中文：会上有人提议别再各校单干，按片区统一安排招生和师资。', tone: '中文：政策文件用语，很正式。', col: 'practice regional planning in education / decide to practice regional planning', en: 'Some provinces began to practice regional planning in the 1990s.', cn: '一些省份在上世纪九十年代开始实行区域规划。' }
+    ]},
+    { line: '说每年新进来的劳动力用 incoming labor force，说人才被抽干用 exhaustion of human resources，说社区居民一起出力是 communal participation，说职业操守则是 professional ethics。', items: [
+      { w: 'incoming labor force', zh: '新增劳动力；新进入的劳动力', scene: '中文：招工会上，人事主管说今年新来的年轻人比往年少了一半。', tone: '中文：经济与用工语境，正式。', col: 'a shrinking incoming labor force / the incoming labor force', en: 'The incoming labor force is smaller than ten years ago.', cn: '新增劳动力比十年前少了。' },
+      { w: 'exhaustion of human resources', zh: '人力资源枯竭', scene: '中文：小城医院年年招不到人，本地干部叹气说人都被大城市吸走了。', tone: '中文：政策讨论，偏正式，带忧虑色彩。', col: 'the exhaustion of human resources in rural areas', en: 'The exhaustion of human resources worries the county.', cn: '人力资源枯竭让这个县很发愁。' },
+      { w: 'communal participation', zh: '社区参与；共同参与', scene: '中文：社区公告栏贴出周末修花园的通知，请住户一起动手。', tone: '中文：社会学与社区治理语境，中性偏正式。', col: 'encourage communal participation / a high level of communal participation', en: 'The project only worked with communal participation.', cn: '这个项目靠社区参与才做成。' },
+      { w: 'professional ethics', zh: '职业道德', scene: '中文：培训第一课，讲的是医生不能把病人的私事说出去。', tone: '中文：正式，职场培训和新闻报道都用。', col: 'a code of professional ethics / violate professional ethics', en: 'The course begins with a session on professional ethics.', cn: '这门课第一节讲职业道德。' }
+    ]},
+    { line: '给不识字的成年人办班叫 literacy class，把观念一遍遍灌进人心里用 inculcate，帮扶农村孩子上学的那类公益项目说 project hope，先小范围做给人看的样板叫 demonstration pilot project。', items: [
+      { w: 'literacy class', zh: '扫盲班', scene: '中文：村委会腾出一间屋子，晚上给不识字的老人上课，黑板上写着几个大字。', tone: '中文：社会与教育报道语境，中性。', col: 'run a literacy class / attend a literacy class', en: 'My aunt learned to write her name in a literacy class.', cn: '我姑妈在扫盲班学会了写自己的名字。' },
+      { w: 'inculcate', zh: '反复灌输；谆谆教导', scene: '中文：老教练把同一条规矩说了一遍又一遍，直到队员闭上眼都能背出来。', tone: '中文：书面、略带说教色彩，口语里很少用。', col: 'inculcate values in children / inculcate a habit', en: 'Good teachers inculcate habits rather than rules.', cn: '好老师灌输的是习惯，不是条文。' },
+      { w: 'project hope', zh: '希望工程（帮扶贫困学生的公益项目）', scene: '中文：电视上播一个孩子因为有人资助又回到课堂的故事。', tone: '中文：公益宣传语境，带温度。', col: 'donate to project hope / a project hope school', en: 'Many donations went to project hope that year.', cn: '那年很多捐款都给了希望工程。' },
+      { w: 'demonstration pilot project', zh: '示范试点项目', scene: '中文：街道先在一栋楼里装智能水表，后来别的地方都来参观学习。', tone: '中文：政府工作用语，正式。', col: 'launch a demonstration pilot project / a demonstration pilot project for recycling', en: 'The town was chosen for a demonstration pilot project.', cn: '这个镇被选作示范试点项目。' }
+    ]},
+    { line: '国内那批最拔尖的学校叫 key university，工科为主的是 polytechnic university，农科的是 agricultural university，医科的是 medical university；听招生介绍时这四个名字常被并排提到。', items: [
+      { w: 'key university', zh: '重点大学', scene: '中文：亲戚饭桌上打听孩子考上的那所学校算不算重点。', tone: '中文：口语与升学话题，带一点评判意味。', col: 'graduate from a key university / a key university in the province', en: 'Her brother studies at a key university in the north.', cn: '她哥哥在北方一所重点大学读书。' },
+      { w: 'polytechnic university', zh: '理工科大学；工业大学', scene: '中文：招生咨询台前，家长问这所学校是不是偏工科、实验课多不多。', tone: '中文：招生与院校介绍语境，中性。', col: 'a polytechnic university with strong engineering', en: 'He chose a polytechnic university because he likes machines.', cn: '他喜欢机械，所以选了理工科大学。' },
+      { w: 'agricultural university', zh: '农业大学', scene: '中文：填志愿那天，一个学生把农大写在了第一栏。', tone: '中文：中性，招生语境。', col: 'study at an agricultural university / an agricultural university campus', en: 'The agricultural university runs a farm for its students.', cn: '这所农业大学有供学生实习的农场。' },
+      { w: 'medical university', zh: '医科大学', scene: '中文：去医院实习第一天，带教老师说自己就是本地医大毕业的。', tone: '中文：中性，医疗与升学语境。', col: 'enter a medical university / a medical university hospital', en: 'She spent five years at a medical university.', cn: '她在一所医科大学读了五年。' }
+    ]},
+    { line: '说工科学院用 engineering institute，说农学院是 agricultural college，艺术类院校并称 colleges of art，师范院校则叫 teachers\' college，四个都指某一类专业院校。', items: [
+      { w: 'engineering institute', zh: '工程学院；工学院', scene: '中文：校门口一块旧牌子上写着某某工学院，学生骑车进进出出。', tone: '中文：中性，院校名称语境。', col: 'graduate from an engineering institute / a small engineering institute', en: 'The engineering institute shares a library with the university.', cn: '这所工学院和大学共用一座图书馆。' },
+      { w: 'agricultural college', zh: '农学院', scene: '中文：招生简章里说农学院有自己的试验田和温室。', tone: '中文：中性，院校介绍语境。', col: 'a provincial agricultural college / teach at an agricultural college', en: 'The agricultural college keeps a greenhouse near the gate.', cn: '农学院在大门附近有个温室。' },
+      { w: 'colleges of art', zh: '艺术院校（复数，泛指一类学校）', scene: '中文：艺考生一口气报了好几所美院和音乐学院。', tone: '中文：招生与艺术教育语境，用复数泛指一类。', col: 'apply to colleges of art / colleges of art and design', en: 'Every year colleges of art in the region share one exam.', cn: '这一带的艺术院校每年共用一场考试。' },
+      { w: 'teachers\' college', zh: '师范学院', scene: '中文：老家那所培养小学老师的学校，招生简章还贴在墙上。', tone: '中文：中性，院校名称语境，写成带撇号的固定说法。', col: 'a teachers\' college in the county / graduate from a teachers\' college', en: 'Many teachers\' college graduates teach in villages.', cn: '很多师范学院毕业生去乡村教书。' }
+    ]},
+    { line: '中医的专门学院要说 institute of traditional chinese medicine，音乐学院是 conservatory of music，美术学院是 academy of fine arts，体育学院叫 physical culture institute，名字都长，听写时容易漏词。', items: [
+      { w: 'institute of traditional chinese medicine', zh: '中医学院', scene: '中文：一位老先生每周去中医学院开的门诊做推拿。', tone: '中文：正式，院校语境，翻译时按字面来。', col: 'study at an institute of traditional chinese medicine', en: 'The institute of traditional chinese medicine offers a five-year course.', cn: '中医学院开设五年制课程。' },
+      { w: 'conservatory of music', zh: '音乐学院', scene: '中文：邻居家孩子每天从音乐学院练完琴回来，天都黑了。', tone: '中文：中性，艺术院校语境。', col: 'audition for a conservatory of music / study at a conservatory of music', en: 'She auditioned for a conservatory of music twice.', cn: '她考了两次音乐学院。' },
+      { w: 'academy of fine arts', zh: '美术学院', scene: '中文：展厅墙上挂着美院学生的毕业创作，标签上写着材料。', tone: '中文：艺术与展览语境，中性。', col: 'graduate from an academy of fine arts / exhibit at an academy of fine arts', en: 'The academy of fine arts holds a graduation show each June.', cn: '美术学院每年六月办毕业展。' },
+      { w: 'physical culture institute', zh: '体育学院', scene: '中文：体院的学生清晨在操场上跑圈，跑道边摆着计时器。', tone: '中文：正式，略有年代感的说法。', col: 'coach at a physical culture institute / a physical culture institute graduate', en: 'He teaches swimming at a physical culture institute.', cn: '他在一所体育学院教游泳。' }
+    ]},
+    { line: '美国州立的本科院校常说 state college，两年制的初级学院是 junior college，学生和老师住在同一片楼里的叫 residential college，社区办的两年制学校则是 community college。', items: [
+      { w: 'state college', zh: '州立学院', scene: '中文：留学讲座上，顾问说这所州立学院的学费比私立低不少。', tone: '中文：留学与择校语境，中性。', col: 'attend a state college / a state college in the midwest', en: 'A state college can cost less than a private one.', cn: '州立学院的学费可能比私立学校低。' },
+      { w: 'junior college', zh: '初级学院；两年制学院', scene: '中文：学生先在初级学院读两年，再把学分转到大学去。', tone: '中文：美式教育制度语境，介绍制度时用。', col: 'start at a junior college / transfer from a junior college', en: 'Many students start at a junior college to save money.', cn: '很多学生先读初级学院以省钱。' },
+      { w: 'residential college', zh: '住宿学院', scene: '中文：参观校园时，导游说这栋楼既是宿舍也是上课的地方。', tone: '中文：介绍英美大学制度时用，偏书面。', col: 'live in a residential college / the residential college system', en: 'First-year students live in a residential college.', cn: '一年级学生住在住宿学院里。' },
+      { w: 'community college', zh: '社区学院', scene: '中文：邻居阿姨在社区学院上夜课，想转行做护理。', tone: '中文：留学与继续教育语境，中性。', col: 'enrol at a community college / a community college course', en: 'He takes evening classes at a community college.', cn: '他在社区学院上夜课。' }
+    ]},
+    { line: '说名校开的分校用 branch school，说重点中小学用 key school，路边投币的停车计时器是 parking metre（英式拼写），说停车规定用 parking regulations。', items: [
+      { w: 'branch school', zh: '分校', scene: '中文：家长群里讨论新开的分校，问师资和本部是不是一样。', tone: '中文：口语，择校话题常用。', col: 'a branch school of the main campus / open a branch school', en: 'The branch school shares teachers with the main campus.', cn: '这所分校和本部共用老师。' },
+      { w: 'key school', zh: '重点学校', scene: '中文：一对年轻夫妇为了孩子能进重点学校，把家搬到了城东。', tone: '中文：口语与社会话题，带价值判断。', col: 'get into a key school / the key school in the district', en: 'Parents move house to get a place at a key school.', cn: '家长为了进重点学校而搬家。' },
+      { w: 'parking metre', zh: '停车计时器（英式拼写）', scene: '中文：在街上找车位，先得看清路边那台机器上写的收费时段。', tone: '中文：生活场景，注意英式拼写 metre。', col: 'feed the parking metre / a parking metre on the street', en: 'He fed the parking metre and walked to the library.', cn: '他往停车计时器里投了币，然后走去图书馆。' },
+      { w: 'parking regulations', zh: '停车规定', scene: '中文：租车合同背面用很小的字印着违规停车的罚款数目。', tone: '中文：规章与租车语境，正式。', col: 'read the parking regulations / break the parking regulations', en: 'The parking regulations are printed on the back of the ticket.', cn: '停车规定印在罚单背面。' }
+    ]},
+    { line: '要交的调研课题叫 research project，课多作业多的压力说 heavy load，分量大的那份作业是 big assignment，论文字数上限叫 word limit。', items: [
+      { w: 'research project', zh: '研究项目；调研作业', scene: '中文：小组在图书馆订了讨论间，为期末的研究课题分工。', tone: '中文：学业语境，中性偏正式。', col: 'work on a research project / submit a research project', en: 'Our research project is due at the end of term.', cn: '我们的研究课题期末要交。' },
+      { w: 'heavy load', zh: '沉重负担；课业负担重', scene: '中文：学生说这学期选了五门课，晚上都在赶作业。', tone: '中文：口语，抱怨或描述压力时用。', col: 'carry a heavy load / a heavy load of coursework', en: 'She carries a heavy load this semester.', cn: '她这学期课业负担很重。' },
+      { w: 'big assignment', zh: '大作业；分量重的作业', scene: '中文：老师说这门课不考试，只交一份大作业。', tone: '中文：口语，学生之间常说。', col: 'set a big assignment / finish a big assignment', en: 'The big assignment counts for half the marks.', cn: '这份大作业占一半分数。' },
+      { w: 'word limit', zh: '字数限制', scene: '中文：论文写到一半，学生数了数字数，还差两百字。', tone: '中文：学术写作语境，中性。', col: 'stick to the word limit / exceed the word limit', en: 'The word limit is three thousand.', cn: '字数上限是三千。' }
+    ]},
+    { line: '正式交材料说 submit，随口说交上去用 turn in，截止那一天叫 hand in date，而 due 是形容到期该交了，常跟时间连用。', items: [
+      { w: 'submit', zh: '提交（正式）', scene: '中文：系统页面上有个蓝色按钮，点下去才算真正交上。', tone: '中文：正式，书面与系统界面常用。', col: 'submit an essay online / submit by Friday', en: 'Students submit their essays through the portal.', cn: '学生通过系统提交论文。' },
+      { w: 'turn in', zh: '上交；交上去（口语）', scene: '中文：下课时学生把写好的纸往讲台上一放就走了。', tone: '中文：美式口语，语气轻松。', col: 'turn in your homework / turn in a form', en: 'Just turn in your homework before you leave.', cn: '走之前把作业交了就行。' },
+      { w: 'hand in date', zh: '交作业截止日', scene: '中文：课程表上有个日期被红笔圈出来，写着交作业的日子。', tone: '中文：课程通知语境，中性。', col: 'check the hand in date / extend the hand in date', en: 'The hand in date was moved to Monday.', cn: '交作业的日期改到了周一。' },
+      { w: 'due', zh: '到期的；该交的', scene: '中文：手机提醒弹出来，说明天有一篇报告要交。', tone: '中文：口语和通知都常用，后面接时间。', col: 'due on Friday / due next week', en: 'The report is due on Friday morning.', cn: '报告周五上午要交。' }
+    ]},
+    { line: '必修课说 a required course，选修课叫 an elective course，课外活动是 extra-curricular activity，课后留下来补课则是 instruction after class。', items: [
+      { w: 'a required course', zh: '必修课', scene: '中文：选课系统里那门课后面写着不能退，学生叹口气还是选了。', tone: '中文：教务与选课语境，中性。', col: 'take a required course / a required course for the major', en: 'Statistics is a required course for this degree.', cn: '统计学是这个学位的必修课。' },
+      { w: 'an elective course', zh: '选修课', scene: '中文：学生想选一门摄影课，把学分凑够。', tone: '中文：教务与选课语境，中性。', col: 'choose an elective course / an elective course in photography', en: 'She took an elective course in photography.', cn: '她选了一门摄影选修课。' },
+      { w: 'extra-curricular activity', zh: '课外活动', scene: '中文：申请表上有一栏问参加过哪些课外活动，空格很小。', tone: '中文：学校与申请语境，中性。', col: 'take part in an extra-curricular activity / list your extra-curricular activities', en: 'Every student joins one extra-curricular activity.', cn: '每个学生参加一项课外活动。' },
+      { w: 'instruction after class', zh: '课后辅导', scene: '中文：老师留下来，给几个没听懂的学生再讲一遍。', tone: '中文：教学安排语境，偏正式。', col: 'provide instruction after class / free instruction after class', en: 'The school offers free instruction after class.', cn: '学校提供免费课后辅导。' }
+    ]},
+    { line: '说学龄前的教育用 pre-school education，说入小学前那一段也可说 pre-elementary education，小学阶段是 primary education，大学及以后叫 tertiary education。', items: [
+      { w: 'pre-school education', zh: '学前教育', scene: '中文：家长在小区群里打听，附近哪家机构做三到六岁的教育。', tone: '中文：政策与幼教语境，中性偏正式。', col: 'pre-school education in rural areas / a degree in pre-school education', en: 'She is studying pre-school education at college.', cn: '她在大学读学前教育。' },
+      { w: 'pre-elementary education', zh: '小学前教育', scene: '中文：报告里把五岁孩子那个班单列，归到入学之前那一段。', tone: '中文：学术分类用语，书面。', col: 'pre-elementary education programmes / research on pre-elementary education', en: 'The chart separates pre-elementary education from primary schooling.', cn: '这张图表把小学前教育单列出来。' },
+      { w: 'primary education', zh: '初等教育；小学教育', scene: '中文：在乡下，孩子们走半小时路去上学，教室只有两间。', tone: '中文：政策与教育体系语境，中性。', col: 'universal primary education / access to primary education', en: 'In many countries primary education lasts six years.', cn: '很多国家的小学教育是六年。' },
+      { w: 'tertiary education', zh: '高等教育；第三级教育', scene: '中文：统计表把高中以后的教育单独算成一类，数字年年涨。', tone: '中文：统计与政策语境，正式。', col: 'enrol in tertiary education / the tertiary education sector', en: 'The share of students in tertiary education keeps rising.', cn: '接受高等教育的学生比例持续上升。' }
+    ]},
+    { line: '说人人有学上的普及教育用 universal education，说上学不花钱是 free education，说理工科也要修人文课的通识教育用 general education，说公办教育是 public education。', items: [
+      { w: 'universal education', zh: '普及教育', scene: '中文：老照片里，村里第一个女孩背着布书包走进校门。', tone: '中文：政策与历史叙述语境，正式。', col: 'achieve universal education / the goal of universal education', en: 'The country reached universal education in the 1980s.', cn: '这个国家在上世纪八十年代实现了普及教育。' },
+      { w: 'free education', zh: '免费教育', scene: '中文：家长算了笔账，说这所学校连书本都不收钱。', tone: '中文：政策语境和家长口吻都用。', col: 'provide free education / free education for all children', en: 'The country offers free education up to age sixteen.', cn: '这个国家提供到十六岁的免费教育。' },
+      { w: 'general education', zh: '通识教育；普通教育', scene: '中文：大学要求学理工的学生也得修几门历史和哲学课。', tone: '中文：高校课程语境，中性偏正式。', col: 'a general education requirement / courses in general education', en: 'Every student takes a few general education courses.', cn: '每个学生都要修几门通识课。' },
+      { w: 'public education', zh: '公共教育；公办教育', scene: '中文：镇上的学校由政府出钱办，学费很低。', tone: '中文：政策与制度语境，中性。', col: 'fund public education / a public education system', en: 'Most children here go through public education.', cn: '这里大多数孩子接受的是公办教育。' }
+    ]},
+    { line: '大学及以上说 higher education，私人出钱办的归到 private education，工作以后还想学是 continuing education，在职人员的短期培训班叫 in-service training course。', items: [
+      { w: 'higher education', zh: '高等教育', scene: '中文：报道说今年考上大学的人数又创了新高。', tone: '中文：新闻与政策语境，正式。', col: 'access to higher education / the higher education sector', en: 'More women than men now enter higher education.', cn: '现在进入高等教育的女性多于男性。' },
+      { w: 'private education', zh: '民办教育；私立教育', scene: '中文：街角那所补习学校是私人开的，收费不低，报名还要排队。', tone: '中文：政策与择校语境，中性。', col: 'the private education sector / spend money on private education', en: 'In the cities private education has grown fast.', cn: '民办教育在城市里发展很快。' },
+      { w: 'continuing education', zh: '继续教育', scene: '中文：工作了十年的人周末回来上课，想换个专业重新开始。', tone: '中文：成人学习语境，中性偏正式。', col: 'a centre for continuing education / enrol in continuing education', en: 'The college runs a continuing education programme.', cn: '这所学院开设继续教育项目。' },
+      { w: 'in-service training course', zh: '在职培训班', scene: '中文：公司让新来的会计去上一个不脱产的三天课程。', tone: '中文：人事与培训语境，正式。', col: 'attend an in-service training course / a short in-service training course', en: 'Nurses here must take an in-service training course each year.', cn: '这里的护士每年要上一个在职培训班。' }
+    ]},
+    { line: '初中说 junior high school，高中说 senior high school，统称中学用 secondary school，大学附设的中学叫 attached middle school。', items: [
+      { w: 'junior high school', zh: '初中', scene: '中文：孩子刚上初中，书包一下沉了不少，作业本也多了。', tone: '中文：口语，家长与学校话题，美式说法。', col: 'finish junior high school / a junior high school teacher', en: 'My cousin starts junior high school this autumn.', cn: '我表弟今年秋天上初中。' },
+      { w: 'senior high school', zh: '高中', scene: '中文：高三教室后墙贴着倒计时牌，数字一天天变小。', tone: '中文：口语与升学语境，美式说法。', col: 'enter senior high school / senior high school students', en: 'Most senior high school students here study six days a week.', cn: '这里的高中生一周上六天课。' },
+      { w: 'secondary school', zh: '中学（统称）', scene: '中文：表格上让填中学名称，不分初高中，只写一个名字。', tone: '中文：英式说法，表格与官方文件常用。', col: 'a secondary school teacher / finish secondary school', en: 'He taught history at a secondary school for years.', cn: '他在一所中学教了多年历史。' },
+      { w: 'attached middle school', zh: '附属中学', scene: '中文：大学校园边上就是附中，那里的学生常过来借书。', tone: '中文：院校介绍语境，中性。', col: 'an attached middle school of the university', en: 'The attached middle school shares the university\'s sports field.', cn: '附中和大学共用运动场。' }
+    ]},
+    { line: '学生白天来晚上回家的走读学校叫 day school，白天替上班父母看孩子的地方是 day nursery，入学前的班叫 preschool，幼儿园则是 kindergarten。', items: [
+      { w: 'day school', zh: '走读学校；日校', scene: '中文：家长比较两所学校，一所要求住校，一所每天接送。', tone: '中文：择校语境，中性。', col: 'send a child to a day school / a day school for boys', en: 'They chose a day school so she could come home each night.', cn: '他们选了走读学校，这样她每晚能回家。' },
+      { w: 'day nursery', zh: '日间托儿所', scene: '中文：早上八点，父母把孩子送到街角的托儿所，再赶去上班。', tone: '中文：生活场景，中性。', col: 'leave a child at a day nursery / a day nursery place', en: 'The day nursery takes children from six months.', cn: '这家日间托儿所收六个月大的孩子。' },
+      { w: 'preschool', zh: '学前班；幼儿园（美式）', scene: '中文：四岁的孩子在学前班学认颜色、数数，回家还要唱一首歌。', tone: '中文：美式说法，家长口语常用。', col: 'go to preschool / a preschool teacher', en: 'He learned to count at preschool.', cn: '他在学前班学会了数数。' },
+      { w: 'kindergarten', zh: '幼儿园', scene: '中文：幼儿园门口一排小书包挂在钩子上，每个上面贴着名字。', tone: '中文：通用词，日常口语。', col: 'a kindergarten class / start kindergarten', en: 'She cried on her first day at kindergarten.', cn: '她第一天去幼儿园哭了。' }
+    ]},
+    { line: '小学在美国多说 elementary school，口语里也叫 grade school，英国靠考试择优录取的中学是 grammar school，而学龄儿童叫 school-ager。', items: [
+      { w: 'elementary school', zh: '小学（美式）', scene: '中文：孩子背着书包走进挂着彩色画的校门，门口有老师打招呼。', tone: '中文：美式说法，家长口语。', col: 'attend elementary school / an elementary school teacher', en: 'She teaches art at an elementary school.', cn: '她在一所小学教美术。' },
+      { w: 'grade school', zh: '小学（口语）', scene: '中文：老人回忆小时候在村里上小学，走的是土路。', tone: '中文：美式口语，偏生活化。', col: 'in grade school / a grade school friend', en: 'We were in grade school together.', cn: '我们那时一起上小学。' },
+      { w: 'grammar school', zh: '文法学校（英式，择优录取的中学）', scene: '中文：英国的家长在饭桌上讨论孩子能不能考进文法学校。', tone: '中文：英式教育制度语境，中性。', col: 'pass the grammar school exam / a grammar school place', en: 'Only a few children get into a grammar school here.', cn: '这里只有少数孩子能进文法学校。' },
+      { w: 'school-ager', zh: '学龄儿童', scene: '中文：夏令营报名表上按年龄分班，学龄孩子单独列一组。', tone: '中文：教育与社会服务语境，书面。', col: 'programmes for school-agers / a school-ager group', en: 'The centre runs a holiday club for school-agers.', cn: '这个中心为学龄儿童办假期班。' }
+    ]},
+    { line: '报名选校时先分清钱从哪来、学生住不住校：public school 在苏格兰和美国是政府出钱的公立学校，在英格兰却常指收费的老牌公学；private school 靠学费运营；boarding school 强调学生住校吃住都在校内；technical school 教的是能直接上岗的手艺。', items: [
+      { w: 'public school', zh: '公立学校；（英格兰）收费的老牌公学', scene: '家长指着街角那所中学说，孩子走路十分钟就到，学费也不用交。', tone: '中性，但英式英语里含义随地区变，听力里要靠上下文判断', col: 'a public school, go to a public school, public school teachers', en: 'Her son goes to a public school two streets from their flat.', cn: '她儿子上的是离他们家两条街的那所公立学校。' },
+      { w: 'private school', zh: '私立学校，靠学费运营', scene: '招生册上印着一年学费和几个奖学金名额，家长拿着笔在算。', tone: '中性，常和学费、奖学金一起出现', col: 'a private school, private school fees, send a child to a private school', en: 'He moved from a private school to the local college last autumn.', cn: '去年秋天他从一所私立学校转到了当地的学院。' },
+      { w: 'boarding school', zh: '寄宿学校，学生吃住都在校内', scene: '周日傍晚，宿舍楼门口堆着行李箱，家长把孩子送回来就走。', tone: '中性偏正式，强调的是住宿而不只是上课', col: 'a boarding school, board at a boarding school, a boarding school pupil', en: 'A boarding school keeps its pupils on site for the whole term.', cn: '寄宿学校整个学期都让学生住在校内。' },
+      { w: 'technical school', zh: '技校，教具体工种和手艺', scene: '车间里一排学生戴着护目镜学焊接，墙上挂着扳手和图纸。', tone: '中性，偏职业教育语境，和升学话题相对', col: 'a technical school, train at a technical school, a technical school course', en: 'He learned welding at a technical school and started work at nineteen.', cn: '他在一所技校学了焊接，十九岁就开始干活了。' }
+    ]},
+    { line: '这四个都是“上课时间不在普通白天学期里”的学校，差别在什么时候上、教谁、教什么：night school 晚上开课，adult school 专门收成年人补基础或学手艺，vocational school 教的是能直接上岗的技术，spare-time school 只在业余时间开班、学生多是在职的人。', items: [
+      { w: 'night school', zh: '夜校，晚上上课', scene: '下班后匆匆吃口饭就赶七点半那堂课，教室里坐的多是拎着饭盒的上班族。', tone: '口语中性，常和 after work 一起出现', col: 'go to night school, night school classes, teach at a night school', en: 'She goes to night school twice a week after her shift ends.', cn: '她每周两次下班后去上夜校。' },
+      { w: 'adult school', zh: '成人学校，给成年人补基础或学手艺', scene: '报名处坐着几位四五十岁的人，反复问有没有不用考试就能读的班。', tone: '中性，强调学生年龄而不是上课钟点', col: 'an adult school, adult school courses, enrol at an adult school', en: 'The adult school runs free reading and cooking classes on Saturdays.', cn: '这所成人学校周六开设免费的阅读课和烹饪课。' },
+      { w: 'vocational school', zh: '职业学校，教能直接上岗的技术', scene: '实训室里摆着护理床和拆开的发动机，学生分组轮流上手练。', tone: '中性偏正式，常见于升学和就业的讨论', col: 'a vocational school, vocational school training, graduate from a vocational school', en: 'A vocational school trains students for a trade rather than for university.', cn: '职业学校培养的是能做一门手艺的人，而不是为上大学做准备。' },
+      { w: 'spare-time school', zh: '业余学校，只在业余时间开班', scene: '课程表上只有周六周日两栏被填满，工作日一片空白。', tone: '中性，带点年代感的说法，强调“业余”', col: 'a spare-time school, study at a spare-time school, spare-time classes', en: 'A spare-time school holds its lessons at weekends so that workers can attend.', cn: '业余学校把课排在周末，好让上班的人也能来上。' }
+    ]},
+    { line: '成年人把中断的学业接回去有四条路：correspondence school 寄教材、在家自学再把作业寄回去；night school for adults 是专给成年人开的夜班；part-work and part-study school 半工半读，上班和上课轮着来；self-taught examination 则是自己复习之后去参加的统一考试。', items: [
+      { w: 'correspondence school', zh: '函授学校，寄教材、在家学、寄作业', scene: '桌上摊着一沓打印讲义和贴好邮票的回邮信封，一个月才见老师一次。', tone: '中性偏旧，常和 by post、at a distance 一类说法同现', col: 'a correspondence school, enrol with a correspondence school, a correspondence course', en: 'He finished his diploma through a correspondence school while working on a farm.', cn: '他在农场干活的同时，通过一所函授学校读完了文凭。' },
+      { w: 'night school for adults', zh: '成人夜校', scene: '教学楼晚上九点还亮着灯，走出来的全是夹着公文包的成年人。', tone: '中性，比 night school 说得更明确，点明对象是成人', col: 'a night school for adults, evening classes at a night school for adults', en: 'She teaches maths at a night school for adults near the station.', cn: '她在车站附近的一所成人夜校教数学。' },
+      { w: 'part-work and part-study school', zh: '半工半读学校', scene: '学生上午在车间流水线上，下午回教室上两节课，工牌还挂在脖子上。', tone: '中性，带年代感，强调边干活边读书', col: 'a part-work and part-study school, study at a part-work and part-study school', en: 'A part-work and part-study school lets students earn wages while they finish their courses.', cn: '半工半读学校让学生一边挣工资一边把课程读完。' },
+      { w: 'self-taught examination', zh: '自学考试', scene: '考场门口贴着一张长长的科目表，考生都是自己在家复习来的，没人给他们上课。', tone: '中性偏正式，教育体系里的固定说法', col: 'sit the self-taught examination, pass the self-taught examination', en: 'She passed the self-taught examination in law after three years of evening study.', cn: '她晚上自学了三年，通过了法律专业的自学考试。' }
+    ]},
+    { line: '报名表上常见的四种“班”，看的是收谁、上多久、让不让外人看：class for advanced studies 是已有底子的人回来进修的班，short-term training course 只上几天到几周、学一项具体技能，open class 允许旁听、家长或同行可以进来看，school timetable 根本不是班，是全校的课表。', items: [
+      { w: 'class for advanced studies', zh: '进修班，给已有基础的人回来深造', scene: '报名表要求填现有学历和工作年限，教室里的人个个都有几年经验。', tone: '中性偏正式，有回炉深造的味道', col: 'a class for advanced studies, join a class for advanced studies', en: 'She joined a class for advanced studies in statistics to prepare for a new post.', cn: '为了换岗，她报了一个统计学的进修班。' },
+      { w: 'short-term training course', zh: '短期培训班，几天到几周', scene: '通知上写着为期两周、每周三个晚上，结课发一张证明。', tone: '中性，强调时间短、目标明确', col: 'a short-term training course, run a short-term training course, complete a short-term training course', en: 'The centre runs a short-term training course in first aid every month.', cn: '这个中心每个月办一期急救短期培训班。' },
+      { w: 'open class', zh: '公开课，允许旁听、外人可以来看', scene: '教室后排坐着几位家长和别的老师，一边听一边在本子上记。', tone: '中性，常和 sit in on、observe 一起用', col: 'an open class, sit in on an open class, an open class for parents', en: 'Parents may sit in on an open class on Friday afternoon.', cn: '家长可以在周五下午旁听一节公开课。' },
+      { w: 'school timetable', zh: '学校课表，全校排课的时间表', scene: '办公室门边钉着一张格子表，不同颜色标出各班的课和任课老师。', tone: '中性说明性，注册和选课场景里常出现', col: 'a school timetable, print the school timetable, check the school timetable', en: 'The school timetable is pinned beside the office door, so nobody has an excuse.', cn: '学校课表就钉在办公室门边，谁也没法说不知道。' }
+    ]},
+    { line: '问“你们怎么算学期、怎么算毕业”时会碰到这四个词：the credit system 按学分累计，修满就毕业；the trimester system 把一学年切成三个学期；a double BA degree system 让一个人同时修两个文学学士；term 就是最普通的“学期”。', items: [
+      { w: 'the credit system', zh: '学分制，按学分累计毕业', scene: '选课系统里每门课后面都标着几个学分，凑够数才能毕业。', tone: '中性偏正式，谈学历教育时用', col: 'the credit system, run on the credit system, under the credit system', en: 'Most master\'s courses here use the credit system rather than a fixed timetable.', cn: '这里的硕士课程大多采用学分制，而不是固定课表。' },
+      { w: 'the trimester system', zh: '三学期制，一学年分三个学期', scene: '校历把一年切成三段，每段十来周，假期也跟着分成三次。', tone: '中性偏正式，谈校历时出现', col: 'the trimester system, adopt the trimester system, under the trimester system', en: 'The college moved to the trimester system so that students could finish in two years.', cn: '这所学院改成了三学期制，学生两年就能读完。' },
+      { w: 'a double ba degree system', zh: '双文学学士制，同时修两个文学学士', scene: '招生册上写着四年里在两个系之间跑，毕业拿两张学位证。', tone: '中性偏正式，常见于国际项目和合作办学的介绍', col: 'a double BA degree system, run a double BA degree system', en: 'The faculty runs a double BA degree system with a partner college in Lyon.', cn: '这个学院和里昂的一所合作学院合办双文学学士制。' },
+      { w: 'term', zh: '学期，最普通的说法', scene: '开学第一天，同学在走廊上问这学期几号上课、几号放假。', tone: '口语中性，前面直接加 autumn、spring 就行', col: 'the autumn term, next term, at the start of term', en: 'The autumn term begins on 20 September and ends before Christmas.', cn: '秋季学期九月二十日开学，圣诞节前结束。' }
+    ]},
+    { line: '填表和面试最容易被追问的一组：period of schooling 问的是你读了几年，record of formal schooling 问的是你最高的学历层次，school record 是校内成绩的记录，graduation appraisal 是毕业时导师写的那段评语。', items: [
+      { w: 'period of schooling', zh: '学习年限，读了几年', scene: '表格里一栏问这个专业要读几年，旁边写着“两年全日制”。', tone: '中性偏正式，招生简章和表格里常见', col: 'a period of schooling, the period of schooling for a diploma', en: 'The period of schooling for this diploma is two years of full-time study.', cn: '这个文凭的学习年限是两年全日制。' },
+      { w: 'record of formal schooling', zh: '学历，受正规教育的层次', scene: '求职表有一栏写着最高学历，右边还要填毕业院校和毕业时间。', tone: '正式，简历和入职材料里的说法', col: 'a record of formal schooling, state your record of formal schooling', en: 'The application form asks for your record of formal schooling and your work history.', cn: '申请表要求填写你的学历和工作经历。' },
+      { w: 'school record', zh: '在校成绩记录', scene: '转学时对方要过去三年的成绩记录，还得盖学校公章。', tone: '中性，偏校内行政的说法', col: 'a school record, check the school record, an outstanding school record', en: 'His school record shows steady improvement in maths and physics.', cn: '他的在校成绩记录显示数学和物理稳步提高。' },
+      { w: 'graduation appraisal', zh: '毕业鉴定，导师写的评语', scene: '毕业材料最后一页是班主任写的评语，签了名，还压了章。', tone: '正式，带评价和总结的意味', col: 'a graduation appraisal, write a graduation appraisal', en: 'Your tutor writes the graduation appraisal before your file is sent out.', cn: '你的档案寄出之前，导师会先写好毕业鉴定。' }
+    ]},
+    { line: '毕业前后会听到的四件事，顺序大概也是这样：graduation field work 是毕业前的实地实习，graduation ceremony 是穿袍子发证书那场典礼，graduation certificate 是最后拿到手的那张证，alma mater 是毕业以后你称呼母校的说法。', items: [
+      { w: 'graduation field work', zh: '毕业实习，毕业前的实地实习', scene: '医院走廊里，实习生跟着带教老师查房，手册上每去一次要签一个字。', tone: '中性偏正式，培养方案里固定的一项', col: 'graduation field work, do one\'s graduation field work, a graduation field work report', en: 'Her graduation field work lasted six weeks in a local clinic.', cn: '她的毕业实习在一家本地诊所做了六个星期。' },
+      { w: 'graduation ceremony', zh: '毕业典礼', scene: '大礼堂里一排排穿袍子的学生，台上念名字、握手、拍照。', tone: '中性偏正式，喜庆场合用语', col: 'attend the graduation ceremony, hold a graduation ceremony, a graduation ceremony speech', en: 'The graduation ceremony is held in the main hall and lasts about two hours.', cn: '毕业典礼在主礼堂举行，大约持续两个小时。' },
+      { w: 'graduation certificate', zh: '毕业证书', scene: '教务窗口前排着队，学生拿着身份证来领那张硬纸证书。', tone: '中性偏正式，材料清单上的一项', col: 'a graduation certificate, collect a graduation certificate, a copy of the graduation certificate', en: 'You can collect your graduation certificate from the office after Friday.', cn: '周五以后你可以到办公室领毕业证书。' },
+      { w: 'alma mater', zh: '母校', scene: '校友回校参加活动，横幅上写着欢迎回到母校，老同学在门口拥抱。', tone: '略带感情、偏书面，演讲和致辞里常见', col: 'one\'s alma mater, return to one\'s alma mater, a former alma mater', en: 'She came back to her alma mater to talk about her first year as a reporter.', cn: '她回到母校，讲了讲自己当记者的第一年。' }
+    ]},
+    { line: '学校开会时听到的四个头衔，管的事不一样：teaching and administrative staff 是老师和行政加在一起的全体教职工，dean of studies 管教务和课表，chairperson 是主持会议的那位主席，vice-chairman 是副主席、主席不在时顶上。', items: [
+      { w: 'teaching and administrative staff', zh: '教职员工，老师和行政人员', scene: '开学大会上，前排坐老师，后排坐办公室和后勤的人，签到分两张表。', tone: '正式，通知和文件里的统称', col: 'teaching and administrative staff, a meeting of teaching and administrative staff', en: 'All teaching and administrative staff meet in the hall on Monday morning.', cn: '全体教职员工周一上午在礼堂开会。' },
+      { w: 'dean of studies', zh: '教务长，主管教学安排', scene: '学生为了换课找到教务办公室，桌上摊着全校各班的课表。', tone: '正式，纯职务名，不带感情色彩', col: 'the dean of studies, consult the dean of studies', en: 'The dean of studies decides which classes run in each term.', cn: '哪门课在哪一学期开，由教务长决定。' },
+      { w: 'chairperson', zh: '主席，主持会议的人', scene: '有人敲了敲杯子说时间到了，请大家坐下，把手机调静音。', tone: '正式但中性，特意不区分性别', col: 'the chairperson of the committee, elect a chairperson, act as chairperson', en: 'The chairperson opened the meeting and asked for the minutes of the last one.', cn: '主席宣布开会，并让人念上一次的会议记录。' },
+      { w: 'vice-chairman', zh: '副主席', scene: '主席临时出差，副主席坐到主位上替她主持，说话时先说明这是代为主持。', tone: '正式职务名，带男性后缀，实际常男女通用', col: 'the vice-chairman, appoint a vice-chairman, deputy to the vice-chairman', en: 'The vice-chairman took the minutes while the chairman was away.', cn: '主席不在的时候，副主席负责做会议记录。' }
+    ]},
+    { line: '排课表时用来区分老师的四个说法：full-time teacher 是编制内全职、一周排满课的老师，part-time teacher 只来带几个班、按课时拿钱，teaching group 不是人而是把同科老师编在一起的教学组，guest speaker 是外面请来讲一次就走的人。', items: [
+      { w: 'full-time teacher', zh: '专职教师，全职', scene: '办公室墙上贴着任课表，有几个名字后面跟着四个班。', tone: '中性偏正式，人事和排课语境', col: 'a full-time teacher, a full-time teaching post', en: 'A full-time teacher here takes four classes a week and sits on two committees.', cn: '这里的专职教师一周上四个班的课，还要参加两个委员会。' },
+      { w: 'part-time teacher', zh: '兼职教师，按课时计酬', scene: '傍晚才来学校，上完两节课就拎包走，办公室里没有固定座位。', tone: '中性，常和课时费、合同一起出现', col: 'a part-time teacher, work as a part-time teacher, a part-time teaching contract', en: 'A part-time teacher covers the evening group three nights a week.', cn: '一位兼职教师每周三个晚上给晚间班上课。' },
+      { w: 'teaching group', zh: '教学组，按科目编在一起的老师', scene: '每周三下午，教同一门课的老师聚在小教室对进度、换练习题。', tone: '中性偏正式，校内的组织单位', col: 'a teaching group, the head of a teaching group, a teaching group meeting', en: 'Our teaching group meets on Wednesday to compare notes on the same unit.', cn: '我们教学组每周三碰头，交流同一单元的情况。' },
+      { w: 'guest speaker', zh: '特邀讲者，外面请来讲一次的人', scene: '讲座海报上写着主讲人来自本地博物馆，只来这一次，之后没有课。', tone: '中性偏正式，活动通知里常见', col: 'a guest speaker, invite a guest speaker, a guest speaker session', en: 'A guest speaker from the city museum gave the Friday lecture.', cn: '周五的讲座请了市博物馆的一位特邀讲者。' }
+    ]},
+    { line: '同一间教室里这四个人身份完全不同：underclassman 是大一、大二的低年级生，graduate student 是本科毕业以后在读研的人，graduating student 是今年就要毕业的应届生，this year\'s graduate 说的是今年刚拿到学位的那一位。', items: [
+      { w: 'underclassman', zh: '大一、大二的低年级学生', scene: '迎新周里，学长带着一群刚入学的学生在校园里认路、认食堂。', tone: '中性，美式校园说法，和 upperclassman 相对', col: 'an underclassman, underclassmen must live on campus', en: 'Every underclassman has to attend the library induction in the first week.', cn: '每个低年级学生第一周都必须参加图书馆导览。' },
+      { w: 'graduate student', zh: '研究生（美式）；也指毕业生', scene: '实验室里最晚走的那位，桌上堆着论文打印稿和几盒数据。', tone: '中性，美式英语里多指在读研究生', col: 'a graduate student, a graduate student in chemistry, graduate student housing', en: 'She is a graduate student in chemistry and runs the lab on Sundays.', cn: '她是化学专业的研究生，周日负责管实验室。' },
+      { w: 'graduating student', zh: '应届毕业生，今年要毕业的学生', scene: '五月的走廊上，一群人在量袍子尺寸、填就业去向表。', tone: '中性偏正式，学校通知里用得多', col: 'a graduating student, graduating students must apply early', en: 'Each graduating student receives a handbook about the ceremony in April.', cn: '每个应届毕业生四月都会拿到一本关于典礼的手册。' },
+      { w: 'this year\'s graduate', zh: '今年毕业的那位（毕业生）', scene: '系里介绍时指了指后排，说这位是今年刚毕业的，现在在本地一家公司做事。', tone: '口语，带“就这一届、就这一年”的强调', col: 'this year\'s graduate, this year\'s graduates in the department', en: 'She is this year\'s graduate with the highest mark in the department.', cn: '她是今年毕业、系里分数最高的那一位。' }
+    ]},
+    { line: '学生会的层级从大到小：president of student union 是主席，vice-president of student union 是副主席，student union officer 是干事、负责具体活动，student union 则是整个组织本身。', items: [
+      { w: 'president of student union', zh: '学生会主席', scene: '开学典礼上，学生代表上台讲话，介绍这学期的活动安排。', tone: '正式，纯职务名', col: 'the president of student union, elect a president of student union', en: 'She was elected president of student union in the second week of term.', cn: '她在学期第二周当选学生会主席。' },
+      { w: 'vice-president of student union', zh: '学生会副主席', scene: '主席在忙活动，副主席在群里回消息、排志愿者班次。', tone: '正式，纯职务名', col: 'the vice-president of student union, deputy to the vice-president of student union', en: 'He became vice-president of student union after two years on the committee.', cn: '他在委员会干了两年后当上了学生会副主席。' },
+      { w: 'student union officer', zh: '学生会干事／工作人员', scene: '摊位前坐着负责登记的人，胸前挂一张工作牌，谁来都先问名字。', tone: '中性，泛指在学生会做事的人', col: 'a student union officer, a student union officer on duty', en: 'A student union officer will meet you at the gate and show you the room.', cn: '会有一位学生会工作人员在门口接你，带你去看教室。' },
+      { w: 'student union', zh: '学生会（整个组织）', scene: '楼下整层都是学生会的房间，墙上贴满活动海报。', tone: '中性，指组织本身而不是某个人', col: 'the student union, join the student union, the student union building', en: 'The student union runs a free bus to the station on Sunday evenings.', cn: '学生会周日晚上有免费巴士去车站。' }
+    ]},
+    { line: '同一间屋子里四种不同身份的人：fellow student 是同校同班的同学，peer adviser 是高年级来带新生的学生顾问，attendant 是到场签到出席的人，candidate 是来应试或申请学位的人。', items: [
+      { w: 'fellow student', zh: '同校同学，一起上课的人', scene: '图书馆里邻座递来一张纸条，问要不要一起去买杯咖啡歇一会儿。', tone: '中性，比 classmate 更书面一点', col: 'a fellow student, ask a fellow student for notes', en: 'A fellow student lent me her notes the week I was ill.', cn: '我生病那一周，一位同学把笔记借给了我。' },
+      { w: 'peer adviser', zh: '高年级学生顾问，带新生的学长学姐', scene: '开学第一天，一个只大两岁的学生带新生去办卡、认教室。', tone: '中性偏正式，学校服务的名称', col: 'a peer adviser, see a peer adviser, the peer adviser scheme', en: 'My peer adviser showed me how to borrow books and where to print.', cn: '我的学生顾问教我怎么办借书、在哪儿打印。' },
+      { w: 'attendant', zh: '出席者，到场的人', scene: '门口摆着签到本，来的人先写上名字和单位，再领一张胸牌。', tone: '正式，会议和仪式上的用语', col: 'an attendant, the attendants at the ceremony, a list of attendants', en: 'Every attendant signed the register and took a name badge.', cn: '每位出席者都在签到本上签了名，还领了胸牌。' },
+      { w: 'candidate', zh: '应试者；攻读学位的人', scene: '考场外有人核对身份证和准考证，一个个叫号进去。', tone: '正式，考试和学位申请的语境', col: 'a candidate, a candidate for the degree, shortlist a candidate', en: 'Each candidate sits a short interview before the written paper.', cn: '每位应试者在笔试之前都要参加一个简短的面试。' }
+    ]},
+    { line: '上课时会听到的四个动作，都是一个学生在一节课里的不同表现：take notes 是把老师讲的记下来，pose a question 是举手提出一个问题，class discussion 是全班一起谈，speak before class 是站到前面当着全班发言。', items: [
+      { w: 'take notes', zh: '记笔记', scene: '讲台上语速很快，下面一片翻本子和敲键盘的声音。', tone: '中性，最日常的课堂说法', col: 'take notes, take notes during a lecture, take notes by hand', en: 'Students take notes during the lecture and type them up afterwards.', cn: '学生上课时记笔记，课后打到电脑里。' },
+      { w: 'pose a question', zh: '提出问题', scene: '讲座快结束时，主持人说还有几分钟，可以提一个问题。', tone: '中性偏正式，比 ask a question 书面', col: 'pose a question, pose a question to the panel, pose a difficult question', en: 'Anyone who wants to pose a question should wait for the microphone.', cn: '想提问的人请等话筒递过来。' },
+      { w: 'class discussion', zh: '课堂讨论，全班一起谈', scene: '老师把问题写在白板上，四人一组说了十分钟，再回到全班。', tone: '中性，教学安排用语', col: 'a class discussion, lead a class discussion, take part in a class discussion', en: 'We had a class discussion about the reading before the tutor summed it up.', cn: '我们围绕那篇阅读做了一次课堂讨论，最后导师做了总结。' },
+      { w: 'speak before class', zh: '在课堂上（全班）发言', scene: '每周有一节课，几个学生站在前面讲十分钟，其余人提问。', tone: '中性，课堂活动通知里的说法', col: 'speak before class, speak before the class, a chance to speak before class', en: 'Two or three students speak before class each week and the rest ask questions.', cn: '每周有两三个学生在全班面前发言，其余人提问。' }
+    ]},
+    { line: '课后想找人帮忙时的四种说法：outside reading 是老师指定的课外阅读，individual guidance 是一对一的单独辅导，meet lecturer 是约见讲师本人，ask for extention 是申请延长期限——注意词表把它拼成了 extention，正确拼法是 extension。', items: [
+      { w: 'outside reading', zh: '课外阅读，老师指定的课外读物', scene: '课程说明最后一行写着每周另有两小时课外阅读，还要写摘要。', tone: '中性偏正式，课程大纲用语', col: 'outside reading, outside reading list, do the outside reading', en: 'The tutor gives us outside reading every week and expects a short summary.', cn: '导师每周都给我们布置课外阅读，还要求交一份简短摘要。' },
+      { w: 'individual guidance', zh: '单独辅导，一对一', scene: '每周四下午，学生一个个进小办公室，谈自己的论文进度。', tone: '中性偏正式，教学支持语境', col: 'individual guidance, receive individual guidance, individual guidance sessions', en: 'Students who fall behind can ask for individual guidance from the tutor.', cn: '跟不上的学生可以向导师申请单独辅导。' },
+      { w: 'meet lecturer', zh: '见讲师，约见任课老师', scene: '办公室门上贴着答疑时间，学生在走廊上排队等，手里捏着问题清单。', tone: '中性，通知和约见语境里的固定搭配', col: 'meet lecturer, meet lecturers during office hours', en: 'You can meet lecturers in room 12 during office hours.', cn: '你可以在答疑时间去十二号房间见讲师。' },
+      { w: 'ask for extention', zh: '申请延期（词表把 extension 拼成了 extention）', scene: '论文交不上，学生写信说明自己生病，请求多给一周。', tone: '中性，邮件里用；词表拼作 extention，正确拼法是 extension', col: 'ask for extention, ask for an extension of the deadline', en: 'If you are ill, you can ask for extention with a doctor\'s note.', cn: '如果生病了，可以凭医生证明申请延期。' }
+    ]},
+    { line: '交论文前会碰到的四个词，分属三个阶段：review the draft 是请人先看一遍初稿，write up 是把实验或调查写成正式文字，rough picture 是先画个大概的草图，flow chart 是把步骤用箭头串起来的流程图。', items: [
+      { w: 'review the draft', zh: '看初稿，检查草稿', scene: '导师把打印稿摊在桌上，用红笔划了几处，说下周再改一版。', tone: '中性偏正式，写作指导语境', col: 'review the draft, review the first draft, ask a tutor to review the draft', en: 'Ask a friend to review the draft before you send it to the journal.', cn: '寄给期刊之前，先找个朋友看看初稿。' },
+      { w: 'write up', zh: '把（实验、调查）写成正式文字', scene: '实验做完了，数据都在表格里，接下来两周要写成报告。', tone: '中性，科研和课程作业里常用', col: 'write up, write up the results, write up a report', en: 'You need two weeks to write up the results before the deadline.', cn: '截止日期之前，你需要两周时间把结果写成报告。' },
+      { w: 'rough picture', zh: '草图，先画个大概', scene: '白板上几笔勾出场地轮廓，标了入口和停车场，说细节以后再补。', tone: '口语，强调“大概、不精确”', col: 'a rough picture, draw a rough picture, give a rough picture of', en: 'The first page gives a rough picture of the site and the main paths.', cn: '第一页大致画出了这块场地和几条主路。' },
+      { w: 'flow chart', zh: '流程图，用箭头串起步骤', scene: '报告第二页是一串方框和箭头，从报名一直指到发证。', tone: '中性偏技术，报告和说明文里常见', col: 'a flow chart, draw a flow chart, a flow chart of the process', en: 'Draw a flow chart of the process so the reader can follow each step.', cn: '把这个流程画成流程图，读者才能一步步跟下来。' }
+    ]},
+    { line: '开题那节课上老师会说的四句话：choose your topic 让你自己定题目，tutorial topics 是讨论课上发下来的题目清单，a brief account 是要你简要讲一遍内容，a brief rundown 是更口语的“把要点过一遍”。', items: [
+      { w: 'choose your topic', zh: '自选题目', scene: '课程说明写着头两周自己定题，第三周交一页提纲。', tone: '中性，教学指令的口气', col: 'choose your topic, choose your topic early, a chance to choose your topic', en: 'You should choose your topic by Friday and email it to the tutor.', cn: '你最好在周五之前定好题目，用邮件发给导师。' },
+      { w: 'tutorial topics', zh: '讨论课的题目（清单）', scene: '课程网页上列着十二个题目，每周讨论一个，下周的提前放出来。', tone: '中性偏正式，课程材料用语', col: 'tutorial topics, a list of tutorial topics, sign up for tutorial topics', en: 'The tutorial topics are posted online a week before each session.', cn: '每次讨论课之前一周，讨论题目会挂到网上。' },
+      { w: 'a brief account', zh: '简要介绍，简要叙述', scene: '开题时老师让你用两分钟说说打算怎么做这个题。', tone: '中性偏正式，书面和口头都能用', col: 'a brief account, give a brief account of, a brief account of the method', en: 'She gave a brief account of her findings in the first ten minutes.', cn: '她用了头十分钟简要介绍了自己的发现。' },
+      { w: 'a brief rundown', zh: '概要，口头把要点过一遍', scene: '会前负责人用几分钟把流程和注意事项讲了一遍，然后大家进场。', tone: '口语偏随意，比 account 更有“过一遍”的感觉', col: 'a brief rundown, give a brief rundown of, a brief rundown on the schedule', en: 'He gave a brief rundown of the schedule before the visitors arrived.', cn: '参观的人来之前，他把日程简要讲了一遍。' }
+    ]},
+    { line: '讲座课表上并排出现的四个学科名，听的时候靠内容分辨：botany 讲植物，zoology 讲动物，sociology 讲人群和社会关系，linguistics 讲语言本身怎么运作，而不是怎么学一门外语。', items: [
+      { w: 'botany', zh: '植物学', scene: '温室里一排学生拿着放大镜看叶脉，本子上画着花的剖面图。', tone: '中性，学科名，讲座标题里常见', col: 'botany, a botany lecture, study botany', en: 'She took botany as her second subject and spent Fridays in the glasshouse.', cn: '她把植物学选作第二专业，每周五都泡在温室里。' },
+      { w: 'zoology', zh: '动物学', scene: '实验室里摆着标本和显微镜，讲的是鸟喙形状和食物之间的关系。', tone: '中性，学科名', col: 'zoology, a zoology department, a zoology field trip', en: 'The zoology lecture on bird migration moved to Thursday morning.', cn: '那场讲鸟类迁徙的动物学讲座改到了周四上午。' },
+      { w: 'sociology', zh: '社会学', scene: '讨论课上发的是问卷样本，问的是居民对社区活动的看法。', tone: '中性，学科名', col: 'sociology, a sociology seminar, applied sociology', en: 'He is reading sociology and writing about how neighbours share space.', cn: '他在读社会学，论文写的是邻居之间怎么共用空间。' },
+      { w: 'linguistics', zh: '语言学', scene: '黑板上写着几组音标，老师让学生比较两个地方话的发音差别。', tone: '中性，学科名，注意和“学外语”不是一回事', col: 'linguistics, a linguistics course, applied linguistics', en: 'Linguistics looks at how sounds, words and grammar carry meaning.', cn: '语言学研究的是声音、词和语法怎么承载意义。' }
+    ]},
+    { line: '四个偏实用的学科，区别在它们各自拿什么当工具：engineering 把原理变成桥、机器和程序，accounting 管账目和报表，banking 研究银行和金融业务，biochemistry 用化学解释生命过程。', items: [
+      { w: 'engineering', zh: '工程学', scene: '车间里学生在焊一块金属支架，旁边摊着图纸和计算本。', tone: '中性，学科名，也指工程行业', col: 'engineering, a degree in engineering, civil engineering', en: 'She switched from physics to engineering in her second year.', cn: '她大二时从物理转到了工程学。' },
+      { w: 'accounting', zh: '会计学', scene: '桌上摊着资产负债表，学生一行行核对数字对不对得上。', tone: '中性，学科名，也指会计这一行', col: 'accounting, an accounting course, a career in accounting', en: 'Accounting is a popular choice for people who return to study later.', cn: '会计学是很多工作几年后回来读书的人的首选。' },
+      { w: 'banking', zh: '银行学，银行业务', scene: '讲座请来一位在银行做了二十年的人，讲贷款怎么审核。', tone: '中性，学科名也可以指行业', col: 'banking, a banking course, a career in banking', en: 'He spent ten years in banking before he started teaching finance.', cn: '他教金融之前在银行业干了十年。' },
+      { w: 'biochemistry', zh: '生物化学', scene: '实验台上摆着离心机和试剂，报告要写酶的反应速度。', tone: '中性，学科名', col: 'biochemistry, a biochemistry lab, a degree in biochemistry', en: 'Biochemistry sits between biology and chemistry and borrows methods from both.', cn: '生物化学介于生物学和化学之间，两边的方法都用。' }
+    ]},
   ];
 
   const SOLOS = [

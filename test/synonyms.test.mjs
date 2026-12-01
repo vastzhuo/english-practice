@@ -6,7 +6,7 @@ import vm from 'node:vm';
 
 const root = path.resolve(import.meta.dirname, '..');
 
-// The synonym bank grew in seven appended content batches, none of which
+// The synonym bank grew in eight appended content batches, none of which
 // touches the groups that were already there:
 //   content/synonym-batch-1 — 25 semantic groups holding 97 headwords
 //   content/synonym-batch-2 — 25 semantic groups holding 96 headwords
@@ -17,6 +17,8 @@ const root = path.resolve(import.meta.dirname, '..');
 //     headwords taken from the 雅思听力场景词汇 collections (IELTS listening scenes)
 //   content/synonym-batch-7 — 75 semantic groups holding 300 headwords, again
 //     all from the 雅思听力场景词汇 collections and each group exactly 4 words
+//   content/synonym-batch-8 — 75 semantic groups holding 300 headwords, taken
+//     from the remaining 其他 / 课业及活动 / 讲座讲课 scene pools
 // GROUPS_BEFORE is the count of groups that existed before batch 1.
 const GROUPS_BEFORE = 439;
 const BATCH1 = [
@@ -259,8 +261,86 @@ const BATCH7 = [
   ['opening speech', 'closing speech', 'agenda', 'session'],
   ['canyon', 'cavern', 'channel', 'crest']
 ];
+// Batch 8: the remaining 其他 / 课业及活动 / 讲座讲课 scene pools, 75 groups of 4.
+const BATCH8 = [
+  ['horse', 'mare', 'pony', 'thoroughbred'],
+  ['ox', 'buffalo', 'bull', 'cow'],
+  ['antelope', 'gazelle', 'deer', 'reindeer'],
+  ['giraffe', 'elephant', 'rhinoceros', 'hippopotamus'],
+  ['cat', 'puma', 'leopard', 'wildcat'],
+  ['otter', 'fox', 'squirrel', 'ferret'],
+  ['dormouse', 'beaver', 'marmot', 'chinchilla'],
+  ['monkey', 'chimpanzee', 'gorilla', 'orangutan'],
+  ['anteater', 'koala', 'bat', 'walrus'],
+  ['amphibian', 'aquatic', 'invertebrate', 'vertebrate'],
+  ['cold-blooded animal', 'warm-blooded animal', 'spineless', 'mollusk'],
+  ['carnivore', 'herbivore', 'carnivorous', 'herbivorous'],
+  ['omnivorous', 'predatory', 'primate', 'beast'],
+  ['animal adaptation', 'animal cognition', 'rear', 'cross breed'],
+  ['evergreen plant', 'marsh plant', 'aquatic plant', 'tundra plant'],
+  ['conservatory', 'plantation', 'aquaculture', 'commercially grow'],
+  ['broadleaf', 'fern', 'chlorophyll', 'botanical'],
+  ['root', 'sucker', 'spring up', 'parent plant'],
+  ['specimen', 'antibody', 'carbohydrate', 'one-celled'],
+  ['latitude', 'longitude', 'hemisphere', 'horizon'],
+  ['plain', 'basin', 'sea floor', 'riverbed'],
+  ['lava', 'crater', 'crust', 'mantle'],
+  ['maritime', 'nautical', 'terrestrial', 'glacial'],
+  ['evaporate', 'vapor', 'water wave', 'dust'],
+  ['meteorology', 'arctic', 'tropical condition', 'shady'],
+  ['vacant position', 'full-time job', 'part-time job', 'bonus'],
+  ['interview', 'respondent', 'interviewee', 'interpretation'],
+  ['research assistant', 'consultant', 'coordinator', 'student officer'],
+  ['dorm-mate', 'team mate', 'floor senior', 'floor coordinator'],
+  ['dorm president', 'student accommodation', 'storeroom', 'school square'],
+  ['administrating office', 'language centre', 'academic conference hall', 'data centre'],
+  ['tennis courts', 'entertainment centre', 'student bank', 'paper shop'],
+  ['stationery', 'coloured pens', 'cardboard', 'clip'],
+  ['black coffee', 'white coffee', 'coffee pot', 'caffeine'],
+  ['dairy', 'liquor', 'alcoholic', 'convenience food'],
+  ['doughnut', 'toast', 'pastry', 'bakery'],
+  ['salad', 'sea food', 'speciality', 'cuisine'],
+  ['bitter', 'spicy', 'canned', 'malnourished'],
+  ['recipe', 'calorie', 'aromatizer', 'flavor'],
+  ['input in education', 'financial allocation', 'tax revenue', 'service trade'],
+  ['efficiency in school management', 'optimize the teaching staff', 'basic framework', 'practice regional planning'],
+  ['incoming labor force', 'exhaustion of human resources', 'communal participation', 'professional ethics'],
+  ['literacy class', 'inculcate', 'project hope', 'demonstration pilot project'],
+  ['key university', 'polytechnic university', 'agricultural university', 'medical university'],
+  ['engineering institute', 'agricultural college', 'colleges of art', 'teachers\' college'],
+  ['institute of traditional chinese medicine', 'conservatory of music', 'academy of fine arts', 'physical culture institute'],
+  ['state college', 'junior college', 'residential college', 'community college'],
+  ['branch school', 'key school', 'parking metre', 'parking regulations'],
+  ['research project', 'heavy load', 'big assignment', 'word limit'],
+  ['submit', 'turn in', 'hand in date', 'due'],
+  ['a required course', 'an elective course', 'extra-curricular activity', 'instruction after class'],
+  ['pre-school education', 'pre-elementary education', 'primary education', 'tertiary education'],
+  ['universal education', 'free education', 'general education', 'public education'],
+  ['higher education', 'private education', 'continuing education', 'in-service training course'],
+  ['junior high school', 'senior high school', 'secondary school', 'attached middle school'],
+  ['day school', 'day nursery', 'preschool', 'kindergarten'],
+  ['elementary school', 'grade school', 'grammar school', 'school-ager'],
+  ['public school', 'private school', 'boarding school', 'technical school'],
+  ['night school', 'adult school', 'vocational school', 'spare-time school'],
+  ['correspondence school', 'night school for adults', 'part-work and part-study school', 'self-taught examination'],
+  ['class for advanced studies', 'short-term training course', 'open class', 'school timetable'],
+  ['the credit system', 'the trimester system', 'a double ba degree system', 'term'],
+  ['period of schooling', 'record of formal schooling', 'school record', 'graduation appraisal'],
+  ['graduation field work', 'graduation ceremony', 'graduation certificate', 'alma mater'],
+  ['teaching and administrative staff', 'dean of studies', 'chairperson', 'vice-chairman'],
+  ['full-time teacher', 'part-time teacher', 'teaching group', 'guest speaker'],
+  ['underclassman', 'graduate student', 'graduating student', 'this year\'s graduate'],
+  ['president of student union', 'vice-president of student union', 'student union officer', 'student union'],
+  ['fellow student', 'peer adviser', 'attendant', 'candidate'],
+  ['take notes', 'pose a question', 'class discussion', 'speak before class'],
+  ['outside reading', 'individual guidance', 'meet lecturer', 'ask for extention'],
+  ['review the draft', 'write up', 'rough picture', 'flow chart'],
+  ['choose your topic', 'tutorial topics', 'a brief account', 'a brief rundown'],
+  ['botany', 'zoology', 'sociology', 'linguistics'],
+  ['engineering', 'accounting', 'banking', 'biochemistry']
+];
 
-const BATCHES = [BATCH1, BATCH2, BATCH3, BATCH4, BATCH5, BATCH6, BATCH7];
+const BATCHES = [BATCH1, BATCH2, BATCH3, BATCH4, BATCH5, BATCH6, BATCH7, BATCH8];
 const BATCH1_WORDS = BATCH1.flat();
 const BATCH2_WORDS = BATCH2.flat();
 const BATCH3_WORDS = BATCH3.flat();
@@ -268,7 +348,8 @@ const BATCH4_WORDS = BATCH4.flat();
 const BATCH5_WORDS = BATCH5.flat();
 const BATCH6_WORDS = BATCH6.flat();
 const BATCH7_WORDS = BATCH7.flat();
-const BATCH_WORDS = [BATCH1_WORDS, BATCH2_WORDS, BATCH3_WORDS, BATCH4_WORDS, BATCH5_WORDS, BATCH6_WORDS, BATCH7_WORDS];
+const BATCH8_WORDS = BATCH8.flat();
+const BATCH_WORDS = [BATCH1_WORDS, BATCH2_WORDS, BATCH3_WORDS, BATCH4_WORDS, BATCH5_WORDS, BATCH6_WORDS, BATCH7_WORDS, BATCH8_WORDS];
 const BATCH_SETS = BATCH_WORDS.map(words => new Set(words));
 
 function load() {
@@ -286,7 +367,7 @@ const bank = new Set(WORDS.map(word => String(word.w).trim().toLowerCase()));
 
 // A group belongs to a batch when all of its items are that batch's headwords.
 const batchGroups = BATCH_SETS.map(set => SYNONYMS.groups.filter(group => group.items.every(item => set.has(String(item.w).toLowerCase()))));
-const [batch1Groups, batch2Groups, batch3Groups, batch4Groups, batch5Groups, batch6Groups, batch7Groups] = batchGroups;
+const [batch1Groups, batch2Groups, batch3Groups, batch4Groups, batch5Groups, batch6Groups, batch7Groups, batch8Groups] = batchGroups;
 const allBatchGroups = batchGroups.flat();
 
 // A sentence counts as using its headword when the headword appears as a whole
@@ -303,8 +384,8 @@ function checkComposition(groups, expected, label) {
   assert.deepEqual(actual, expected, label + ' group composition/order does not match the definition');
 }
 
-test('the seven batches add exactly 225 groups and 893 headwords on top of the earlier ones', () => {
-  assert.equal(SYNONYMS.groups.length, GROUPS_BEFORE + BATCH1.length + BATCH2.length + BATCH3.length + BATCH4.length + BATCH5.length + BATCH6.length + BATCH7.length);
+test('the eight batches add exactly 300 groups and 1193 headwords on top of the earlier ones', () => {
+  assert.equal(SYNONYMS.groups.length, GROUPS_BEFORE + BATCH1.length + BATCH2.length + BATCH3.length + BATCH4.length + BATCH5.length + BATCH6.length + BATCH7.length + BATCH8.length);
   assert.equal(batch1Groups.length, BATCH1.length);
   assert.equal(batch2Groups.length, BATCH2.length);
   assert.equal(batch3Groups.length, BATCH3.length);
@@ -312,6 +393,7 @@ test('the seven batches add exactly 225 groups and 893 headwords on top of the e
   assert.equal(batch5Groups.length, BATCH5.length);
   assert.equal(batch6Groups.length, BATCH6.length);
   assert.equal(batch7Groups.length, BATCH7.length);
+  assert.equal(batch8Groups.length, BATCH8.length);
   assert.equal(BATCH1_WORDS.length, 97);
   assert.equal(BATCH2_WORDS.length, 96);
   assert.equal(BATCH3_WORDS.length, 100);
@@ -319,6 +401,7 @@ test('the seven batches add exactly 225 groups and 893 headwords on top of the e
   assert.equal(BATCH5_WORDS.length, 100);
   assert.equal(BATCH6_WORDS.length, 100);
   assert.equal(BATCH7_WORDS.length, 300);
+  assert.equal(BATCH8_WORDS.length, 300);
   BATCH_WORDS.forEach((words, i) => {
     assert.equal(new Set(words).size, words.length, 'batch ' + (i + 1) + ' repeats a headword');
   });
@@ -330,9 +413,9 @@ test('the seven batches add exactly 225 groups and 893 headwords on top of the e
       seen.add(word);
     }
   }
-  assert.equal(seen.size, 893);
+  assert.equal(seen.size, 1193);
   const itemCount = SYNONYMS.groups.reduce((sum, group) => sum + group.items.length, 0);
-  assert.equal(itemCount, 1080 + 97 + 96 + 100 + 100 + 100 + 100 + 300);
+  assert.equal(itemCount, 1080 + 97 + 96 + 100 + 100 + 100 + 100 + 300 + 300);
   assert.equal(batch1Groups.reduce((sum, group) => sum + group.items.length, 0), 97);
   assert.equal(batch2Groups.reduce((sum, group) => sum + group.items.length, 0), 96);
   assert.equal(batch3Groups.reduce((sum, group) => sum + group.items.length, 0), 100);
@@ -340,6 +423,7 @@ test('the seven batches add exactly 225 groups and 893 headwords on top of the e
   assert.equal(batch5Groups.reduce((sum, group) => sum + group.items.length, 0), 100);
   assert.equal(batch6Groups.reduce((sum, group) => sum + group.items.length, 0), 100);
   assert.equal(batch7Groups.reduce((sum, group) => sum + group.items.length, 0), 300);
+  assert.equal(batch8Groups.reduce((sum, group) => sum + group.items.length, 0), 300);
   // the array only grows at the end; earlier groups are untouched
   assert.equal(SYNONYMS.groups[0].items[0].w, 'glance');
   assert.equal(SYNONYMS.groups[GROUPS_BEFORE - 1].items[0].w, 'crossing');
@@ -351,9 +435,11 @@ test('the seven batches add exactly 225 groups and 893 headwords on top of the e
   assert.equal(SYNONYMS.groups[GROUPS_BEFORE + BATCH1.length + BATCH2.length + BATCH3.length].items[0].w, 'colander');
   assert.equal(SYNONYMS.groups[GROUPS_BEFORE + BATCH1.length + BATCH2.length + BATCH3.length + BATCH4.length].items[0].w, 'fry');
   assert.equal(SYNONYMS.groups[GROUPS_BEFORE + BATCH1.length + BATCH2.length + BATCH3.length + BATCH4.length + BATCH5.length].items[0].w, 'abscess');
-  assert.equal(SYNONYMS.groups[SYNONYMS.groups.length - 1].items[0].w, 'canyon');
+  assert.equal(SYNONYMS.groups[SYNONYMS.groups.length - 1].items[0].w, 'engineering');
   assert.equal(SYNONYMS.groups[GROUPS_BEFORE + BATCH1.length + BATCH2.length + BATCH3.length + BATCH4.length + BATCH5.length + BATCH6.length - 1].items[0].w, 'vacancy');
   assert.equal(SYNONYMS.groups[GROUPS_BEFORE + BATCH1.length + BATCH2.length + BATCH3.length + BATCH4.length + BATCH5.length + BATCH6.length].items[0].w, 'package tour');
+  assert.equal(SYNONYMS.groups[GROUPS_BEFORE + BATCH1.length + BATCH2.length + BATCH3.length + BATCH4.length + BATCH5.length + BATCH6.length + BATCH7.length - 1].items[0].w, 'canyon');
+  assert.equal(SYNONYMS.groups[GROUPS_BEFORE + BATCH1.length + BATCH2.length + BATCH3.length + BATCH4.length + BATCH5.length + BATCH6.length + BATCH7.length].items[0].w, 'horse');
 });
 
 test('every batch group is a real comparison with its own one-line rule', () => {
@@ -385,6 +471,12 @@ test('every batch group is a real comparison with its own one-line rule', () => 
     assert.ok(group.items.length <= 4, 'batch 7 must never hold more than four words');
     assert.equal(group.items.length, 4, group.items.map(item => item.w).join(','));
   }
+  // batch 8 is the same 4-word shape on the remaining scene pools
+  for (const group of batch8Groups) {
+    assert.ok(group.items.length >= 3 && group.items.length <= 4, group.items.map(item => item.w).join(','));
+    assert.ok(group.items.length <= 4, 'batch 8 must never hold more than four words');
+    assert.equal(group.items.length, 4, group.items.map(item => item.w).join(','));
+  }
   // group composition must match the batch definition, order included
   checkComposition(batch1Groups, BATCH1, 'batch 1');
   checkComposition(batch2Groups, BATCH2, 'batch 2');
@@ -393,6 +485,7 @@ test('every batch group is a real comparison with its own one-line rule', () => 
   checkComposition(batch5Groups, BATCH5, 'batch 5');
   checkComposition(batch6Groups, BATCH6, 'batch 6');
   checkComposition(batch7Groups, BATCH7, 'batch 7');
+  checkComposition(batch8Groups, BATCH8, 'batch 8');
 });
 
 test('every batch item carries all seven fields, non-empty and in the right script', () => {
@@ -442,7 +535,7 @@ test('no headword is duplicated anywhere in groups or solos', () => {
     assert.equal(seen.has(key), false, 'duplicate headword: ' + key);
     seen.add(key);
   }
-  assert.equal(seen.size, 1080 + 97 + 96 + 100 + 100 + 100 + 100 + 300 + SYNONYMS.solos.length);
+  assert.equal(seen.size, 1080 + 97 + 96 + 100 + 100 + 100 + 100 + 300 + 300 + SYNONYMS.solos.length);
 });
 
 test('every example sentence actually uses its headword', () => {
