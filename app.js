@@ -125,7 +125,7 @@ function missBook(){
     return `<div class="miss-row"><div class="miss-main"><span class="miss-tag">${esc(StudyPlan.MISS_LABEL[row.source]||row.source)}</span>${esc(missRowText(row))}</div>${note}<small>错 ${row.n} 次 · ${dueLabel}${row.ok?' · 已答对 '+row.ok+' 次':''}</small><button class="btn alt half" data-miss-go="${esc(row.key)}">去练</button></div>`
   }).join('');
   const more=ov.rows.length>12?'<small>只列最早到期的 12 题，其余还在错题本里。</small>':'';
-  return head+`<p>共 <b>${ov.total}</b> 题，今天到期 <b>${ov.due}</b> 题。</p><div class="miss-chips">${chips}</div><p class="miss-note">答错后第 1 次隔 1 天、第 2 次隔 3 天、第 3 次起隔 7 天复习；同一题连续答对 2 次移出。有 Quiz 错题时「只刷今日到期」进入只考这些词的选择题；只有 PTE 错题时跳到对应模块并把这题置顶。</p><button class="btn" id="missDue" ${ov.due?'':'disabled'}>只刷今日到期（${ov.due}）</button>${allQuiz?`<button class="btn alt" id="missQuizAll">Quiz 错题全部重练（${allQuiz}）</button>`:''}<div class="miss-list">${rows}</div>${more}</div>`
+  return head+`<p>共 <b>${ov.total}</b> 题，今天到期 <b>${ov.due}</b> 题。</p><div class="miss-chips">${chips}</div><p class="miss-note">答错当天记为「忘了」，第二天必回；答对一次就按你这题的历史重新算下次日期（越熟隔越久，越难回得越早），连续答对 2 次移出。有 Quiz 错题时「只刷今日到期」进入只考这些词的选择题；只有 PTE 错题时跳到对应模块并把这题置顶。</p><button class="btn" id="missDue" ${ov.due?'':'disabled'}>只刷今日到期（${ov.due}）</button>${allQuiz?`<button class="btn alt" id="missQuizAll">Quiz 错题全部重练（${allQuiz}）</button>`:''}<div class="miss-list">${rows}</div>${more}</div>`
 }
 document.addEventListener('click',e=>{if(e.target.id==='missDue')missGoDue();else if(e.target.id==='missQuizAll'){quizMissAll();go('quiz')}const mg=e.target.closest('[data-miss-go]');if(mg)missGo(mg.dataset.missGo)});
 // Progress 参考卡：8 炸每日计划 + 泛听计划。数据在 study-plan.js，HTML 在 study-plan-ui.js。

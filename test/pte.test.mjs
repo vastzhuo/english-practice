@@ -643,7 +643,7 @@ test('old saves without a mistake book initialise and keep the rest of the progr
   assert.equal(S.best, 3);
 });
 
-test('mistake book schedules 1/3/7 days, retires after two correct answers and filters due items', () => {
+test('mistake book schedules with FSRS, retires after two correct answers and filters due items', () => {
   const Plan = planContext();
   const S = { days: {}, learned: [] };
   const day = '2024-06-10';
@@ -651,6 +651,7 @@ test('mistake book schedules 1/3/7 days, retires after two correct answers and f
   assert.equal(key, 'quiz:apple');
   assert.equal(Plan.missKey('', 'apple'), '');
   assert.equal(Plan.missKey('quiz', '   '), '');
+  // The v50 ladder stays exported: it is what an old row migrates to.
   assert.equal(Plan.missGap(1), 1);
   assert.equal(Plan.missGap(2), 3);
   assert.equal(Plan.missGap(3), 7);
@@ -666,7 +667,10 @@ test('mistake book schedules 1/3/7 days, retires after two correct answers and f
   const first = Plan.missRecord(S, key, day);
   assert.equal(first.n, 1);
   assert.equal(first.last, day);
-  assert.equal(first.due, '2024-06-11');
+  assert.equal(first.due, '2024-06-11');       // "again" at day resolution: tomorrow
+  assert.equal(first.state, 1, 'a brand-new mistake is in the learning state');
+  assert.equal(first.d, 6.81, 'initial difficulty comes from the FSRS weights');
+  assert.equal(first.s, 0.4, 'initial stability comes from the FSRS weights');
   assert.equal(first.ok, 0);
   assert.equal(S.miss[key].n, 1);
   assert.equal(Plan.missingToday(S, day).length, 0, 'a fresh mistake is not due today');
@@ -674,33 +678,67 @@ test('mistake book schedules 1/3/7 days, retires after two correct answers and f
   assert.equal(JSON.stringify(Plan.missingToday(S, '2024-06-11').map(row => row.key)), JSON.stringify([key]));
   assert.equal(Plan.missingToday(S, '2024-06-12').length, 1, 'still due after the due date has passed');
 
-  // A second wrong answer moves the due date three days out and resets the streak.
+  // Every further wrong answer is "again": due tomorrow again, difficulty rises,
+  // and a still-learning card keeps its small stability instead of inflating it.
   S.miss[key].ok = 1;
   const second = Plan.missRecord(S, key, '2024-06-15');
   assert.equal(second.n, 2);
-  assert.equal(second.due, '2024-06-18');
+  assert.equal(second.due, '2024-06-16');
+  assert.ok(second.d > first.d, 'repeated failures raise difficulty');
+  assert.equal(second.s, 0.4, 'a card that was never recalled keeps its learning stability');
   assert.equal(second.ok, 0);
   const third = Plan.missRecord(S, key, '2024-06-20');
   assert.equal(third.n, 3);
-  assert.equal(third.due, '2024-06-27');
+  assert.equal(third.due, '2024-06-21');
   const fourth = Plan.missRecord(S, key, '2024-06-28');
   assert.equal(fourth.n, 4);
-  assert.equal(fourth.due, '2024-07-05');
+  assert.equal(fourth.due, '2024-06-29');
+  assert.ok(fourth.d >= third.d && third.d >= second.d, 'difficulty never drops on failures');
 
   // Two good answers in a row retire the item; one wrong answer resets the count.
   const other = Plan.missKey('wfd', '123061');
   Plan.missRecord(S, other, day);
-  assert.equal(Plan.missOk(S, other), 'kept');
+  assert.equal(Plan.missOk(S, other, '2024-06-11'), 'kept');
   assert.equal(S.miss[other].ok, 1);
+  assert.equal(S.miss[other].state, 2, 'a recalled card moves to review');
+  assert.ok(S.miss[other].due > '2024-06-11', 'a recalled card is rescheduled forward');
   Plan.missRecord(S, other, '2024-06-11');
   assert.equal(S.miss[other].ok, 0);
-  assert.equal(Plan.missOk(S, other), 'kept');
-  assert.equal(Plan.missOk(S, other), 'resolved');
+  assert.equal(Plan.missOk(S, other, '2024-06-12'), 'kept');
+  assert.equal(Plan.missOk(S, other, '2024-06-13'), 'resolved');
   assert.equal(S.miss[other], undefined);
   assert.equal(Plan.missOk(S, other), '');
   assert.equal(Plan.missResolve(S, other), false);
   assert.equal(Plan.missResolve(S, key), true);
   assert.equal(S.miss[key], undefined);
+});
+
+test('a v50 mistake row migrates to FSRS fields without losing what is saved', () => {
+  const Plan = planContext();
+  const S = { days: {}, learned: [], miss: { 'wfd:123061': { n: 3, last: '2024-06-01', due: '2024-06-08', ok: 0 } } };
+  const row = Plan.missEnsure(S)['wfd:123061'];
+  assert.equal(row.n, 3);
+  assert.equal(row.last, '2024-06-01');
+  assert.equal(row.due, '2024-06-08', 'the saved due date survives the upgrade');
+  assert.equal(row.s, 7, 'the old 1/3/7 gap becomes the initial stability');
+  assert.equal(row.d, 5, 'a migrated row gets the neutral difficulty');
+  assert.equal(row.state, 2, 'a migrated row counts as being in review');
+  assert.equal(row.reps, 3);
+  assert.equal(row.lapses, 2);
+  assert.equal(Number.isFinite(row.s) && Number.isFinite(row.d), true, 'no NaN after migration');
+
+  // Forgetting a review card lowers its stability and counts a lapse.
+  const lapse = Plan.missRecord(S, 'wfd:123061', '2024-06-09');
+  assert.equal(lapse.state, 3, 'a forgotten review card goes to relearning');
+  assert.ok(lapse.s < 7, 'forgetting shortens stability');
+  assert.equal(S.miss['wfd:123061'].lapses, 3);
+
+  // Recalling it again moves it back to review and pushes the due date out.
+  Plan.missOk(S, 'wfd:123061', '2024-06-12');
+  const recalled = S.miss['wfd:123061'];
+  assert.equal(recalled.state, 2);
+  assert.ok(recalled.s > lapse.s, 'recall grows stability again');
+  assert.ok(recalled.due > '2024-06-12');
 });
 
 test('mistake book overview counts every source and only lists what is due', () => {
