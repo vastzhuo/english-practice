@@ -5462,6 +5462,456 @@
       { w: 'job satisfaction', zh: '对工作本身的满意程度', scene: '讨论员工为何离职、什么让人留下时', tone: '中性，人力与管理研究常用', col: 'high job satisfaction / a drop in job satisfaction', en: 'Flexible hours raise job satisfaction more than pay does.', cn: '弹性工时比薪酬更能提升工作满意度。' },
       { w: 'recruiter', zh: '负责招人的招聘人员或猎头', scene: '接到陌生电话介绍职位时', tone: '中性，职场与人事语境', col: 'a tech recruiter / contact the recruiter', en: 'A recruiter called about a role in Bristol.', cn: '一位招聘人员打电话来介绍布里斯托的一个职位。' }
     ]},
+    { line: '在澳洲租房，先看 lease 有多长、bond 交几周，房子出问题找 landlord，带你看房签约的才是 real estate agent。', items: [
+      { w: 'lease', zh: '租约，房东与租客签订的书面租赁合同', scene: '中介把合同摊在桌上，指着十二个月的期限让你逐页签字', tone: '正式的法律与房产用词，租房、租店铺都这么说', col: 'sign a lease / break a lease / renew the lease', en: 'We signed a twelve-month lease for the flat in Carlton.', cn: '我们为卡尔顿那套公寓签了十二个月的租约。' },
+      { w: 'bond', zh: '押金，入住时先交、退房时按房屋状况退还的一笔钱', scene: '搬进去之前把四周房租的押金转给政府的押金管理机构', tone: '中性偏正式，澳洲租房固定说法，一般不叫 deposit', col: 'pay four weeks\' bond / get the bond back', en: 'The landlord asked us to pay four weeks\' bond up front.', cn: '房东要我们先交四周房租的押金。' },
+      { w: 'landlord', zh: '房东，把房子出租给你的那个人', scene: '热水器坏了，你发消息给房东请他尽快派人来修', tone: '日常中性词，口语和书面都常用', col: 'contact the landlord / the landlord\'s permission', en: 'The landlord fixed the heater within a day.', cn: '房东一天之内就把暖气修好了。' },
+      { w: 'real estate agent', zh: '房产中介，替房东发布房源、带看并处理合同的人', scene: '周六开放看房，中介在门口登记你的姓名和电话', tone: '中性正式，澳洲口语里常缩成 agent', col: 'through a real estate agent / the real estate agent\'s office', en: 'The real estate agent showed us two units on Saturday.', cn: '房产中介周六带我们看了两套房子。' }
+    ]},
+    { line: '合租过日子要分清：flatmate 是和你分摊房租的人，move house 是搬家这件事，utility bill 是水电燃气账单，internet plan 则是你签的网络套餐。', items: [
+      { w: 'flatmate', zh: '合租室友，和你同住一套房、通常分摊房租的人', scene: '室友把洗碗机里的碗碟收好，顺手把台面擦干净', tone: '口语中性，澳洲日常用词，比 roommate 更常听到', col: 'my flatmate / find a flatmate', en: 'My flatmate does the dishes every second night.', cn: '我的合租室友每隔一晚洗一次碗。' },
+      { w: 'move house', zh: '搬家，把全部家当从一个住处搬到另一个住处', scene: '租约到期前两周，你订了货车、叫上朋友来帮忙抬箱子', tone: '中性口语，英式澳式都说 move house，不说 move home', col: 'help someone move house / move house at short notice', en: 'We have to move house before the lease ends.', cn: '我们得在租约到期前搬家。' },
+      { w: 'utility bill', zh: '水电燃气这类公用事业账单', scene: '冬天一开暖气，电费账单一来比上季度整整多出一倍', tone: '中性正式，谈钱和分摊开销时常用', col: 'split the utility bill / pay the utility bill', en: 'The utility bill jumped again this quarter.', cn: '这个季度的水电账单又涨了。' },
+      { w: 'internet plan', zh: '网络套餐，和运营商签的宽带或流量方案', scene: '你比较了三家的价格，最后选了一个每月八十刀不限量的套餐', tone: '中性，办宽带、吐槽网速时都用', col: 'sign up for an internet plan / switch internet plans', en: 'We switched to a cheaper internet plan last month.', cn: '我们上个月换了个更便宜的网络套餐。' }
+    ]},
+    { line: '坐公交要先搞清楚：public transport 指整个公交系统，top up 是给卡充值，tap on 是上车拍卡，tap off 是下车再拍一次。', items: [
+      { w: 'public transport', zh: '公共交通，公交、火车、电车、渡轮的总称', scene: '早高峰不堵车，你坐火车进城只花了二十分钟', tone: '中性正式，政府公告和出行建议里的标准说法', col: 'take public transport / public transport is reliable', en: 'Public transport is the easiest way into the city.', cn: '公共交通是进城最方便的方式。' },
+      { w: 'top up', zh: '充值，往交通卡或手机账户里加钱', scene: '卡里只剩两刀，你在车站机器上刷了五十刀', tone: '口语中性，澳洲日常必用的动词短语', col: 'top up your card / top up online', en: 'I need to top up my card before the trip.', cn: '出发前我得给卡充值。' },
+      { w: 'tap on', zh: '上车刷卡，把交通卡贴在读卡器上开始计费', scene: '上公交时把卡贴上机器，听到一声短促的提示音', tone: '口语，澳洲公交场景的固定说法', col: 'tap on at the gate / tap on with your card', en: 'Tap on when you get on the bus.', cn: '上公交时刷一下卡。' },
+      { w: 'tap off', zh: '下车刷卡，结束行程并按实际乘坐距离扣费', scene: '到站下车前再贴一次读卡器，不然按全程票价扣钱', tone: '口语，和本地交通卡一起高频使用', col: 'tap off at the station / forget to tap off', en: 'Remember to tap off at Central Station.', cn: '记得在中央车站下车刷卡。' }
+    ]},
+    { line: '通勤路上的麻烦各有各的名字：traffic jam 是堵在车流里，footpath 是人行道，parking fine 是违停罚单，driver\'s licence 是驾照。', items: [
+      { w: 'traffic jam', zh: '交通堵塞，车流长时间走不动', scene: '高速上前方追尾，你在车里坐了四十分钟几乎没挪动', tone: '中性口语，抱怨通勤时最常用', col: 'stuck in a traffic jam / a major traffic jam', en: 'We sat in a traffic jam for forty minutes.', cn: '我们在堵车中坐了四十分钟。' },
+      { w: 'footpath', zh: '人行道，路边专门供行人走的道', scene: '推婴儿车的人从身边经过，你往旁边让了让', tone: '中性，澳洲官方与日常都说 footpath，美式说 sidewalk', col: 'walk along the footpath / keep the footpath clear', en: 'Keep the footpath clear for pedestrians.', cn: '保持人行道畅通，方便行人通行。' },
+      { w: 'parking fine', zh: '违停罚单，停车超时或停在禁停区被开的罚款单', scene: '你多停了十分钟，回到车上发现挡风玻璃夹着一张罚单', tone: '中性偏负面，日常抱怨时常用', col: 'get a parking fine / contest a parking fine', en: 'He got a parking fine outside the library.', cn: '他在图书馆外面吃了张违停罚单。' },
+      { w: 'driver\'s licence', zh: '驾照，证明你可以合法开车的证件', scene: '被交警拦下，你从钱包里掏出驾照递过去', tone: '正式中性，办手续、租车都会问这个', col: 'a valid driver\'s licence / show your driver\'s licence', en: 'The police asked to see his driver\'s licence.', cn: '警察要求看他的驾照。' }
+    ]},
+    { line: '家里每周都有节奏：bin night 是收垃圾的前一晚，recycling 要分进黄桶，weather forecast 说明天天气，heatwave 则提醒你连续高温要当心。', items: [
+      { w: 'bin night', zh: '收垃圾的前一晚，要把垃圾桶推到路边', scene: '周二晚上你把红黄两个桶推到马路牙子上摆好', tone: '口语，澳洲家庭每周固定的生活节奏', col: 'it\'s bin night / put the bins out on bin night', en: 'Tuesday is bin night, so put the rubbish out.', cn: '周二是收垃圾的前一晚，把垃圾拿出去。' },
+      { w: 'recycling', zh: '可回收物，也指回收这件事', scene: '纸箱压平放进黄桶，玻璃瓶要先冲干净', tone: '中性，市政宣传与家庭日常都用', col: 'the recycling bin / recycling collection', en: 'The recycling goes in the yellow bin.', cn: '可回收物放进黄桶。' },
+      { w: 'weather forecast', zh: '天气预报', scene: '出门前你瞄了一眼手机，说下午有雷暴', tone: '中性，新闻播报与日常闲聊都常用', col: 'check the weather forecast / the weather forecast says', en: 'The weather forecast warns of storms this afternoon.', cn: '天气预报说今天下午有暴风雨。' },
+      { w: 'heatwave', zh: '热浪，连续多日异常高温的天气', scene: '四十度的第三天，超市的冰柜几乎被买空', tone: '中性偏警示，新闻和健康提示里常见', col: 'a severe heatwave / during the heatwave', en: 'The heatwave pushed the temperature past forty degrees.', cn: '热浪把气温推到了四十度以上。' }
+    ]},
+    { line: '夏天的周末常常这样过：公园里支起 barbecue，随身带着 sunscreen，赶上 public holiday 还能凑出一个 long weekend。', items: [
+      { w: 'barbecue', zh: '烧烤，也指公园里那种免费的公共烧烤台', scene: '周日下午公园里全是人，烤肠的香味飘过来', tone: '口语中性，澳洲生活高频词，口语常缩成 barbie', col: 'have a barbecue / a free barbecue in the park', en: 'We are having a barbecue at the park on Sunday.', cn: '我们周日在公园烧烤。' },
+      { w: 'sunscreen', zh: '防晒霜', scene: '出门前往胳膊和脖子上抹一层，两小时补一次', tone: '中性，健康提示与夏天日常都用', col: 'put on sunscreen / wear sunscreen', en: 'Put sunscreen on before you go outside.', cn: '出门前先涂防晒霜。' },
+      { w: 'public holiday', zh: '公共假日，全州或全国统一放假的日子', scene: '周一商店关门，公交按周末时刻表运行', tone: '正式中性，查日历、排班时都说', col: 'on a public holiday / a public holiday surcharge', en: 'The shop is closed on the public holiday.', cn: '公共假日那天商店关门。' },
+      { w: 'long weekend', zh: '长周末，假日落在周一或周五而形成的三天连休', scene: '周五请半天假，开车三个小时去海边住两晚', tone: '口语中性，同事之间最常聊的话题', col: 'a long weekend away / make the most of the long weekend', en: 'We are driving down the coast for the long weekend.', cn: '我们长周末开车去海边。' }
+    ]},
+    { line: '社区生活离不开这几样：gym membership 是健身房会员，library card 让你免费借书，community centre 办活动，takeaway 则是打包带走的饭。', items: [
+      { w: 'gym membership', zh: '健身房会员资格', scene: '前台问你要不要签一年，你说先按月付着看看', tone: '中性，办卡、算固定开销时用', col: 'cancel a gym membership / a gym membership fee', en: 'My gym membership costs twenty dollars a week.', cn: '我的健身房会员每周二十刀。' },
+      { w: 'library card', zh: '借书证', scene: '你在服务台出示证件，工作人员当场给你办了一张', tone: '中性，办证和借书场景常见', col: 'apply for a library card / borrow with a library card', en: 'Bring your library card to borrow the books.', cn: '借书要带上你的借书证。' },
+      { w: 'community centre', zh: '社区中心，办活动、开免费课程的公共场地', scene: '每周三上午那里有一场免费英语角', tone: '中性正式，市政服务与社区活动语境', col: 'at the local community centre / a community centre class', en: 'The community centre runs free English classes.', cn: '社区中心开设免费英语课。' },
+      { w: 'takeaway', zh: '外卖、外带食物，也指卖外带的店', scene: '加班到九点，路上拐进一家店打包了一份炒饭', tone: '口语中性，点餐时天天用', col: 'order takeaway / a takeaway shop', en: 'We grabbed takeaway on the way home.', cn: '我们在回家路上买了外卖。' }
+    ]},
+    { line: '排班上工的两件事：night shift 是夜班，roster 是排班表，swap shifts 是同事之间换班，clock in 是上班打卡。', items: [
+      { w: 'night shift', zh: '夜班', scene: '晚上十点接班，早上六点把钥匙交给下一班', tone: '中性，排班、招聘时都说', col: 'work the night shift / a night shift allowance', en: 'She works the night shift at the hospital.', cn: '她在医院上夜班。' },
+      { w: 'roster', zh: '排班表，写清谁在哪天哪个时段上班', scene: '周四下午新表贴在休息室墙上，你去找自己的名字', tone: '中性，澳洲职场高频词', col: 'check the roster / be on the roster', en: 'The new roster comes out every Thursday.', cn: '新的排班表每周四出来。' },
+      { w: 'swap shifts', zh: '换班，和同事对调彼此的班次', scene: '你周六有事，跟同事商量把他周日那班换过来', tone: '口语中性，同事之间的请求', col: 'swap shifts with someone / ask to swap shifts', en: 'Can we swap shifts next week?', cn: '我们下周能换班吗？' },
+      { w: 'clock in', zh: '上班打卡，记录开始工作的时间', scene: '进门先在机器上刷工牌，晚了一分钟也要写说明', tone: '中性，工厂、仓库、零售都这么说', col: 'clock in at eight / forget to clock in', en: 'You must clock in before you start work.', cn: '开始工作前必须先打卡。' }
+    ]},
+    { line: '下班前后的流程：clock out 打卡走人，但要先看清 penalty rates 和 payslip，再把 handover 交代给下一班。', items: [
+      { w: 'clock out', zh: '下班打卡', scene: '换好衣服，在门口的机器上刷一下才算正式离开', tone: '中性，和 clock in 成对使用', col: 'clock out at five / clock out early', en: 'I clock out at five most days.', cn: '我大多数时候五点下班打卡。' },
+      { w: 'penalty rates', zh: '加班费率，周末、节假日或超时工作的额外工资', scene: '工资单上多出一栏，写着周日一点七五倍时薪', tone: '正式，澳洲劳工话题里的固定说法', col: 'weekend penalty rates / penalty rates apply', en: 'Sunday penalty rates make the shift worth taking.', cn: '周日的加班费率让这个班值得上。' },
+      { w: 'payslip', zh: '工资单，列明工时、时薪、扣税和实发金额', scene: '发薪日你在手机上核对这一周的工时对不对', tone: '中性正式，和工资、报税有关', col: 'check your payslip / a weekly payslip', en: 'Check your payslip for the extra hours.', cn: '查一下工资单上有没有那几小时加班。' },
+      { w: 'handover', zh: '交接，把当前情况交代给接下一班的人', scene: '下班前在交接本上写清哪台机器有问题、哪批货待发', tone: '中性专业，医院、仓库、客服都用', col: 'a handover note / do the handover', en: 'The handover notes are on the desk.', cn: '交接记录在桌上。' }
+    ]},
+    { line: '上班时的休息与假期分得很细：break room 是员工休息室，meal break 是吃饭那顿休息，annual leave 是带薪年假，sick leave 是生病请的病假。', items: [
+      { w: 'break room', zh: '员工休息室', scene: '里面有一台微波炉、一个水壶和一张长桌', tone: '中性口语，职场日常', col: 'in the break room / the staff break room', en: 'The break room has a microwave and a kettle.', cn: '休息室里有微波炉和水壶。' },
+      { w: 'meal break', zh: '吃饭休息时间，通常三十分钟到一小时、不计薪', scene: '忙到下午三点才轮到你坐下来吃两口', tone: '中性，排班与劳动规定语境', col: 'take a meal break / an unpaid meal break', en: 'We get a thirty-minute meal break on long shifts.', cn: '上长班时我们有三十分钟吃饭时间。' },
+      { w: 'annual leave', zh: '年假，全职员工每年带薪的休假', scene: '圣诞前把两周年假排上，顺手订好了机票', tone: '正式中性，人事与合同里的说法', col: 'take annual leave / annual leave balance', en: 'She has two weeks of annual leave booked.', cn: '她订好了两周的年假。' },
+      { w: 'sick leave', zh: '病假，生病时可以请的带薪假', scene: '烧到三十八度，你打电话给主管请了两天', tone: '正式中性，合同与人事语境', col: 'take sick leave / paid sick leave', en: 'He took sick leave for three days.', cn: '他请了三天病假。' }
+    ]},
+    { line: '请假和身份是连在一起的：call in sick 谁都能用，cover a shift 是求人替班，casual worker 没有带薪假，full-time 才有。', items: [
+      { w: 'call in sick', zh: '打电话请病假', scene: '早上六点半给主管打电话，说今天实在来不了', tone: '口语，澳洲职场最常用的说法', col: 'call in sick to work / have to call in sick', en: 'I had to call in sick on Monday morning.', cn: '周一早上我不得不打电话请病假。' },
+      { w: 'cover a shift', zh: '替班，替别人上他那一班', scene: '同事的孩子突然生病，你答应替他上晚班', tone: '口语中性，同事之间的请求', col: 'cover a shift for someone / ask someone to cover a shift', en: 'Could you cover a shift for me on Friday?', cn: '你周五能替我上个班吗？' },
+      { w: 'casual worker', zh: '临时工，按小时计酬、没有带薪假期的员工', scene: '时薪高一点，但没有年假病假，排班也不固定', tone: '中性，招聘与劳工统计里的正式说法', col: 'employed as a casual worker / casual worker rates', en: 'As a casual worker, she gets no paid leave.', cn: '作为临时工，她没有带薪假期。' },
+      { w: 'full-time', zh: '全职，每周固定工时并享有全部福利', scene: '干满半年后转正，开始有年假和病假', tone: '中性正式，合同与招聘广告常见', col: 'a full-time position / work full-time', en: 'He moved from casual to full-time last year.', cn: '他去年从临时工转成了全职。' }
+    ]},
+    { line: '工地上的安全常识：safety gear 是防护装备总称，hi-vis vest 是那件反光背心，incident report 是出事后的书面报告，deadline 则是必须交货的截止时间。', items: [
+      { w: 'safety gear', zh: '安全防护装备的总称，头盔、手套、护目镜等', scene: '进工地前把该戴的都戴好，门口有人逐项检查', tone: '中性，工地与安全培训语境', col: 'wear safety gear / provided safety gear', en: 'Wear your safety gear at all times on site.', cn: '在工地上要一直戴着安全装备。' },
+      { w: 'hi-vis vest', zh: '高可见度反光背心', scene: '荧光黄的那件，进仓库和上工地都得穿上', tone: '口语中性，澳洲工地文化里标志性的物件', col: 'put on a hi-vis vest / a hi-vis vest and boots', en: 'The hi-vis vest must be worn in the warehouse.', cn: '在仓库里必须穿反光背心。' },
+      { w: 'incident report', zh: '事故报告，出事之后填写的书面记录', scene: '有人被托盘砸到脚，主管让你当天把表填完', tone: '正式，安全管理流程里的固定文件', col: 'file an incident report / complete an incident report', en: 'Fill in an incident report before you leave.', cn: '走之前把事故报告填好。' },
+      { w: 'deadline', zh: '截止时间，必须完成或交货的最后期限', scene: '客户周五中午要货，仓库得在周四晚上备齐', tone: '中性正式，工作与学业通用', col: 'meet a deadline / a tight deadline', en: 'The deadline for the order is Friday noon.', cn: '这批订单的截止时间是周五中午。' }
+    ]},
+    { line: '忙起来就是这样：workload 是压在身上的活，running late 是进度落后，on time 是准点完成，in charge 是这件事归谁负责。', items: [
+      { w: 'workload', zh: '工作量，一个人要干的活的总量', scene: '有人休假，剩下的活全压到你一个人身上', tone: '中性正式，职场沟通常用', col: 'a heavy workload / manage your workload', en: 'My workload doubles when someone is away.', cn: '有人请假时我的工作量就翻倍。' },
+      { w: 'running late', zh: '迟到、进度落后，比原定时间晚', scene: '货车堵在路上，你在群里通知大家要晚半小时', tone: '口语中性，日常与工作都用', col: 'the delivery is running late / running late again', en: 'The truck is running late again this morning.', cn: '今天早上货车又晚了。' },
+      { w: 'on time', zh: '准时，按原定时间完成或到达', scene: '一整车货在约定时间前十分钟就到了站台', tone: '中性，口语与正式场合都适用', col: 'arrive on time / finish on time', en: 'The delivery arrived on time for once.', cn: '这次送货总算准时到了。' },
+      { w: 'in charge', zh: '负责，对某件事或某群人拥有管理权', scene: '客人问该找谁，你指向穿蓝衬衫的那个人', tone: '中性口语，职场分工的常见说法', col: 'be in charge of the shift / who is in charge', en: 'Who is in charge of the afternoon crew?', cn: '下午这班谁负责？' }
+    ]},
+    { line: '仓库里的四件日常：team leader 带一个小队，stock take 是盘点，restock 是补货上架，loading dock 是货车卸货的站台。', items: [
+      { w: 'team leader', zh: '组长，带一个小队并分配当天任务的人', scene: '每天早上他站在白板前分派货区和人手', tone: '中性正式，职位名称', col: 'report to the team leader / the team leader on shift', en: 'The team leader checks every pallet before dispatch.', cn: '组长在发货前检查每一个托盘。' },
+      { w: 'stock take', zh: '盘点，清点实际库存并和账面对照', scene: '每月最后一个周五关店半天，全员一起数货', tone: '中性，零售与仓库的固定流程', col: 'do a stock take / the annual stock take', en: 'The stock take happens on the last Friday.', cn: '盘点在最后一个周五进行。' },
+      { w: 'restock', zh: '补货，把卖掉的商品重新摆上货架', scene: '晚上十点关门后，你推着箱子一排排补上', tone: '中性口语，零售日常', col: 'restock the shelves / restock overnight', en: 'We restock the shelves every evening.', cn: '我们每天晚上补货上架。' },
+      { w: 'loading dock', zh: '装卸货站台，货车停靠装货卸货的地方', scene: '倒车时有人打手势，指挥货车靠上站台', tone: '中性，仓库与物流语境', col: 'at the loading dock / back into the loading dock', en: 'Park the van near the loading dock.', cn: '把货车停在装卸站台旁边。' }
+    ]},
+    { line: '夜班生活的四句话：forklift 是仓库里的叉车，sleep schedule 是你的睡眠作息，jet-lagged 是倒时差的状态，fair go 是澳洲人讲的公平机会。', items: [
+      { w: 'forklift', zh: '叉车，仓库里搬托盘的重型车辆', scene: '只有持证的人才能开，转弯前要先鸣笛', tone: '中性，仓库与安全培训里的常用词', col: 'drive a forklift / a forklift licence', en: 'Only trained staff may drive the forklift.', cn: '只有受过培训的员工才能开叉车。' },
+      { w: 'sleep schedule', zh: '睡眠作息，几点睡、几点起的规律', scene: '连着上一周夜班，白天睡不着、晚上又犯困', tone: '中性，健康与作息话题', col: 'a fixed sleep schedule / ruin your sleep schedule', en: 'Night work wrecked my sleep schedule.', cn: '上夜班把我的睡眠作息搞乱了。' },
+      { w: 'jet-lagged', zh: '倒时差的，刚飞越长时区而疲惫混乱的状态', scene: '从国内飞回来第三天，凌晨三点醒来再也睡不着', tone: '口语中性，旅行与工作安排里常用', col: 'still jet-lagged / feel jet-lagged for days', en: 'He was jet-lagged for almost a week.', cn: '他倒时差了将近一周。' },
+      { w: 'fair go', zh: '公平的机会，澳洲人讲的给人一个公道', scene: '新人只做错一次就要被辞，同事说这样不公平', tone: '口语，澳洲价值观里的常用表达，略带立场', col: 'give someone a fair go / a fair go for everyone', en: 'All she wants is a fair go at the job.', cn: '她要的只是在这份工作上得到公平的机会。' }
+    ]},
+    { line: '做小生意离不开这几样：invoice 开给客户，receipt 留给顾客，cash flow 决定你能撑多久，supplier 决定你进什么货。', items: [
+      { w: 'invoice', zh: '发票，卖方开给买方、列明金额与付款期限的单据', scene: '货发出后财务把发票发到对方邮箱，约定三十天内付款', tone: '正式，商业与财务语境', col: 'issue an invoice / pay an invoice', en: 'Send the invoice once the goods arrive.', cn: '货到之后把发票发过去。' },
+      { w: 'receipt', zh: '收据、小票，证明已经付过款的凭证', scene: '结账时收银员问你要不要打印一张小票', tone: '中性，日常消费与报销都用', col: 'keep the receipt / a tax receipt', en: 'Keep the receipt in case you need a refund.', cn: '留着收据，万一要退货。' },
+      { w: 'cash flow', zh: '现金流，钱进账与出账的节奏', scene: '客户拖了六十天才付款，工资却要按时发出去', tone: '正式，财务与经营分析里的核心词', col: 'improve cash flow / a cash flow problem', en: 'Slow payments are hurting our cash flow.', cn: '回款太慢正在拖累我们的现金流。' },
+      { w: 'supplier', zh: '供应商，给你提供货物或原料的公司', scene: '包材一涨价，你马上开始联系第二家备选', tone: '中性正式，采购与商业谈判语境', col: 'a main supplier / switch suppliers', en: 'Our main supplier raised prices in July.', cn: '我们的主要供应商七月涨价了。' }
+    ]},
+    { line: '货架定价的四个词：wholesale 是批发价，retail price 是零售标价，brand 是品牌，competitor 是隔壁跟你抢生意的对手。', items: [
+      { w: 'wholesale', zh: '批发，以较低单价大批量进货的方式', scene: '一次买两百箱，单价立刻降下来一截', tone: '中性正式，商业与采购语境', col: 'wholesale prices / buy wholesale', en: 'We buy the coffee at wholesale prices.', cn: '我们以批发价买咖啡。' },
+      { w: 'retail price', zh: '零售价，面向普通顾客标出的价格', scene: '货架上的标签已经含税，就是顾客实际付的钱', tone: '中性正式，商业与消费语境', col: 'the recommended retail price / a retail price of', en: 'The retail price includes GST.', cn: '零售价里已包含消费税。' },
+      { w: 'brand', zh: '品牌，也指某个牌子本身', scene: '顾客进门第一句就问有没有那个牌子', tone: '中性，营销与日常购物都用', col: 'a well-known brand / build a brand', en: 'The brand is known for sturdy work boots.', cn: '这个品牌以结实的工作靴出名。' },
+      { w: 'competitor', zh: '竞争对手，同一市场上和你抢生意的商家', scene: '街对面新开一家，价格比你的低两成', tone: '中性正式，商业分析常用', col: 'a close competitor / undercut a competitor', en: 'A competitor opened a store next door.', cn: '一家竞争对手在隔壁开了店。' }
+    ]},
+    { line: '卖货和拉客的说法：in stock 是有货，out of stock 是卖完了，upsell 是让顾客多买一点，word of mouth 是熟客口口相传。', items: [
+      { w: 'in stock', zh: '有货，仓库或货架上有现货', scene: '顾客问那个尺码，你查了一下系统说还有三件', tone: '中性，零售与电商的标准说法', col: 'back in stock / in stock now', en: 'The blue ones are in stock again.', cn: '蓝色的又有货了。' },
+      { w: 'out of stock', zh: '缺货，暂时没有现货可卖', scene: '网页上标着一行灰字，顾客点不进去下单', tone: '中性，零售与电商通用', col: 'out of stock until Monday / temporarily out of stock', en: 'That size is out of stock until Monday.', cn: '那个尺码要到周一才有货。' },
+      { w: 'upsell', zh: '追加销售，劝顾客买更贵或更多的商品', scene: '结账时收银员问要不要加两年延保', tone: '中性偏商业，零售培训里的术语', col: 'upsell a warranty / train staff to upsell', en: 'Staff upsell the extended warranty at the counter.', cn: '员工在收银台推销延长保修。' },
+      { w: 'word of mouth', zh: '口碑，靠熟人之间口口相传带来的传播', scene: '新店没打广告，全靠老顾客带着朋友来', tone: '中性，营销与评价语境', col: 'by word of mouth / spread by word of mouth', en: 'Most of our customers come by word of mouth.', cn: '我们大多数顾客是靠口碑来的。' }
+    ]},
+    { line: '接电话讲顺序：先说 speaking 表示我就是本人，再 hold on 请对方稍等，需要转接就 put you through，不方便就 call back。', items: [
+      { w: 'speaking', zh: '（电话里）我就是，接电话的人自报身份的说法', scene: '对方问请问是林小姐吗，你回答我就是', tone: '口语固定说法，电话礼仪里必学', col: 'this is Mei speaking / speaking, how can I help', en: 'Hello, this is Mei speaking.', cn: '你好，我就是美。' },
+      { w: 'hold on', zh: '稍等，请对方在电话里先别挂断', scene: '你要去翻订单号，让对方在原地等十几秒', tone: '口语，电话与日常对话都用', col: 'hold on a moment / hold on a second', en: 'Hold on a moment while I check.', cn: '请稍等，我查一下。' },
+      { w: 'put you through', zh: '帮你转接，把电话转到另一个部门或分机', scene: '前台说这块归售后管，我帮你转过去', tone: '口语偏正式，接线与客服常用', col: 'put you through to service / put you through to the manager', en: 'I will put you through to the service desk.', cn: '我帮你转到服务台。' },
+      { w: 'call back', zh: '回电话，稍后再打给对方', scene: '你正在开会，跟对方说十分钟后回电', tone: '口语中性，电话沟通高频', col: 'call back later / ask someone to call back', en: 'Can I call back after lunch?', cn: '我午饭后回电话可以吗？' }
+    ]},
+    { line: '留言是自己留下的动作，语音信箱是替人接听的系统，未接来电是屏幕上的记录，占线是拨不通的状态。', items: [
+      { w: 'leave a message', zh: '留言，给某人留话', scene: '打电话找人不在，请同事转告或对着录音说话', tone: '中性日常，口语与办公场合都常用', col: 'leave a message for someone / leave a quick message', en: 'Could you leave a message for Sam and I will pass it on?', cn: '你能给萨姆留个话吗？我转告他。' },
+      { w: 'voicemail', zh: '语音信箱，语音留言系统', scene: '手机或公司总机自动接听、请对方录音', tone: '中性技术词，办公语境最常见', col: 'check your voicemail / a voicemail greeting', en: 'Her voicemail said she was away until Monday.', cn: '她的语音信箱说她要到周一才回来。' },
+      { w: 'missed call', zh: '未接来电', scene: '手机屏幕上跳出一条没接到的来电提醒', tone: '中性，日常口语，略带抱歉或提醒的口气', col: 'a missed call from someone / return a missed call', en: 'I saw a missed call from the clinic on my phone.', cn: '我在手机上看到诊所打来的一个未接来电。' },
+      { w: 'the line is busy', zh: '电话占线，线路忙', scene: '拨过去只听到忙音，反复拨都接不通', tone: '中性偏正式，客服与办公通话常用', col: 'the line is busy / keep getting a busy line', en: 'I tried twice, but the line is busy every time.', cn: '我试了两次，可每次电话都占线。' }
+    ]},
+    { line: 'confront 是主动面对的动作，confused 说人糊涂，confusing 说事让人糊涂，controlled 说局面或情绪被管住。', items: [
+      { w: 'confront', zh: '面对，正视；当面质问', scene: '不得不处理难题，或当面找人说清一件不愉快的事', tone: '正式偏强，带勇气与冲突意味，动词', col: 'confront a problem head-on / confront someone about something', en: 'She decided to confront her manager about the unfair roster.', cn: '她决定就排班不公的事当面找经理谈。' },
+      { w: 'confused', zh: '感到困惑的，糊涂的（指人）', scene: '听完解释还是没弄明白，一脸茫然', tone: '中性，形容词，描述人的心理状态', col: 'look confused / get confused about something', en: 'I was confused by the second page of the instructions.', cn: '说明书第二页把我弄糊涂了。' },
+      { w: 'confusing', zh: '令人困惑的，难以看懂的（指事）', scene: '指示牌写得乱、路线讲不清、条款绕来绕去', tone: '中性，形容词，评价事物本身', col: 'a confusing message / deeply confusing', en: 'The council\'s website is confusing, even for locals.', cn: '市政厅的网站连本地人都看不懂。' },
+      { w: 'controlled', zh: '受控的，受严格管理的；克制的', scene: '实验条件被严格控制，或说话语气收着', tone: '正式，技术或书面语，形容词', col: 'a controlled experiment / a controlled tone of voice', en: 'The test was run under carefully controlled conditions.', cn: '这项测试是在严格受控的条件下进行的。' }
+    ]},
+    { line: 'disappoint 是让人失望的动作，disappointing 形容事令人失望，disappointment 是失望的心情或令人失望的人事，dissatisfaction 偏对服务与状况的不满。', items: [
+      { w: 'disappoint', zh: '使失望，辜负期待', scene: '结果没达到对方的期望，不得不开口告知', tone: '中性，动词，可直接接人', col: 'disappoint someone badly / hate to disappoint you', en: 'I don\'t want to disappoint my parents by quitting the course.', cn: '我不想退课让父母失望。' },
+      { w: 'disappointing', zh: '令人失望的', scene: '评价成绩、比赛、演出或服务不如预期', tone: '中性，形容词，评价事物', col: 'a disappointing result / deeply disappointing', en: 'The final score was disappointing for the whole team.', cn: '这个最终比分让全队都很失望。' },
+      { w: 'disappointment', zh: '失望（情绪）；令人失望的人或事', scene: '期待落空后把感受说出来', tone: '中性偏书面，名词，可数也可不可数', col: 'a big disappointment / hide your disappointment', en: 'To her disappointment, the trip was cancelled at the last minute.', cn: '让她失望的是，旅行在最后一刻取消了。' },
+      { w: 'dissatisfaction', zh: '不满（多指对服务、工作或状况）', scene: '客户投诉、员工满意度调查里被写下来', tone: '正式，书面与公文体，语气比 disappointment 更冷', col: 'express dissatisfaction with something / growing dissatisfaction', en: 'Customers wrote to express their dissatisfaction with the delivery.', cn: '顾客写信表达对送货服务的不满。' }
+    ]},
+    { line: 'embarrass 是使人难堪的动作，embarrassed 说当事人自己难为情，embarrassing 说场面让人下不来台，embarrassment 是那份尴尬本身。', items: [
+      { w: 'embarrass', zh: '使尴尬，使难堪', scene: '当众问私人问题，让人脸红下不来台', tone: '中性，及物动词，常带无意或恶意两种色彩', col: 'embarrass someone in public / embarrass yourself', en: 'Please do not embarrass me in front of the guests.', cn: '请别在客人面前让我难堪。' },
+      { w: 'embarrassed', zh: '感到尴尬的，难为情的（指人）', scene: '叫错名字、认错人之后的表情', tone: '中性，形容词，描述人的感受', col: 'feel embarrassed about something / slightly embarrassed', en: 'He looked embarrassed when he forgot her name.', cn: '他忘了她的名字，显得很尴尬。' },
+      { w: 'embarrassing', zh: '令人难堪的（指事）', scene: '会上说错话、当众摔了一跤', tone: '中性，形容词，评价事件，常带同情', col: 'an embarrassing mistake / deeply embarrassing', en: 'Losing the file was an embarrassing mistake for the whole office.', cn: '把文件弄丢是全办公室一件很丢脸的事。' },
+      { w: 'embarrassment', zh: '尴尬（情绪）；令人难堪的事', scene: '事后回想仍觉得不自在，或指一桩丢脸的事', tone: '中性偏书面，名词，可数也可不可数', col: 'cause embarrassment / to my embarrassment', en: 'Much to his embarrassment, the alarm went off during his speech.', cn: '让他十分尴尬的是，演讲时警报响了。' }
+    ]},
+    { line: 'excite 是激起兴奋的动词，excitement 是那一刻的兴奋情绪，exciting 形容事情令人兴奋，enthusiasm 是持续投入的热情。', items: [
+      { w: 'excite', zh: '使兴奋，激起兴趣', scene: '新消息或新计划让人一下子有了期待', tone: '中性偏正式，动词，宾语多为兴趣或人群', col: 'excite interest / excite the crowd', en: 'The new coach hopes to excite younger players about the sport.', cn: '新教练希望能激起年轻球员对这项运动的兴趣。' },
+      { w: 'excitement', zh: '兴奋，激动（情绪）', scene: '赛前、开奖前大厅里的骚动与雀跃', tone: '中性，名词，多不可数，可带一阵阵的意味', col: 'a buzz of excitement / with great excitement', en: 'There was real excitement in the hall before the results.', cn: '成绩公布前，大厅里一片兴奋。' },
+      { w: 'exciting', zh: '令人兴奋的', scene: '评价机会、消息、比赛或第一次的经历', tone: '中性偏正面，形容词，评价事物', col: 'an exciting opportunity / really exciting news', en: 'It was exciting news for a small town like ours.', cn: '对我们这样的小镇来说，这是令人兴奋的消息。' },
+      { w: 'enthusiasm', zh: '热情，热忱，干劲', scene: '对新工作、新计划主动投入的那股劲', tone: '中性偏正面，可正式，常与 show 连用', col: 'show enthusiasm for something / with enthusiasm', en: 'She talked about the project with genuine enthusiasm.', cn: '她谈起这个项目时带着真心的热情。' }
+    ]},
+    { line: 'enjoyable 说活动本身让人愉快，enjoyment 是从中得到的乐趣，entertaining 说表演或人有趣逗乐，entertainer 指靠表演娱乐别人的人。', items: [
+      { w: 'enjoyable', zh: '令人愉快的，有意思的', scene: '评价一次旅行、一门课、一个晚上', tone: '中性偏正面，形容词，语气温和不夸张', col: 'an enjoyable evening / thoroughly enjoyable', en: 'The cooking class was enjoyable even for complete beginners.', cn: '这门烹饪课连零基础的人都觉得有意思。' },
+      { w: 'enjoyment', zh: '享受，乐趣', scene: '从爱好、阅读、园艺里得到的快乐', tone: '中性，名词，多不可数，书面感稍强', col: 'get enjoyment out of something / for your own enjoyment', en: 'He plays the guitar purely for his own enjoyment.', cn: '他弹吉他只是为了自己开心。' },
+      { w: 'entertaining', zh: '有趣的，逗人乐的', scene: '评价节目、演讲者、饭桌上的故事', tone: '中性偏轻松，形容词，比 enjoyable 更强调逗乐', col: 'an entertaining speech / hugely entertaining', en: 'Her talk was entertaining as well as informative.', cn: '她的讲座既有信息量又很有趣。' },
+      { w: 'entertainer', zh: '表演者，娱乐艺人', scene: '舞台、电视或街头的演员、歌手、魔术师', tone: '中性，职业称谓，名词', col: 'a street entertainer / a born entertainer', en: 'The crowd cheered as the entertainer walked onto the stage.', cn: '表演者走上舞台时，观众欢呼起来。' }
+    ]},
+    { line: 'disapprove 是不赞成的动词，disapproval 是这份不认可的态度，disapproving 形容神情语气带着不赞成，disagreement 指意见分歧本身。', items: [
+      { w: 'disapprove', zh: '不赞成，反对', scene: '父母对某个花钱方式摇头，嘴上不明说', tone: '中性偏正式，动词，通常接 of', col: 'disapprove of something / strongly disapprove', en: 'My aunt clearly disapproves of the way we spend money.', cn: '我姑姑显然不赞成我们花钱的方式。' },
+      { w: 'disapproval', zh: '不赞成，非难', scene: '沉默、摇头或一句冷话传达出的不满', tone: '正式，书面名词，语气克制', col: 'a look of disapproval / meet with disapproval', en: 'His plan met with quiet disapproval from the committee.', cn: '他的方案遭到委员会无声的不认可。' },
+      { w: 'disapproving', zh: '表示不赞成的（神情、语气）', scene: '长辈皱眉、压低声音评论一句', tone: '中性，形容词，多修饰 look、tone、glance', col: 'a disapproving look / in a disapproving tone', en: 'She gave a disapproving glance at the messy kitchen.', cn: '她朝乱糟糟的厨房投去不赞同的一瞥。' },
+      { w: 'disagreement', zh: '分歧，意见不合，小争执', scene: '会上两方各执一词，谁也没说服谁', tone: '中性，可正式可日常，比 quarrel 温和', col: 'a slight disagreement / be in disagreement with someone', en: 'There was a brief disagreement about who should pay.', cn: '关于该谁付钱，大家有过短暂的分歧。' }
+    ]},
+    { line: 'favor 是偏爱或帮个忙，faithful 形容人忠诚可靠，faithfully 是忠诚地做事（也作书信结尾），devoted 形容投入极深的挚爱。', items: [
+      { w: 'favor', zh: '偏爱，偏袒；恩惠，帮忙', scene: '请熟人帮个小忙，或在两个方案里偏向一个', tone: '中性，美式拼写，口语里 do me a favor 极常见', col: 'do someone a favor / show favor to someone', en: 'Could you do me a favor and lock the back door?', cn: '能帮我个忙，把后门锁上吗？' },
+      { w: 'faithful', zh: '忠诚的，忠实的', scene: '多年不变的朋友、伴侣，或一直光顾的老顾客', tone: '中性偏正面，形容词，带长久不变的意味', col: 'a faithful friend / remain faithful to someone', en: 'She has been a faithful friend since primary school.', cn: '从小学起她就是一位忠实的朋友。' },
+      { w: 'faithfully', zh: '忠诚地，如实地', scene: '修饰多年履职、服务，或用于正式信件结尾', tone: '正式，书面副词，庄重', col: 'serve faithfully / yours faithfully', en: 'He served the company faithfully for thirty years.', cn: '他忠实地为公司服务了三十年。' },
+      { w: 'devoted', zh: '挚爱的，尽心投入的', scene: '形容父母、伴侣、追随者的深厚感情', tone: '偏正面，情感浓，形容词', col: 'a devoted parent / devoted to something', en: 'She is a devoted mother who rarely misses a school event.', cn: '她是位尽心尽力的母亲，很少缺席学校的活动。' }
+    ]},
+    { line: 'fashion 是时尚这件事或做事的方式，fashionable 形容合乎潮流，elegant 形容优雅有格调，cute 形容小巧讨喜带亲昵。', items: [
+      { w: 'fashion', zh: '时尚；方式，做法', scene: '谈时装行业、穿衣风格，或“以同样的方式”', tone: '中性，名词，行业义与抽象义都常见', col: 'the fashion industry / in a similar fashion', en: 'She works in fashion but dresses very simply.', cn: '她在时尚行业工作，穿着却很朴素。' },
+      { w: 'fashionable', zh: '时髦的，流行的', scene: '街上流行的款式、说法，或新变热门的街区', tone: '中性，形容词，有时暗含一阵风的意味', col: 'a fashionable district / become fashionable again', en: 'That part of town has become fashionable in the last few years.', cn: '那片城区近几年变得时髦起来。' },
+      { w: 'elegant', zh: '优雅的，简洁高雅的', scene: '形容礼服、餐厅装潢，也形容一个漂亮的解法', tone: '偏正面，正式，形容词，褒义稳定', col: 'an elegant dress / an elegant solution', en: 'The hotel lobby is elegant without being showy.', cn: '酒店大堂优雅而不张扬。' },
+      { w: 'cute', zh: '可爱的，小巧讨喜的', scene: '形容小孩、宠物、小公寓、小物件', tone: '口语，亲昵轻松，正式文书里少用', col: 'a cute puppy / a cute little flat', en: 'They live in a cute little flat above the bakery.', cn: '他们住在面包店楼上的一套可爱小公寓里。' }
+    ]},
+    { line: 'elect 是投票选出这个动作，election 是那场选举，executive 指行政高层或行政权，federal 指联邦层面而非地方。', items: [
+      { w: 'elect', zh: '选举，推选', scene: '会员投票选出司库、议员或主席', tone: '中性偏正式，动词，常见于章程与新闻', col: 'elect a president / be elected to the board', en: 'Members will elect a new treasurer next month.', cn: '会员下个月将选出一位新司库。' },
+      { w: 'election', zh: '选举（事件）', scene: '投票日、竞选期、开票夜', tone: '中性，政治新闻最常用，名词', col: 'a general election / win an election', en: 'The election will be held in early May.', cn: '选举将在五月初举行。' },
+      { w: 'executive', zh: '主管，高层管理人员；行政的', scene: '公司高管会议，或三权中的行政分支', tone: '正式，商业与政治语境通用', col: 'a senior executive / executive power', en: 'She became the youngest executive in the company\'s history.', cn: '她成了公司历史上最年轻的高管。' },
+      { w: 'federal', zh: '联邦的，联邦政府的', scene: '谈联邦预算、联邦警察、联邦选区', tone: '正式，法律与政治术语，形容词', col: 'federal funding / a federal electorate', en: 'The project relies on federal funding rather than local rates.', cn: '这个项目靠联邦拨款，而不是地方税收。' }
+    ]},
+    { line: 'educate 是施教的动作，educational 形容有教育意义或与教育相关，schooling 指受教育的年限与经历，truancy 专指逃学。', items: [
+      { w: 'educate', zh: '教育，培养，使懂得', scene: '学校或公益宣传教人知识与判断', tone: '中性，动词，可正式，宾语常为公众或孩子', col: 'educate children about something / educate the public', en: 'The campaign aims to educate drivers about speed limits.', cn: '这项活动旨在教育司机了解限速规定。' },
+      { w: 'educational', zh: '教育的；有教育意义的', scene: '形容节目、玩具、政策或访问目的', tone: '中性偏正面，形容词，公文中常见', col: 'an educational programme / for educational purposes', en: 'The museum runs educational programmes for local schools.', cn: '博物馆为当地学校开办教育项目。' },
+      { w: 'schooling', zh: '学校教育，受教育的经历与年限', scene: '谈某人念了几年书、在哪上学、是否完整', tone: '中性偏正式，不可数名词，书面感强', col: 'early schooling / receive little schooling', en: 'He had very little schooling before he started working.', cn: '他开始工作之前没上过几年学。' },
+      { w: 'truancy', zh: '逃学，无故旷课', scene: '学校统计无故缺课，政府出台对应措施', tone: '正式，教育政策术语，贬义克制', col: 'truancy rates / tackle truancy', en: 'The school has cut truancy by calling parents each morning.', cn: '学校每天早上给家长打电话，减少了逃学。' }
+    ]},
+    { line: 'float 是漂着不沉，flow 是液体持续流动，flood 是泛滥成灾或大量涌入，fly 是飞，也可说时间飞逝。', items: [
+      { w: 'float', zh: '漂浮，浮动；飘在空中', scene: '木片浮在水面，气球悬在半空', tone: '中性，动词，具体可见，语气轻', col: 'float on the water / float in the air', en: 'A few leaves were floating on the surface of the pond.', cn: '几片叶子漂在池塘水面上。' },
+      { w: 'flow', zh: '流动，流淌；（话语、交通）顺畅进行', scene: '河水向海流，谈话自然接下去', tone: '中性，可具体可抽象，动词或名词', col: 'flow steadily / the flow of traffic', en: 'The creek flows north towards the river.', cn: '这条小溪向北流向大河。' },
+      { w: 'flood', zh: '洪水；淹没；大量涌入', scene: '暴雨后街道被淹，投诉或申请蜂拥而至', tone: '中性，可作名词或动词，常带失控感', col: 'flood the market / be flooded with requests', en: 'Heavy rain flooded the underground car park overnight.', cn: '大雨一夜之间淹了地下停车场。' },
+      { w: 'fly', zh: '飞，飞行；飞逝', scene: '鸟或飞机在空中，或假期过得飞快', tone: '中性，动词，日常口语最常用', col: 'fly overseas / time flies', en: 'We fly to Perth on Friday morning.', cn: '我们周五早上飞珀斯。' }
+    ]},
+    { line: 'fold 是折叠的动作，folding 形容可以折起来的，fasten 是把东西系紧扣牢，fixed 形容已固定、不可更改。', items: [
+      { w: 'fold', zh: '折叠，对折；合上', scene: '叠衣服、折纸、把椅子收起来', tone: '中性，动词，动作明确', col: 'fold the laundry / fold up a chair', en: 'Please fold the towels before you put them away.', cn: '请把毛巾叠好再收起来。' },
+      { w: 'folding', zh: '可折叠的；折叠（动作）', scene: '折叠桌、折叠自行车、折叠门', tone: '中性，多作定语形容词，说明书与商品描述常用', col: 'a folding chair / a folding bike', en: 'We keep a folding table behind the sofa for guests.', cn: '我们在沙发后面放了一张折叠桌给客人用。' },
+      { w: 'fasten', zh: '系紧，扣牢，拴住', scene: '系安全带、扣扣子、把门闩扣上', tone: '中性偏正式，动词，常见于提示语', col: 'fasten your seatbelt / fasten the gate', en: 'Fasten the latch before the wind picks up.', cn: '起风之前把门闩扣好。' },
+      { w: 'fixed', zh: '固定的；确定的，不变的', scene: '固定租金、固定座位，或不肯改的看法', tone: '中性，形容词，可褒可贬', col: 'a fixed price / fixed ideas', en: 'The rent is fixed for the first twelve months.', cn: '前十二个月租金固定不变。' }
+    ]},
+    { line: 'cracked 是裂了但没碎，crash 是撞击这件事或一场车祸，crushed 是被压扁压碎，punctured 是被扎破漏了。', items: [
+      { w: 'cracked', zh: '有裂纹的，裂开的', scene: '手机屏幕、马克杯、墙面瓷砖出现细裂', tone: '中性，形容词，程度比 broken 轻', col: 'a cracked screen / cracked tiles', en: 'The mug is cracked, so it leaks a little.', cn: '这个马克杯裂了，会稍微漏水。' },
+      { w: 'crash', zh: '撞车，车祸；撞击；系统崩溃', scene: '追尾现场、电脑突然死机', tone: '中性，可作名词或动词，新闻里常见', col: 'a car crash / crash into something', en: 'The truck crash closed the highway for two hours.', cn: '那起卡车撞车事故让高速公路封了两小时。' },
+      { w: 'crushed', zh: '被压扁的，压碎的', scene: '纸箱被压变形，冰块被敲碎', tone: '中性，形容词，强调外力压下去', col: 'crushed ice / a crushed box', en: 'The parcel arrived badly crushed at one corner.', cn: '包裹到一个角的时候已经压得很扁。' },
+      { w: 'punctured', zh: '被扎破的，漏气的', scene: '自行车胎扎了钉子，慢慢没气', tone: '中性，形容词，偏技术，维修语境常用', col: 'a punctured tyre / a punctured lung', en: 'I pushed the bike home with a punctured tyre.', cn: '车胎被扎破了，我只好把自行车推回家。' }
+    ]},
+    { line: 'considerably 说程度相当大，constantly 说频繁不停，currently 说眼下此刻，directly 说直接、不绕弯。', items: [
+      { w: 'considerably', zh: '相当大地，多得多的', scene: '数字、价格、速度有明显变化时做比较', tone: '正式，书面程度副词，常修饰比较级', col: 'considerably better / considerably cheaper', en: 'The new route is considerably faster in the morning.', cn: '新路线在早上要快得多。' },
+      { w: 'constantly', zh: '不断地，老是', scene: '开会时反复看手机，或机器反复出问题', tone: '中性，常暗含不满，口语与书面皆可', col: 'constantly changing / complain constantly', en: 'He constantly checks his phone during meetings.', cn: '他开会时老是不停看手机。' },
+      { w: 'currently', zh: '目前，当前', scene: '说明眼下的职位、状态或是否开放', tone: '正式，公文、简历与通知常用', col: 'currently available / currently working as', en: 'The pool is currently closed for repairs.', cn: '游泳池目前因维修关闭。' },
+      { w: 'directly', zh: '直接地；径直；正好', scene: '直达航班，或绕过中间人直接找负责人', tone: '中性，可正式可日常，方式副词', col: 'speak directly to someone / directly opposite', en: 'You should speak directly to the landlord about the leak.', cn: '漏水的事你应该直接找房东说。' }
+    ]},
+    { line: 'entirely 说完全、彻底，equally 说同等程度或平均分开，essentially 说本质上、说到底，effectively 说实际上等于什么。', items: [
+      { w: 'entirely', zh: '完全地，彻底地', scene: '完全同意某人，或两件事毫无关系', tone: '中性偏正式，程度副词，语气很强', col: 'entirely agree / entirely different', en: 'I entirely agree with your second point.', cn: '我完全同意你的第二点。' },
+      { w: 'equally', zh: '同样地，同等地；平均地', scene: '指出两者一样重要，或把账平分', tone: '中性，书面常用，逻辑清楚', col: 'equally important / divide equally', en: 'Both plans are equally risky, in my view.', cn: '在我看来，两个方案风险一样大。' },
+      { w: 'essentially', zh: '本质上，基本上，说到底', scene: '比较两个说法，发现其实是一回事', tone: '正式，议论性书面语，带归纳口气', col: 'essentially the same / essentially about', en: 'The two offers are essentially the same once you add the fees.', cn: '把费用算进去，这两个报价本质上是一样的。' },
+      { w: 'effectively', zh: '实际上，等于；有效地', scene: '新规定实际让某事做不成，或沟通有效', tone: '正式，常含评判意味，可修饰整句', col: 'effectively banned / communicate effectively', en: 'The new rule effectively ends late-night deliveries.', cn: '新规定实际上等于取消了深夜送货。' }
+    ]},
+    { line: 'forever 说永远一直，formerly 说从前（旧名旧职），elsewhere 说在别处，ever 说在任何时候，多见于疑问与否定。', items: [
+      { w: 'forever', zh: '永远，永久地；老是', scene: '承诺、持续状态，或抱怨没完没了', tone: '中性，口语与书面皆可，常带情绪', col: 'last forever / forever grateful', en: 'The stain on the carpet will probably last forever.', cn: '地毯上那块污渍大概永远去不掉了。' },
+      { w: 'formerly', zh: '从前，以前（多指旧名称、旧职位）', scene: '介绍地名旧称、某人的前一个身份', tone: '正式，书面副词，说明书与新闻常用', col: 'formerly known as / formerly a teacher', en: 'The building was formerly a wool store.', cn: '这栋楼以前是羊毛仓库。' },
+      { w: 'elsewhere', zh: '在别处，到别处', scene: '本地没有，建议去别的地方找', tone: '中性偏正式，副词，书面感较强', col: 'look elsewhere / elsewhere in the country', en: 'If the part is out of stock here, try elsewhere.', cn: '如果这里没货，就去别处找找。' },
+      { w: 'ever', zh: '曾经；在任何时候', scene: '疑问句、否定句，或最高级后面加强语气', tone: '中性，口语与书面通用，位置灵活', col: 'have you ever / the best ever', en: 'Have you ever seen a storm like this one?', cn: '你见过这样的暴风雨吗？' }
+    ]},
+    { line: 'contrasting 形容形成对照的，difference 指差别本身，equivalent 指价值或意义上相当的东西，exception 指规则之外的例外。', items: [
+      { w: 'contrasting', zh: '形成对照的，截然不同的', scene: '把两种颜色、两种观点并排放在一起', tone: '中性偏书面，形容词，多修饰 views、colours', col: 'contrasting colours / two contrasting views', en: 'The report presents two contrasting views of the same event.', cn: '报告对同一事件给出了两种截然不同的看法。' },
+      { w: 'difference', zh: '差别，差异；影响', scene: '比较两份报价、两种性格、两种做法', tone: '中性，最常用的名词，搭配极广', col: 'make a difference / a big difference between', en: 'There is a clear difference between the two quotes.', cn: '这两份报价之间有明显的差别。' },
+      { w: 'equivalent', zh: '等同物；相当的，相等的', scene: '换算学历、职位、金额的对等关系', tone: '正式，学术与行政常用，名词或形容词', col: 'the equivalent of / roughly equivalent to', en: 'Her qualification is equivalent to an Australian diploma.', cn: '她的学历相当于澳洲的文凭。' },
+      { w: 'exception', zh: '例外，除外的人或事', scene: '规则之外唯一被放过的特例', tone: '中性，可正式可日常，名词', col: 'with the exception of / make an exception', en: 'Everyone paid on time, with one exception.', cn: '除了一人之外，大家都按时付了款。' }
+    ]},
+    { line: 'construction 指建造工程或建成的建筑物，cottage 指乡间小屋，fence 是围栏，covering 是盖在上面的覆盖层。', items: [
+      { w: 'construction', zh: '建造，施工；建筑物', scene: '工地围挡、道路施工、桥梁在建', tone: '中性偏正式，不可数为主，工程与新闻常用', col: 'under construction / a construction site', en: 'The bridge has been under construction since March.', cn: '这座桥从三月起一直在施工。' },
+      { w: 'cottage', zh: '小村舍，乡间小屋', scene: '乡镇或海边那种小巧的老式房子', tone: '中性，带温馨怀旧联想，可数名词', col: 'a stone cottage / a holiday cottage', en: 'They rented a small cottage near the beach.', cn: '他们在海边租了一间小屋。' },
+      { w: 'fence', zh: '围栏，篱笆，栅栏', scene: '院子边界的木栅栏，或工地的临时围挡', tone: '中性，具体名词，动词义为“围起来”', col: 'put up a fence / a wire fence', en: 'The neighbour painted the fence a dark green.', cn: '邻居把篱笆刷成了深绿色。' },
+      { w: 'covering', zh: '覆盖物，遮盖层', scene: '家具上的防尘罩，地上薄薄一层雪', tone: '中性偏技术，名词，常与 a 连用', col: 'a protective covering / a light covering of snow', en: 'Pull the plastic covering off the sofa before the guests arrive.', cn: '客人来之前把沙发上的塑料罩子拉开。' }
+    ]},
+    { line: '公共场所与赛事的一组词：court 既指球场也指法庭，crown 是王冠，crowd 是聚集的人群，football 是项目。', items: [
+      { w: 'court', zh: '球场；法庭（两种常见义）', scene: '说网球比赛因雨改到室内场地，这里指运动的场地。', tone: '中性，随语境指体育或法律', col: 'tennis court; appear in court', en: 'The tennis court was too wet to play on.', cn: '网球场太湿，没法打。' },
+      { w: 'crown', zh: '王冠；王权（象征物或象征）', scene: '讲博物馆展出一顶镶宝石的王冠，指的是具体物件。', tone: '正式，历史与法律文本常用', col: 'the crown jewels; crown land', en: 'The crown on display is set with twelve rubies.', cn: '展出的那顶王冠镶着十二颗红宝石。' },
+      { w: 'crowd', zh: '人群、观众（聚在一起的一群人）', scene: '说比赛结束时人群涌向出口，指聚集起来的人。', tone: '中性，也可作动词表示挤满', col: 'a large crowd; crowd around', en: 'A crowd of about two thousand filled the stands.', cn: '大约两千人的观众坐满了看台。' },
+      { w: 'football', zh: '足球（可指运动或球）', scene: '说周末孩子在公园踢球，指的是这项运动。', tone: '中性，澳洲语境下也指澳式橄榄球', col: 'play football; football match', en: 'He plays football with his neighbours every Saturday.', cn: '他每周六和邻居一起踢足球。' }
+    ]},
+    { line: '冲突类名词要看性质：有规则的比拼、动手的打斗、被定罪的犯人、以及长期对立的敌人。', items: [
+      { w: 'contest', zh: '竞赛、比赛（有规则的角逐）', scene: '说报名参加摄影比赛，指有评审的正式活动。', tone: '中性正式，也可作动词表示质疑', col: 'enter a contest; contest the result', en: 'She entered a photography contest and came second.', cn: '她参加了一个摄影比赛，得了第二名。' },
+      { w: 'fight', zh: '打架、斗争（动词或名词）', scene: '说两个人在停车场动手被劝开，指肢体冲突。', tone: '消极，也可指为权利抗争', col: 'pick a fight; fight for', en: 'A fight broke out in the car park after the match.', cn: '比赛结束后停车场里发生了打斗。' },
+      { w: 'criminal', zh: '罪犯（名词）；犯罪的（形容词）', scene: '新闻说警方抓了一名惯犯，用名词指这个人。', tone: '正式、带谴责，法律语境', col: 'convicted criminal; criminal record', en: 'The criminal was sentenced to three years.', cn: '这名罪犯被判处三年徒刑。' },
+      { w: 'enemy', zh: '敌人、敌对方（人或国家）', scene: '说战时两国互为敌手，指长期对立的一方。', tone: '书面，多用于战争与比喻', col: 'sworn enemy; make enemies', en: 'He treated every new neighbour as a potential enemy.', cn: '他把每个新邻居都当成潜在的敌人。' }
+    ]},
+    { line: '健康类词各指一端：咳嗽只是症状动作，疾病是有名目的病理，残疾是长期功能受限，昏倒是短暂失意识。', items: [
+      { w: 'cough', zh: '咳嗽（动词或名词，症状动作）', scene: '说孩子夜里一直咳，描述的是症状动作而不是病名。', tone: '中性，日常看病时常用', col: 'a bad cough; cough up', en: 'The cough kept him awake for most of the night.', cn: '咳嗽让他整夜大部分时间都醒着。' },
+      { w: 'disease', zh: '疾病（有名称的病理状态）', scene: '医生说这是一种影响关节的慢性病，给出的是病名。', tone: '正式，医学与新闻常用', col: 'heart disease; infectious disease', en: 'The disease affects the joints and worsens with age.', cn: '这种病影响关节，并随年龄加重。' },
+      { w: 'disability', zh: '残疾、功能障碍（长期状态）', scene: '说公司改造入口方便坐轮椅的员工，谈的是长期状况。', tone: '中性偏尊重，公共政策用语', col: 'physical disability; disability support', en: 'The building was redesigned to suit people with a disability.', cn: '这栋楼重新设计过，以方便有残疾的人。' },
+      { w: 'faint', zh: '昏倒（动词）；微弱的（形容词）', scene: '说有人在天热时晕倒在站台上，指短暂失去意识。', tone: '中性，医疗与叙事常用', col: 'faint from the heat; feel faint', en: 'She began to faint after standing in the sun.', cn: '她在太阳下站了一会儿就开始发晕。' }
+    ]},
+    { line: '这组是方位与零件词：拐角是两面相接处，柜台是服务台面，抽屉能拉出，弯头是管件的转弯处。', items: [
+      { w: 'corner', zh: '角、拐角（两面相接的地方）', scene: '说书店在街角，用来描述位置。', tone: '中性，口语最常用的方位词之一', col: 'street corner; around the corner', en: 'The bakery sits on the corner of two narrow streets.', cn: '那家面包店位于两条窄街的拐角。' },
+      { w: 'counter', zh: '柜台；计数器（也可作动词表示反驳）', scene: '说在药店柜台取处方药，指的是服务台面。', tone: '中性，商店场景的固定用词', col: 'over the counter; service counter', en: 'Collect your medicine at the counter near the entrance.', cn: '在入口附近的柜台取药。' },
+      { w: 'drawer', zh: '抽屉（可拉出的储物格）', scene: '说备用钥匙在书桌最上面的抽屉里。', tone: '中性，日常家居词', col: 'top drawer; chest of drawers', en: 'The spare keys are in the top drawer of the desk.', cn: '备用钥匙在书桌最上面的抽屉里。' },
+      { w: 'elbow', zh: '肘部；弯头（管道的转弯件）', scene: '水管工说要换一个弯头，指管道拐弯的那个零件。', tone: '中性，技术语境专指管件', col: 'tennis elbow; pipe elbow', en: 'The plumber replaced the elbow under the sink.', cn: '水管工换了水槽下面的弯头。' }
+    ]},
+    { line: '四个名词最容易被混用：一道菜或盘子、装信的纸套、烘焙用的面粉、以及果皮下的那层肉。', items: [
+      { w: 'dish', zh: '盘子；一道菜（餐具或菜品）', scene: '说这道菜是本店招牌，指的是做好的食物。', tone: '中性，菜单上常见', col: 'main dish; do the dishes', en: 'The main dish was a slow-cooked lamb shoulder.', cn: '主菜是一道慢炖羊肩。' },
+      { w: 'envelope', zh: '信封（装信的纸套）', scene: '说把申请表装进信封寄出，指的是封装材料。', tone: '中性，办公场景常用', col: 'sealed envelope; self-addressed envelope', en: 'Put the form in a sealed envelope and post it today.', cn: '把表格装进密封信封今天寄出。' },
+      { w: 'flour', zh: '面粉（不可数）', scene: '说做面包前要称好面粉，指烘焙的原料。', tone: '中性，烹饪用词', col: 'plain flour; flour and water', en: 'Sieve the flour before you add the water.', cn: '加水之前先把面粉过筛。' },
+      { w: 'flesh', zh: '果肉；肉体（区别于皮与核）', scene: '说这种桃子果肉很甜，指的是能吃的那部分。', tone: '中性，植物学与文学都用', col: 'fruit flesh; flesh and bone', en: 'The flesh of the mango is soft and very sweet.', cn: '这种芒果的果肉软而很甜。' }
+    ]},
+    { line: '称呼人的四个词语域差得远：当面的口语叫法、正式登记的称谓、一起共事的同伴、以及泛指一群人。', items: [
+      { w: 'dad', zh: '爸爸（口语，当面对话用）', scene: '孩子放学回家喊爸爸，这是家庭内部的当面称呼。', tone: '口语、亲切，只在家人之间用', col: 'mum and dad; my dad', en: 'Dad picked me up from practice again today.', cn: '爸爸今天又来接我下训练。' },
+      { w: 'father', zh: '父亲（正式或书面称呼）', scene: '填表时要写父亲的姓名，指正式登记的关系。', tone: '正式、中性，书面语与仪式用', col: 'father and son; father of two', en: 'His father worked on the same site for thirty years.', cn: '他父亲在同一个工地干了三十年。' },
+      { w: 'fellow', zh: '同伴、家伙（名词）；同行的（形容词）', scene: '说隔壁工地的一个人帮了大忙，指一起共事的人。', tone: '中性偏口语，英式用法较多', col: 'fellow workers; a good fellow', en: 'A fellow from the next site lent us a ladder.', cn: '隔壁工地的一个人借给我们一把梯子。' },
+      { w: 'folk', zh: '人们；家人（复数概念，也可作形容词）', scene: '说这儿的人都很实在，泛指一群当地人。', tone: '口语、带地方色彩，常指一个群体', col: 'local folk; folk music', en: 'The local folk are friendly once you get to know them.', cn: '本地人一旦熟起来就很友好。' }
+    ]},
+    { line: '语言类名词要分清：对话是双方的来往，说法是固定的表达，词典是查词的工具书，评论者负责给评价。', items: [
+      { w: 'dialogue', zh: '对话、对白（双方的交流）', scene: '说这部电影的对白很自然，指人物之间的说话。', tone: '正式，也用于政治层面的对话', col: 'open a dialogue; film dialogue', en: 'The dialogue between the two sides resumed after a year.', cn: '双方的对话在一年后重新开始。' },
+      { w: 'expression', zh: '说法、表达方式；表情', scene: '说这是个地道的说法，指的是固定的用语。', tone: '中性，语言学习的高频词', col: 'a common expression; facial expression', en: 'That expression is common in Australian English.', cn: '这个说法在澳大利亚英语里很常见。' },
+      { w: 'dictionary', zh: '词典、字典（收录词条的参考书）', scene: '说查不到这个词，只好去翻词典。', tone: '中性，学习场景常用', col: 'look it up in a dictionary; bilingual dictionary', en: 'I had to check the spelling in a dictionary.', cn: '我只好在词典里查这个拼写。' },
+      { w: 'critic', zh: '评论家、批评者（提出评价的人）', scene: '说影评人给了很差的评价，指的是职业评论者。', tone: '中性，看语境可能含否定意味', col: 'film critic; fierce critic', en: 'One critic called the exhibition the best of the year.', cn: '一位评论家称这是年度最好的展览。' }
+    ]},
+    { line: '四个词分别讲找到、露出、碰上、展出：成果本身、信息显现、意外遭遇、以及公开陈列。', items: [
+      { w: 'discovery', zh: '发现、被发现的事物（名词）', scene: '说实验室的发现改变了治疗方式，指成果本身。', tone: '正式，科技新闻常用', col: 'a major discovery; make a discovery', en: 'The discovery changed how the infection is treated.', cn: '这一发现改变了这种感染的治疗方式。' },
+      { w: 'emerge', zh: '出现、显露（从隐藏处出来）', scene: '说事故原因几周后才浮现，指信息慢慢显现。', tone: '正式，新闻与学术常用', col: 'emerge from; facts emerge', en: 'New details emerge as the inquiry continues.', cn: '随着调查继续，新的细节不断浮现。' },
+      { w: 'encounter', zh: '遇到、遭遇（动词或名词，多指意外）', scene: '说徒步时遇到一条蛇，强调的是意外碰上。', tone: '中性偏正式，写作常用', col: 'encounter a problem; chance encounter', en: 'Walkers often encounter snakes on that track in summer.', cn: '夏天徒步的人常在那条小路上遇到蛇。' },
+      { w: 'exhibit', zh: '展出、陈列（动词）；展品（名词）', scene: '说博物馆展出一批旧照片，指公开展示。', tone: '正式，展览语境固定用词', col: 'exhibit works; museum exhibit', en: 'The gallery will exhibit her early drawings next month.', cn: '画廊下个月将展出她的早期画作。' }
+    ]},
+    { line: '存在与终止分得很细：存在是本身有没有，结束是时间到点，结局是故事怎么收尾，出口是人往哪走。', items: [
+      { w: 'existence', zh: '存在、生存（不可数名词）', scene: '讨论某种动物是否还存在，指的是存在状态。', tone: '正式，学术与哲学文本常用', col: 'in existence; come into existence', en: 'Few people doubt the existence of the problem.', cn: '很少有人怀疑这个问题的存在。' },
+      { w: 'end', zh: '结束、末端（动词或名词）', scene: '说会议在五点结束，指时间上的终止。', tone: '中性，最通用的结束词', col: 'at the end of; end the meeting', en: 'The meeting will end at five sharp.', cn: '会议将在五点整结束。' },
+      { w: 'ending', zh: '结局、结尾（故事或词的尾缀）', scene: '说这部电影结局出人意料，指的是叙事怎么收尾。', tone: '中性，文学评论常用', col: 'happy ending; surprise ending', en: 'The novel has a quiet ending that surprised readers.', cn: '这部小说的结局很平静，却让读者意外。' },
+      { w: 'exit', zh: '出口；退出（离开的动作）', scene: '说紧急出口在走廊尽头，指建筑上的出口。', tone: '中性，标识与公文常用', col: 'emergency exit; exit the building', en: 'Take the rear exit if the alarm sounds.', cn: '如果警报响，请走后面的出口。' }
+    ]},
+    { line: '这组词情绪层层加码：想要是寻常心愿，走投无路是绝境，极想是口语夸张，令人不安则指向听者的感受。', items: [
+      { w: 'desire', zh: '渴望、欲望（正式，名词或动词）', scene: '说他有强烈的创业愿望，指的是持续的内心驱动。', tone: '正式，书面语，日常口语少用', col: 'a strong desire; desire for', en: 'She had a strong desire to run her own business.', cn: '她有强烈的愿望想自己创业。' },
+      { w: 'desperate', zh: '绝望的；极需要的（形容词）', scene: '说失业半年后什么工作都肯做，指处境紧迫。', tone: '语气强，消极，也可指拼命的', col: 'desperate for work; desperate measures', en: 'After six months he was desperate for any kind of work.', cn: '六个月后，他迫切地想要任何一份工作。' },
+      { w: 'dying', zh: '濒死的；极想的（口语夸张用法）', scene: '说口干得要命特别想喝水，用进行时表夸张的渴望。', tone: '口语，这里的进行时借表极想', col: 'dying to know; dying of thirst', en: 'I am dying to know how the interview went.', cn: '我特别想知道面试结果怎么样。' },
+      { w: 'disturbing', zh: '令人不安的、使人担忧的（形容词）', scene: '说报告里有一组数据让人看了不舒服，指引起不安。', tone: '消极，评论与新闻常用', col: 'disturbing news; deeply disturbing', en: 'The report contains disturbing figures on youth unemployment.', cn: '报告里有关于青年失业的令人不安的数据。' }
+    ]},
+    { line: '自由与公平的一组词：freedom 是权利，freely 是做事的方式，fairly 既指公道也指程度，even 是两边持平。', items: [
+      { w: 'freedom', zh: '自由、自由权（名词）', scene: '讨论员工能否自己选择居家办公，说的是权利。', tone: '正式中性，政治与社会议题常用', col: 'freedom of speech; press freedom', en: 'Staff have the freedom to choose where they work.', cn: '员工有权自由选择在哪里工作。' },
+      { w: 'freely', zh: '自由地、无拘束地（副词）', scene: '说大家可以在会上随便发言，指发言不受限制。', tone: '中性偏正式，常修饰说话与移动', col: 'speak freely; move freely', en: 'You can speak freely; nothing here is recorded.', cn: '你可以随意发言，这里没有录音。' },
+      { w: 'fairly', zh: '公平地；相当地（副词，两种用法）', scene: '说排班要公道，不能总让同一批人上周末班。', tone: '中性，口语里也表程度相当', col: 'treat someone fairly; fairly obvious', en: 'The roster should share weekend shifts fairly.', cn: '排班应当公平地分摊周末班次。' },
+      { w: 'even', zh: '平手、持平的（形容词）；甚至（副词）', scene: '说两队半场打成平手，也用它说明数据持平。', tone: '中性，比赛与数据语境常用', col: 'break even; an even score', en: 'The two teams were even at half time.', cn: '两队在半场时打成平手。' }
+    ]},
+    { line: '四个动词力量方向不同：强调是加重语气，决定是把它定下来，应得是配得上，最后一个问的是敢不敢。', items: [
+      { w: 'emphasize', zh: '强调、着重（动词）', scene: '开会时特别指出安全比速度更要紧。', tone: '中性正式，学术与会议常用', col: 'emphasize the importance; strongly emphasize', en: 'The trainer will emphasize safety before every shift.', cn: '培训师会在每次开工前强调安全。' },
+      { w: 'determine', zh: '决定、确定（多含查明或裁定的意思）', scene: '说测试结果将决定一个人能不能上岗。', tone: '正式，科技与法律常用', col: 'determine the outcome; determine whether', en: 'A short test will determine whether you need more training.', cn: '一项小测试将决定你是否需要更多培训。' },
+      { w: 'deserve', zh: '应得、配得上（动词）', scene: '说这队人连上几天班，配得上一顿像样的饭。', tone: '中性偏褒，常表认可', col: 'deserve a break; deserve attention', en: 'The crew deserve a proper meal after that shift.', cn: '那班活干完，这队人该吃顿像样的饭。' },
+      { w: 'dare', zh: '敢、胆敢（动词或情态动词）', scene: '说没人敢在会上提工资的事，带一点抱怨。', tone: '口语，多用于否定与疑问', col: 'dare to ask; hardly dare', en: 'Nobody dare raise the pay issue in the meeting.', cn: '会上没人敢提工资的事。' }
+    ]},
+    { line: '描述细节与图形的词要分清：详尽的是形容词，示意图讲结构，手绘的是作品，书里编号的图或数字另有说法。', items: [
+      { w: 'detailed', zh: '详尽的、细致的（形容词）', scene: '说报告后面附了一份很细的清单，什么都写到了。', tone: '中性偏褒，多用于说明与计划', col: 'detailed description; detailed plan', en: 'She sent a detailed plan of the site.', cn: '她发了一份很详细的场地平面说明。' },
+      { w: 'diagram', zh: '示意图、图解（标注结构的图）', scene: '说教材上画了一张电路示意图，标出每个接点。', tone: '中性，技术教材常用', col: 'labelled diagram; wiring diagram', en: 'The diagram shows how the pipes connect.', cn: '这张示意图显示管道是怎么连接的。' },
+      { w: 'drawing', zh: '图画、素描（手绘作品）', scene: '说孩子画的房子被贴在冰箱门上。', tone: '中性，美术与儿童语境', col: 'pencil drawing; line drawing', en: 'Her drawing of the house is on the fridge.', cn: '她画的那栋房子贴在冰箱上。' },
+      { w: 'figure', zh: '图、插图；数字（书刊中编号的图）', scene: '说报告第三页的图按地区展示了同一组数据。', tone: '正式，学术写作固定用', col: 'see figure 3; sales figures', en: 'Figure 2 shows the same data by region.', cn: '图 2 按地区展示了同一组数据。' }
+    ]},
+    { line: '城市商业的一组词：城市无序外扩、隐蔽营销、商业至上、以及高层做决定的那间会议室。', items: [
+      { w: 'urban sprawl', zh: '城市无序扩张（名词短语，含批评意味）', scene: '说郊区一圈圈往外摊，把城东的农田都吃掉了。', tone: '消极，城市规划与评论常用', col: 'combat urban sprawl; unchecked urban sprawl', en: 'Urban sprawl has swallowed most of the farmland east of the city.', cn: '城市无序扩张吞掉了城东大部分农田。' },
+      { w: 'stealth marketing', zh: '隐蔽营销（不让人察觉的推广）', scene: '说网红在视频里悄悄推荐产品却没标明是广告。', tone: '消极，媒体与监管语境', col: 'stealth marketing tactics; accused of stealth marketing', en: 'Regulators are looking into stealth marketing on video platforms.', cn: '监管机构正在调查视频平台上的隐蔽营销。' },
+      { w: 'commercialism', zh: '商业主义、唯利是图（贬义名词）', scene: '说节日被过度商业化，原来的味道全变了。', tone: '贬义，文化评论常用', col: 'rampant commercialism; the commercialism of sport', en: 'Critics blame commercialism for the empty feeling at the games.', cn: '批评者把赛场的空洞感归咎于商业主义。' },
+      { w: 'boardroom', zh: '董事会会议室（也指高层决策圈）', scene: '说这项变动在会议室里就定了，一线员工毫不知情。', tone: '中性偏正式，商业报道常用', col: 'boardroom decision; boardroom level', en: 'The change was decided in the boardroom, not on the floor.', cn: '这项变动是在董事会会议室里定的，不是在一线。' }
+    ]},
+    { line: '效率问题四个词侧重不同：适得其反、没产出、未达预期、以及物料与人力的白耗。', items: [
+      { w: 'counterproductive', zh: '适得其反的、帮倒忙的', scene: '说一味拉长工时，产量反而掉了下来。', tone: '消极，管理评论常用', col: 'counterproductive to; prove counterproductive', en: 'Longer hours proved counterproductive for the night crew.', cn: '对夜班来说，拉长工时反而帮了倒忙。' },
+      { w: 'unproductive', zh: '没有产出的、效率低的', scene: '说那场会开了两小时，什么也没定下来。', tone: '消极，中性描述偏多', col: 'unproductive meeting; unproductive land', en: 'It was an unproductive meeting with no clear decision.', cn: '那是一场没有产出的会，什么决定也没做出。' },
+      { w: 'underperforming', zh: '表现不佳的、业绩未达标的', scene: '说那家门店连续两个季度没完成指标。', tone: '消极，商业评估用语', col: 'underperforming branch; underperforming asset', en: 'The underperforming branch will be reviewed next quarter.', cn: '那家业绩不达标的门店下季度将被评估。' },
+      { w: 'wastage', zh: '损耗、浪费（不可数名词）', scene: '说仓库里因为堆放不当烂掉的那批货。', tone: '正式，供应链与环保语境', col: 'reduce wastage; food wastage', en: 'Better shelving cut wastage by a fifth.', cn: '改进货架让损耗减少了五分之一。' }
+    ]},
+    { line: '财富与账户的一组词：十亿级富豪、千万级富翁、被扣成负数的账户、以及合同写明的费用承担方。', items: [
+      { w: 'billionaire', zh: '亿万富翁（十亿级资产）', scene: '说某位富豪买下整支球队，随后抬高了票价。', tone: '中性，财经新闻常用', col: 'tech billionaire; billionaire investor', en: 'A billionaire bought the club and raised ticket prices.', cn: '一位亿万富翁买下俱乐部后抬高了票价。' },
+      { w: 'multimillionaire', zh: '千万富翁（数百万资产）', scene: '说某人卖掉公司后身家翻了几倍，比前一个词低一档。', tone: '中性，商业报道常用', col: 'self-made multimillionaire; a multimillionaire businessman', en: 'He became a multimillionaire after selling the firm.', cn: '他卖掉公司后成了千万富翁。' },
+      { w: 'overdrawn', zh: '透支的（账户余额为负）', scene: '说月底账户被扣成负数，还被收了一笔手续费。', tone: '消极，银行事务用语', col: 'overdrawn account; go overdrawn', en: 'My account was overdrawn by eleven dollars.', cn: '我的账户透支了十一澳元。' },
+      { w: 'financial responsibility', zh: '财务责任（费用由谁负担）', scene: '说租约里写清了维修费用归谁承担。', tone: '正式，合同与政策用语', col: 'take financial responsibility; clear financial responsibility', en: 'The lease sets out financial responsibility for repairs.', cn: '租约写明了维修的财务责任。' }
+    ]},
+    { line: '识别技术的一组词：生物特征是整套技术，指纹是具体特征，标识符是编号，智能冰箱是落地产品。', items: [
+      { w: 'biometrics', zh: '生物识别技术（不可数）', scene: '说机场靠指纹和面部识别通关，速度快了不少。', tone: '正式，科技与安全语境', col: 'biometrics at border control; biometrics data', en: 'Biometrics now speed up clearance at the airport.', cn: '生物识别如今加快了机场的通关速度。' },
+      { w: 'fingerprint', zh: '指纹（也可作动词表示取指纹）', scene: '说这部手机用指纹解锁，不必输密码。', tone: '中性，消费科技常用', col: 'digital fingerprint; fingerprint scanner', en: 'The door opens with a fingerprint rather than a key.', cn: '这扇门用指纹打开，不用钥匙。' },
+      { w: 'identifier', zh: '标识符、识别标志（编号一类）', scene: '说每个包裹标签上都有一个不重复的编号。', tone: '正式，技术与数据库用语', col: 'unique identifier; patient identifier', en: 'Each parcel carries a unique identifier on the label.', cn: '每个包裹的标签上都有一个唯一标识符。' },
+      { w: 'smart fridge', zh: '智能冰箱（能联网管理食材）', scene: '说冰箱发现牛奶快没了，自己发来购物清单。', tone: '中性，消费科技语境', col: 'a smart fridge that orders groceries; connected smart fridge', en: 'The smart fridge sends a list when the milk runs low.', cn: '牛奶快没了的时候，智能冰箱会发来购物清单。' }
+    ]},
+    { line: '考古史前的一组词：研究人的人、挖遗址的人、走未知地方的人、以及画在洞壁上的那些图。', items: [
+      { w: 'anthropologist', zh: '人类学家（研究人类与文化）', scene: '说有人在小岛上住了两年，只为观察当地习俗。', tone: '正式，学术与田野调查语境', col: 'social anthropologist; cultural anthropologist', en: 'An anthropologist spent two years living with the community.', cn: '一位人类学家在那个社区住了两年。' },
+      { w: 'archaeologist', zh: '考古学家（发掘实物遗迹）', scene: '说遗址里挖出一批陶片，随后做了年代测定。', tone: '正式，学术与博物馆语境', col: 'field archaeologist; marine archaeologist', en: 'The archaeologist dated the pottery to about 1200 BC.', cn: '这位考古学家把这批陶器定年在公元前一千二百年左右。' },
+      { w: 'explorer', zh: '探险者、探索者（走进未知地区）', scene: '说十九世纪有人沿河深入内陆，走了好几个月。', tone: '中性，历史叙述常用', col: 'polar explorer; early explorers', en: 'Early explorers followed the river inland for months.', cn: '早期的探险者沿河向内陆走了好几个月。' },
+      { w: 'cave paintings', zh: '洞穴壁画（画在岩壁上的史前绘画）', scene: '说岩壁上画着野牛和人的手印，颜色还很清晰。', tone: '中性，考古报道常用', col: 'prehistoric cave paintings; discover cave paintings', en: 'The cave paintings show bison and human hands.', cn: '这些洞穴壁画画着野牛和人的手印。' }
+    ]},
+    { line: '建筑工事的一组词：入口的门楼、手工砌起的石墙、施工用的脚手架、以及山脊上的防御工事。', items: [
+      { w: 'gatehouse', zh: '门楼、门房（入口处的建筑）', scene: '说城堡入口那座门楼还留着原来的铁闸。', tone: '中性，历史建筑语境', col: 'medieval gatehouse; the gatehouse arch', en: 'The gatehouse still has its original iron gate.', cn: '这座门楼还留着原来的铁门。' },
+      { w: 'masonry', zh: '砌石、砖石结构（不可数）', scene: '说这面墙是手工凿的石块一层层砌起来的。', tone: '中性偏技术，建筑与修复语境', col: 'stone masonry; masonry wall', en: 'The masonry has held up for four hundred years.', cn: '这砌石结构已经撑了四百年。' },
+      { w: 'scaffolding', zh: '脚手架（施工用的临时支架）', scene: '说外墙维修时，整栋楼四周都搭起了架子。', tone: '中性，施工语境', col: 'erect scaffolding; scaffolding poles', en: 'Scaffolding went up around the tower last week.', cn: '上周塔楼四周搭起了脚手架。' },
+      { w: 'fortification', zh: '防御工事、加固（常作复数）', scene: '说山脊上那道石墙是旧时用来监视海湾的。', tone: '正式，军事与历史语境', col: 'ancient fortifications; build fortifications', en: 'The fortification on the ridge was built to watch the bay.', cn: '山脊上的防御工事是为了监视海湾而建的。' }
+    ]},
+    { line: '留声机是放音的机器，赛璐珞是早期胶片材料，制图学讲绘制地图，史前指文字出现之前那段岁月。', items: [
+      { w: 'phonograph', zh: '留声机，早期用蜡筒或唱片放音的机械装置', scene: '在博物馆老唱片展柜前，导游指着那台带大喇叭的机器说，它曾是全家围坐听歌的唯一音源。', tone: '中性偏书面的历史与技术史用词，日常口语里早已被 record player 取代。', col: 'a wind-up phonograph; early phonograph recordings', en: 'The museum still keeps a wind-up phonograph that visitors can crank by hand.', cn: '博物馆里还留着一台手摇留声机，参观者可以亲手摇动它。' },
+      { w: 'celluloid', zh: '赛璐珞，早期半透明塑料，多用于胶片与玩具', scene: '修复老电影时，技师提醒这段胶片是赛璐珞材质，遇热极易起火，得小心存放。', tone: '技术性书面词，主要出现在材料史与电影修复语境。', col: 'celluloid film; a celluloid collar', en: 'Early cinema was shot on celluloid, which made every projection a small fire risk.', cn: '早期电影都拍在赛璐珞胶片上，因此每次放映都带着一点火灾风险。' },
+      { w: 'cartography', zh: '制图学，地图绘制', scene: '规划徒步路线时，朋友笑他手绘地图的水平快赶上专业制图了。', tone: '学术与正式用词，日常多说 map-making。', col: 'digital cartography; a career in cartography', en: 'Satellite data has transformed cartography more than any paper atlas ever did.', cn: '卫星数据对制图学的改变，超过了任何一本纸质地图册。' },
+      { w: 'prehistory', zh: '史前时期，有文字记载之前的历史', scene: '讲岩画年代时，老师强调那属于史前，因为当地没有留下任何文字记录。', tone: '学术书面语，常与 archaeology 同现。', col: 'the study of prehistory; European prehistory', en: 'Without written records, prehistory has to be pieced together from tools and bones.', cn: '没有文字记录，史前时期只能靠工具和骨骼一点点拼出来。' }
+    ]},
+    { line: '定制化让产品贴合个人，原型制作是小批量试错，增材制造靠逐层堆积成型，可伸缩结构强调能收能放。', items: [
+      { w: 'customisation', zh: '定制化，按客户要求做个性化调整', scene: '买车时销售问他要不要加钱做定制化，比如换内饰颜色和轮毂样式。', tone: '商业与技术语域的正式用词，英式拼写；美式写作 customization。', col: 'mass customisation; a customisation option', en: 'Bike makers now offer customisation down to the colour of a single bolt.', cn: '如今自行车厂商的定制化，细到一颗螺栓的颜色。' },
+      { w: 'prototyping', zh: '原型制作，做样品验证想法', scene: '硬件创业团队把大半预算花在快速原型上，一周迭代一版外壳。', tone: '工程与产品开发语境，常与 rapid 连用。', col: 'rapid prototyping; a prototyping budget', en: 'Rapid prototyping let the team hold a physical shell in their hands within a week.', cn: '快速原型制作让团队一周之内就把实体外壳拿在手里。' },
+      { w: 'additive manufacturing', zh: '增材制造，即 3D 打印这类逐层成型工艺', scene: '工厂报告里把 3D 打印正式写成增材制造，听起来更像工业术语。', tone: '正式工业与政策文本用语，口语里几乎都说 3D printing。', col: 'industrial additive manufacturing; additive manufacturing techniques', en: 'Additive manufacturing can print a replacement part that no longer exists in any catalogue.', cn: '增材制造能打印出早已不在任何目录里的替换零件。' },
+      { w: 'retractable', zh: '可伸缩的，能收回去的', scene: '他买的那支笔是按压可伸缩的，放口袋里不会漏墨。', tone: '产品说明与工程描述用词，偏中性书面。', col: 'a retractable roof; retractable landing gear', en: 'The stadium\'s retractable roof closes in under ten minutes when rain starts.', cn: '一下雨，体育场的可伸缩屋顶十分钟内就能合上。' }
+    ]},
+    { line: '超大城市拼的是人口规模，农田讲耕种用途，度假村卖住宿与休闲，观光则是游客的行程安排。', items: [
+      { w: 'megacity', zh: '超大城市，人口通常逾千万', scene: '聊到通勤噩梦时，同事说在那种超大城市里，一小时车程只算短途。', tone: '城市研究与社会新闻语域，正式但通俗。', col: 'a sprawling megacity; megacity governance', en: 'A megacity of thirty million people needs a rail plan, not another ring road.', cn: '一座三千万人的超大城市需要的是轨道规划，而不是又一条环路。' },
+      { w: 'farmland', zh: '农田，耕地', scene: '从火车窗口望出去，整片农田一直铺到山脚，中间只有几棵孤树。', tone: '地理与农业中性用词，可作集合名词。', col: 'productive farmland; farmland lost to development', en: 'Good farmland is being paved over faster than anyone can map the loss.', cn: '良田被水泥覆盖的速度，快得没人来得及记录损失。' },
+      { w: 'resort', zh: '度假村，度假胜地', scene: '他们全家每年去海岛上的度假村住一周，三餐全包不用操心。', tone: '旅游宣传与日常口语都常用，中性词。', col: 'a beach resort; an all-inclusive resort', en: 'The resort was fully booked, so we took a cabin two streets back.', cn: '度假村客满了，我们只好住到两条街后的小木屋。' },
+      { w: 'sightseeing', zh: '观光游览', scene: '到悉尼第一天他们没安排别的，就沿环形码头走走看看。', tone: '旅游口语常用，作名词不可数。', col: 'go sightseeing; a sightseeing bus', en: 'We spent the first morning sightseeing around the old harbour.', cn: '第一个上午我们就在老港口附近观光。' }
+    ]},
+    { line: '冰场是滑冰打球的地方，赛马场专办赛马马术，锦标赛指赛事级别，赞助则是背后的资金关系。', items: [
+      { w: 'rink', zh: '冰场，溜冰场', scene: '冬天周末他带孩子去冰场，租双冰鞋能滑一下午。', tone: '体育与休闲口语，中性词。', col: 'an ice rink; a roller rink', en: 'The ice rink opens at six, before the school crowd arrives.', cn: '冰场六点开门，正好赶在上学的孩子之前。' },
+      { w: 'racecourse', zh: '赛马场，跑道场地', scene: '赛马日那天赛马场挤满穿西装的人，看台上全是帽子和酒杯。', tone: '体育赛事与地方新闻用词，中性。', col: 'a racecourse grandstand; a day at the racecourse', en: 'The old racecourse now hosts concerts on summer evenings.', cn: '那座老赛马场如今在夏夜办音乐会。' },
+      { w: 'championship', zh: '锦标赛，冠军称号', scene: '他练了三年，才拿到州级锦标赛的参赛资格。', tone: '体育新闻正式用词；指头衔时也作可数名词。', col: 'win a championship; the world championship', en: 'She won the state championship on her third attempt.', cn: '她第三次尝试才拿下州锦标赛冠军。' },
+      { w: 'sponsorship', zh: '赞助，赞助关系', scene: '俱乐部靠本地车行的赞助，才付得起球衣和场地费。', tone: '商业与体育管理语域，多作不可数名词。', col: 'secure sponsorship; a sponsorship deal', en: 'Without a sponsorship deal the club cannot afford the travel.', cn: '没有赞助合同，俱乐部连路费都付不起。' }
+    ]},
+    { line: '霍乱是水源污染引发的传染病，血糖是身体的糖指标，针灸是针刺疗法，倦怠是长期过劳的耗竭。', items: [
+      { w: 'cholera', zh: '霍乱', scene: '读到十九世纪伦敦的卫生史，霍乱沿着被污染的水井一夜传遍街区。', tone: '医学与历史书面语，不可数名词。', col: 'a cholera outbreak; cholera epidemics', en: 'The cholera outbreak was traced to a single contaminated well.', cn: '那次霍乱暴发被追溯到一口受污染的水井。' },
+      { w: 'glucose', zh: '葡萄糖，血糖', scene: '体检报告上血糖那一栏偏高，医生让他先戒掉含糖饮料。', tone: '医学与营养学中性术语。', col: 'blood glucose levels; a glucose test', en: 'Her blood glucose dropped sharply after the long fast.', cn: '长时间空腹之后，她的血糖明显下降。' },
+      { w: 'acupuncture', zh: '针灸', scene: '腰痛反复发作，他去试了针灸，说扎完那晚睡得特别好。', tone: '医疗与替代疗法语境的中性词。', col: 'a course of acupuncture; acupuncture needles', en: 'A course of acupuncture finally eased the pain in his lower back.', cn: '一个疗程的针灸终于缓解了他下背的疼痛。' },
+      { w: 'burnout', zh: '职业倦怠，身心耗竭', scene: '连续加班三个月后，他开始失眠、易怒，朋友说这是典型的倦怠。', tone: '职场与心理学语域，近十年高频。', col: 'staff burnout; burnout rates', en: 'Burnout crept in slowly, long before anyone called it that.', cn: '倦怠是慢慢渗进来的，远在有人给它命名之前。' }
+    ]},
+    { line: '滞留指被困原地走不了，裂痕指关系或岩层的缝隙，对手是竞争的一方，皱眉是面部的不悦反应。', items: [
+      { w: 'stranded', zh: '滞留的，被困住的', scene: '暴雨把航班全取消了，他们滞留在机场，行李还在转盘上打转。', tone: '新闻与叙事常用，多作表语形容词。', col: 'stranded passengers; stranded abroad', en: 'Hundreds of passengers were stranded overnight when the last flight was cancelled.', cn: '最后一班航班取消后，数百名旅客滞留了一夜。' },
+      { w: 'rift', zh: '裂痕，分歧（可用于关系或地质）', scene: '两兄弟为遗产争执，家里从此有了一道看不见的裂痕。', tone: '书面语，既可用于人际，也可用于岩层。', col: 'a rift in the family; a widening rift', en: 'A small argument opened a rift that took years to close.', cn: '一场小争吵撕开了一道裂痕，好几年才补上。' },
+      { w: 'opponent', zh: '对手，反对方', scene: '辩论赛前他专门研究了对手的立论习惯。', tone: '体育、政治与辩论通用的中性词。', col: 'a worthy opponent; a political opponent', en: 'Her opponent attacked the plan without offering a single alternative.', cn: '她的对手只抨击方案，却没提出任何替代方案。' },
+      { w: 'frown', zh: '皱眉，蹙额', scene: '听到报价时他只是皱了下眉，什么也没说。', tone: '中性描写词，口语与书面都能用。', col: 'a slight frown; frown at the screen', en: 'He gave a slight frown and turned the page without comment.', cn: '他微微皱了下眉，什么也没说就翻过一页。' }
+    ]},
+    { line: '话语指成体系的言说方式，叙事指讲述的框架，按字母排序是编排方式，编码是把信息转成符号。', items: [
+      { w: 'discourse', zh: '话语，论述，成体系的言说方式', scene: '论文开头先梳理公共话语里对移民的几种说法。', tone: '学术书面语，常与 public、political 搭配。', col: 'public discourse; academic discourse', en: 'Public discourse on the issue shifted within a single news cycle.', cn: '关于这个议题的公共话语，一个新闻周期之内就变了。' },
+      { w: 'narrative', zh: '叙事，叙述框架', scene: '纪录片用第一人称叙事，把大历史压缩进一个家庭的故事。', tone: '学术与媒体常用，比 story 更强调结构与立场。', col: 'a dominant narrative; the narrative arc', en: 'The film rejects the heroic narrative in favour of ordinary detail.', cn: '这部片子放弃了英雄叙事，转向平常细节。' },
+      { w: 'alphabetical', zh: '按字母顺序的', scene: '图书馆员把作者卡按字母顺序重排，方便读者查找。', tone: '中性描述词，正式书面常见。', col: 'in alphabetical order; an alphabetical index', en: 'The glossary is alphabetical, so you can skip straight to the term.', cn: '术语表按字母顺序排列，可以直接翻到那一条。' },
+      { w: 'encode', zh: '编码，把信息转成可处理的符号', scene: '老式电报机把字母编码成点与划的组合。', tone: '技术语域用词，也可引申指承载某种含义。', col: 'encode data; encode the signal', en: 'The app encodes every message before it leaves the phone.', cn: '每条消息在离开手机之前，应用都会先给它编码。' }
+    ]},
+    { line: '救济是缓解困境的援助，营救是把人从危险中救出，避难所是躲避之处，取回则是把东西要回来。', items: [
+      { w: 'relief', zh: '救济，缓解；也可指宽慰', scene: '洪水过后，第一批救济物资是饮用水和发电机。', tone: '中性正式，可指物资援助，也可指情绪上的宽慰。', col: 'disaster relief; a sigh of relief', en: 'Relief supplies reached the village three days after the flood.', cn: '洪水过后三天，救济物资才送到村里。' },
+      { w: 'rescue', zh: '营救，救援', scene: '冲浪者被离岸流带走，救生员开着救援艇把人捞了回来。', tone: '中性词，名词与动词皆可。', col: 'a rescue operation; come to the rescue', en: 'The rescue team pulled two climbers off the ridge at dusk.', cn: '天黑时救援队把两名登山者从山脊上救了下来。' },
+      { w: 'refuge', zh: '避难所，庇护', scene: '山屋在暴风雪里成了登山者的临时避难所。', tone: '书面语，可指实体场所，也可指精神寄托。', col: 'take refuge; a wildlife refuge', en: 'They took refuge in a hut until the storm passed.', cn: '他们躲进一间小屋避难，等暴风雪过去。' },
+      { w: 'reclaim', zh: '取回，收复；也可指开垦', scene: '机场广播说，失物可在三天内去柜台取回。', tone: '正式用词，也用于填海造地与回收利用等语境。', col: 'reclaim lost property; reclaim land from the sea', en: 'You can reclaim your luggage at the counter near gate four.', cn: '你可以在四号登机口旁的柜台取回行李。' }
+    ]},
+    { line: '趋势是反复出现的走向，可选指并非必选，明智指建议这样做，值得指花费确有回报。', items: [
+      { w: 'tendency', zh: '趋势，倾向', scene: '数据显示年轻人更愿意租房，这个趋势在大城市尤其明显。', tone: '学术与新闻中性词，常接 to do 结构。', col: 'a growing tendency; a tendency to overreact', en: 'There is a clear tendency for prices to fall after the holiday.', cn: '节后价格下跌的趋势相当明显。' },
+      { w: 'optional', zh: '可选的，非强制的', scene: '报名表上最后一栏是可选填的，不填也能提交。', tone: '行政与产品说明常用的中性词。', col: 'an optional extra; optional at checkout', en: 'Attendance is optional, but the workshop fills up anyway.', cn: '参加是自愿的，可工作坊照样报满。' },
+      { w: 'advisable', zh: '明智的，建议做的', scene: '雨季进山，带一件防水外套是明智的。', tone: '正式建议语域，多用于 it is advisable 结构。', col: 'it is advisable to; highly advisable', en: 'It is advisable to book the ferry before the long weekend.', cn: '长周末之前，最好先把渡轮订好。' },
+      { w: 'worthwhile', zh: '值得的，有回报的', scene: '他犹豫要不要读那个学位，最后觉得长远看还是值得。', tone: '中性评价词，口语书面都常用。', col: 'a worthwhile investment; well worthwhile', en: 'The detour was worthwhile for the view alone.', cn: '光是那片景色，绕这段路就值了。' }
+    ]},
+    { line: '澳式口语里，下午叫 arvo，两周叫 fortnight，早餐叫 brekkie，一杯茶或咖啡叫 cuppa。', items: [
+      { w: 'arvo', zh: '下午，afternoon 的澳式缩略', scene: '同事在群里说 arvo 三点开个短会，所有人都懂是下午三点。', tone: '非正式澳式口语，几乎只用于聊天与口头约定。', col: 'this arvo; a late arvo', en: 'Let\'s grab a coffee this arvo, once the meetings are done.', cn: '等会开完，下午我们去喝杯咖啡吧。' },
+      { w: 'fortnight', zh: '两周，十四天', scene: '工资按两周发一次，所以他习惯把 fortnight 当成记账周期。', tone: '英式与澳式通用，正式书面也接受；美式多说 two weeks。', col: 'a fortnight\'s notice; once a fortnight', en: 'The roster is posted a fortnight in advance.', cn: '排班表提前两周公布。' },
+      { w: 'brekkie', zh: '早餐，breakfast 的澳式昵称', scene: '周末早上他发消息说去街角吃 brekkie，顺便遛狗。', tone: '轻松口语，咖啡馆招牌与广告上也常见。', col: 'grab brekkie; a brekkie spot', en: 'We had brekkie at a cafe overlooking the beach.', cn: '我们在海边的一家咖啡馆吃了早餐。' },
+      { w: 'cuppa', zh: '一杯茶，也可泛指一杯热饮', scene: '邻居上门帮忙修水管，第一句话是先进屋喝杯茶。', tone: '极口语化，英澳共用，带明显的亲切感。', col: 'a quick cuppa; put the kettle on for a cuppa', en: 'Sit down, I\'ll make you a cuppa while the kettle boils.', cn: '坐吧，水开着的时候我给你泡杯茶。' }
+    ]},
+    { line: '打招呼说 g\'day，宽慰别人说 no worries，表示很多用 heaps，答应得爽快说 too easy。', items: [
+      { w: 'g\'day', zh: '你好，澳式招呼语，源自 good day', scene: '走进街角小店，店主抬头笑着说一声 g\'day，气氛立刻松下来。', tone: '极口语化的澳式问候，熟人之间最常见，也带一点文化标志意味。', col: 'g\'day mate; a cheerful g\'day', en: 'He said g\'day to the whole room and sat down at the end of the table.', cn: '他跟满屋子的人打了声招呼，然后在长桌尽头坐下。' },
+      { w: 'no worries', zh: '没事，别客气，包在我身上', scene: '他不小心撞到人，对方摆摆手说 no worries，连头都没回。', tone: '极常用的澳式口语，可回应感谢、道歉，也可表示爽快答应。', col: 'no worries at all; say no worries', en: 'When I apologised for being late, she just said no worries and poured the tea.', cn: '我为迟到道歉，她只说没事，然后倒上了茶。' },
+      { w: 'heaps', zh: '很多，非常（澳式夸张说法）', scene: '看完演出朋友问怎么样，他说 heaps good，意思是特别好。', tone: '口语化，年轻人常用，可指数量也可修饰形容词。', col: 'heaps of time; heaps better', en: 'There were heaps of people at the beach by nine in the morning.', cn: '到早上九点，海滩上已经人山人海。' },
+      { w: 'too easy', zh: '太简单了；没问题（爽快答应）', scene: '请同事顺路带杯咖啡，他回一句 too easy 就出门了。', tone: '轻松的澳式口语，回应请求时表示毫不费力就答应。', col: 'too easy mate; a quick too easy', en: 'He said too easy and had the report on my desk before lunch.', cn: '他说了声没问题，午饭前报告就放到了我桌上。' }
+    ]},
+    { line: '加油站口语叫 servo，卖酒的店叫 bottle-o，人字拖叫 thongs，皮卡叫 ute。', items: [
+      { w: 'servo', zh: '加油站，service station 的缩略', scene: '油表亮灯了，他拐进路边的 servo 加满再上路。', tone: '非正式澳式口语，路牌与广告里也用。', col: 'stop at the servo; servo coffee', en: 'We stopped at the servo for fuel and a meat pie.', cn: '我们在加油站加了油，还买了个肉派。' },
+      { w: 'bottle-o', zh: '酒类专卖店，bottle shop 的缩略', scene: '烧烤前发现啤酒不够，他开车去 bottle-o 又拎了两箱回来。', tone: '澳式口语，略带随意感，正式文件里不用。', col: 'run to the bottle-o; the local bottle-o', en: 'He ducked out to the bottle-o before the guests arrived.', cn: '客人到之前，他溜去酒铺跑了一趟。' },
+      { w: 'thongs', zh: '人字拖（澳式说法；在其他英语里指丁字裤）', scene: '澳洲夏天街上到处是人字拖，进超市穿着也没人多看一眼。', tone: '澳式日常口语；跨文化使用时要留意歧义。', col: 'a pair of thongs; thongs and shorts', en: 'He wore thongs to the beach and left his shoes in the car.', cn: '他穿着人字拖去海滩，鞋留在了车里。' },
+      { w: 'ute', zh: '皮卡，轻型货车，utility vehicle 的缩略', scene: '邻居搬家时借了辆 ute，一趟就把沙发拉走了。', tone: '澳新口语，也常见于车型广告。', col: 'a ute tray; load the ute', en: 'We loaded the ute with firewood before the rain came.', cn: '下雨前我们把柴火装上了皮卡。' }
+    ]},
+    { line: '太阳镜口语叫 sunnies，麦当劳叫 maccas，Woolworths 超市叫 woolies，蚊子叫 mozzie。', items: [
+      { w: 'sunnies', zh: '太阳镜，sunglasses 的昵称', scene: '出门忘了带太阳镜，他在便利店临时买了副便宜的凑合。', tone: '轻松口语，夏天与海边语境高频。', col: 'a pair of sunnies; chuck on your sunnies', en: 'She pulled her sunnies down and pretended to be asleep.', cn: '她把太阳镜往下一拉，假装睡着了。' },
+      { w: 'maccas', zh: '麦当劳，澳新口语昵称', scene: '深夜下班别的店都关了，他们照例去 maccas 买汉堡。', tone: '极口语化，只用于非正式场合。', col: 'grab maccas; the local maccas', en: 'After the gig we ended up at maccas at one in the morning.', cn: '演出结束后，凌晨一点我们跑去麦当劳。' },
+      { w: 'woolies', zh: 'Woolworths 超市的俗称', scene: '每周采购他都去 woolies，说那边水果更新鲜。', tone: '口语昵称，本地人一听就懂。', col: 'a run to woolies; the woolies catalogue', en: 'I\'ll pick up milk at woolies on the way home.', cn: '回家路上我去 Woolworths 买牛奶。' },
+      { w: 'mozzie', zh: '蚊子，mosquito 的澳式昵称', scene: '傍晚在河边坐着没喷驱蚊水，腿上全是蚊子咬的包。', tone: '口语化，夏天露营语境高频。', col: 'mozzie repellent; a mozzie bite', en: 'One mozzie kept me awake half the night.', cn: '一只蚊子让我半宿没睡好。' }
+    ]},
+    { line: 'fair dinkum 指真心不假，bloke 指普通男人，sheila 是旧式说法指女人，aussie 指澳洲人。', items: [
+      { w: 'fair dinkum', zh: '真的，不骗人；也可作形容词，指地道的', scene: '他说这鱼是今早刚钓的，朋友追问一句是真的吗，他还掏出照片来证明。', tone: '澳式口语，带强调与人格担保的意味，老派但仍在用。', col: 'fair dinkum mate; a fair dinkum effort', en: 'Fair dinkum, that was the best steak I have had in years.', cn: '说真的，那是我这几年吃过最好的牛排。' },
+      { w: 'bloke', zh: '男人，家伙（中性偏亲切）', scene: '修车师傅是个话不多的中年男人，街坊都管他叫那个 bloke。', tone: '澳英口语，指普通男性，不带贬义。', col: 'a good bloke; a decent bloke', en: 'The bloke at the counter fixed it in five minutes.', cn: '柜台那哥们五分钟就把它修好了。' },
+      { w: 'sheila', zh: '女人（旧式澳式说法，现今多被视为过时）', scene: '老一辈偶尔还会用这个词指女人，年轻人听了只觉得有年代感。', tone: '过时且可能冒犯的口语，现代对话中应当避免。', col: 'the old sheila next door', en: 'The word sheila sounds dated now, and most people avoid it.', cn: '如今 sheila 这个词听着过时，多数人都不用了。' },
+      { w: 'aussie', zh: '澳洲人；也可作形容词，指澳洲的', scene: '在国外旅行时，一听口音就知道对方是澳洲人。', tone: '中性口语，可作名词也可作形容词。', col: 'an aussie accent; aussie rules', en: 'Every aussie in the hostel turned up for the barbecue.', cn: '旅舍里每个澳洲人都来参加烧烤了。' }
+    ]},
+    { line: '烧烤叫 barbie，香肠叫 snag，保温箱叫 esky，户外厕所叫 dunny。', items: [
+      { w: 'barbie', zh: '烧烤，barbecue 的澳式昵称', scene: '国庆日公园里全是烤炉，一家人守着烤架翻肉。', tone: '极口语化；注意别和玩具娃娃 Barbie 混淆。', col: 'throw a barbie; a barbie lunch', en: 'We\'re throwing a barbie on Sunday if the weather holds.', cn: '天气撑得住的话，我们周日搞个烧烤。' },
+      { w: 'snag', zh: '香肠（澳式口语）', scene: '烧烤架上摆满香肠，孩子先抢着要了一根。', tone: '口语化，多见于烧烤摊与慈善义卖。', col: 'a snag in bread; chuck another snag on', en: 'He put another snag on the grill and reached for the sauce.', cn: '他又往烤架上放了根香肠，伸手去拿酱。' },
+      { w: 'esky', zh: '保温箱，冷藏箱', scene: '去海滩前，他们把饮料和冰块全塞进保温箱。', tone: '澳新口语，源自品牌名，已通用化。', col: 'fill the esky; an esky full of ice', en: 'The esky was still cold when we got back at sunset.', cn: '日落回来时，保温箱里还是凉的。' },
+      { w: 'dunny', zh: '户外厕所，茅房', scene: '农场老屋后头还留着个木制厕所，夏天味道不太好。', tone: '口语化，乡村语境常见，略粗俗但不脏。', col: 'the outdoor dunny; a dunny roll', en: 'The dunny out the back is the only toilet on the farm.', cn: '农场里唯一的厕所，就是后面那间茅房。' }
+    ]},
+    { line: 'devo 是失望透顶，stoked 是兴奋极了，knackered 是累垮了，crook 是不舒服或质量差。', items: [
+      { w: 'devo', zh: '失望透顶的，devastated 的澳式缩略', scene: '决赛输了，他整整一天没说话，朋友说他彻底 devo 了。', tone: '年轻人口语，情绪偏强烈，常与 absolutely 连用。', col: 'absolutely devo; devo about the result', en: 'She was devo when the trip got cancelled at the last minute.', cn: '旅行临出发前取消，她失望透了。' },
+      { w: 'stoked', zh: '兴奋极了的，特别开心的', scene: '拿到录用通知那天，他在电话里说自己 stoked 得睡不着。', tone: '澳新口语，表达积极情绪，语气很轻快。', col: 'stoked about the news; absolutely stoked', en: 'He was stoked to get a seat at the front.', cn: '能坐到前排，他兴奋得不行。' },
+      { w: 'knackered', zh: '累垮了的，精疲力尽的', scene: '搬了一天家具，他往沙发上一倒，说彻底没劲了。', tone: '英澳口语，非正式；也可指东西用坏了。', col: 'completely knackered; knackered after the shift', en: 'I was knackered after the night shift and slept till noon.', cn: '夜班之后我累垮了，一觉睡到中午。' },
+      { w: 'crook', zh: '不舒服的；质量差的（澳式口语）', scene: '他今天没来上班，发消息说感觉 crook，可能是昨天吃坏了。', tone: '澳式口语形容词用法；注意与表示骗子的那个义项区分。', col: 'feel crook; a crook back', en: 'He felt crook all morning and went home early.', cn: '他一上午都不舒服，早早回家了。' }
+    ]},
+    { line: '装病请假说 chuck a sickie，安慰人说 she\'ll be right，打招呼问 how ya going，工间休息叫 smoko。', items: [
+      { w: 'chuck a sickie', zh: '装病请假，泡病号', scene: '天气实在太好，他干脆跟老板说感冒了，请一天假去看球。', tone: '澳式口语，带点自嘲，正式场合不用。', col: 'chuck a sickie on Friday; caught chucking a sickie', en: 'He tried to chuck a sickie, but the boss had already seen the photos.', cn: '他想装病请假，可老板早就看过那些照片了。' },
+      { w: 'she\'ll be right', zh: '没事的，会好的（宽慰用的口头禅）', scene: '车在半路有点异响，同伴耸耸肩说没关系，继续往前开。', tone: '典型澳式口头禅，轻松自嘲，暗示不必过度担心。', col: 'she\'ll be right mate; a she\'ll be right attitude', en: 'Don\'t stress about the dent, mate - she\'ll be right.', cn: '别为那个凹痕紧张了，没事的。' },
+      { w: 'how ya going', zh: '你好吗（澳式问候，等于 how are you）', scene: '走进办公室，同事随口一句 how ya going，其实并不真在问近况。', tone: '极口语化的澳式问候，回答通常很短。', col: 'how ya going mate; a quick how ya going', en: 'He stuck his head in and said how ya going, then disappeared.', cn: '他探头进来问了句你好，然后就走了。' },
+      { w: 'smoko', zh: '工间休息，原指抽烟休息，现泛指茶歇', scene: '工地上午十点广播一响，大家放下工具去喝杯茶。', tone: '澳新蓝领口语，带明显的行业色彩。', col: 'on smoko; a smoko break', en: 'We stopped for smoko and the whole site went quiet.', cn: '我们停下来吃茶歇，整个工地一下安静了。' }
+    ]},
+    { line: '技工叫 tradie，车辆登记叫 rego，大学叫 uni，牛油果叫 avo。', items: [
+      { w: 'tradie', zh: '技工，手艺人，tradesman 的缩略', scene: '家里水管漏了，得等技工下周有空才能来修。', tone: '澳新口语，指水电木工一类的蓝领技工。', col: 'call a tradie; tradie rates', en: 'The tradie quoted three hundred dollars just to look at it.', cn: '技工光来看一眼就报价三百块。' },
+      { w: 'rego', zh: '车辆注册登记，registration 的缩略', scene: '挡风玻璃上的注册标快到期了，他提醒自己月底前得续。', tone: '澳新口语，行政与日常对话都常用。', col: 'rego renewal; pay the rego', en: 'My rego runs out at the end of the month.', cn: '我的车辆注册月底就到期了。' },
+      { w: 'uni', zh: '大学', scene: '高中毕业那年，他决定先工作一年再上大学。', tone: '澳英口语，比 university 常用得多。', col: 'go to uni; the uni semester', en: 'She is in her second year at uni and already interning.', cn: '她大学二年级就已经在实习了。' },
+      { w: 'avo', zh: '牛油果，avocado 的缩略', scene: '早午餐店把牛油果泥涂在吐司上，一份要二十多块。', tone: '澳式口语，咖啡馆菜单上也常见。', col: 'avo on toast; smashed avo', en: 'Brunch here means avo on toast and a flat white.', cn: '这里的早午餐，就是牛油果吐司配一杯馥芮白。' }
+    ]},
   ];
 
   const SOLOS = [

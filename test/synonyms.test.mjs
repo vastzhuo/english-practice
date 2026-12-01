@@ -6,7 +6,7 @@ import vm from 'node:vm';
 
 const root = path.resolve(import.meta.dirname, '..');
 
-// The synonym bank grew in twelve appended content batches, none of which
+// The synonym bank grew in thirteen appended content batches, none of which
 // touches the groups that were already there:
 //   content/synonym-batch-1 — 25 semantic groups holding 97 headwords
 //   content/synonym-batch-2 — 25 semantic groups holding 96 headwords
@@ -28,6 +28,8 @@ const root = path.resolve(import.meta.dirname, '..');
 //     雅思听力1000词 collection (a different collection from the scene batches)
 //   content/synonym-batch-12 — 75 semantic groups holding 300 headwords, mixed
 //     from 雅思官方词汇速背 and Simon (Simon's `term = gloss` rows are not headwords)
+//   content/synonym-batch-13 — 75 semantic groups holding 300 headwords, the final
+//     batch: 其他 / Vocabulary in Use / Simon / 官方速背 / 1000词 pools
 // GROUPS_BEFORE is the count of groups that existed before batch 1.
 const GROUPS_BEFORE = 439;
 const BATCH1 = [
@@ -648,7 +650,86 @@ const BATCH12 = [
   ['cover letter', 'elevator pitch', 'job satisfaction', 'recruiter']
 ];
 
-const BATCHES = [BATCH1, BATCH2, BATCH3, BATCH4, BATCH5, BATCH6, BATCH7, BATCH8, BATCH9, BATCH10, BATCH11, BATCH12];
+// Batch 13: 其他 + Vocabulary in Use + Simon + 官方速背 + 1000词, 75 groups of 4 (300 headwords).
+const BATCH13 = [
+  ['lease', 'bond', 'landlord', 'real estate agent'],
+  ['flatmate', 'move house', 'utility bill', 'internet plan'],
+  ['public transport', 'top up', 'tap on', 'tap off'],
+  ['traffic jam', 'footpath', 'parking fine', 'driver\'s licence'],
+  ['bin night', 'recycling', 'weather forecast', 'heatwave'],
+  ['barbecue', 'sunscreen', 'public holiday', 'long weekend'],
+  ['gym membership', 'library card', 'community centre', 'takeaway'],
+  ['night shift', 'roster', 'swap shifts', 'clock in'],
+  ['clock out', 'penalty rates', 'payslip', 'handover'],
+  ['break room', 'meal break', 'annual leave', 'sick leave'],
+  ['call in sick', 'cover a shift', 'casual worker', 'full-time'],
+  ['safety gear', 'hi-vis vest', 'incident report', 'deadline'],
+  ['workload', 'running late', 'on time', 'in charge'],
+  ['team leader', 'stock take', 'restock', 'loading dock'],
+  ['forklift', 'sleep schedule', 'jet-lagged', 'fair go'],
+  ['invoice', 'receipt', 'cash flow', 'supplier'],
+  ['wholesale', 'retail price', 'brand', 'competitor'],
+  ['in stock', 'out of stock', 'upsell', 'word of mouth'],
+  ['speaking', 'hold on', 'put you through', 'call back'],
+  ['leave a message', 'voicemail', 'missed call', 'the line is busy'],
+  ['confront', 'confused', 'confusing', 'controlled'],
+  ['disappoint', 'disappointing', 'disappointment', 'dissatisfaction'],
+  ['embarrass', 'embarrassed', 'embarrassing', 'embarrassment'],
+  ['excite', 'excitement', 'exciting', 'enthusiasm'],
+  ['enjoyable', 'enjoyment', 'entertaining', 'entertainer'],
+  ['disapprove', 'disapproval', 'disapproving', 'disagreement'],
+  ['favor', 'faithful', 'faithfully', 'devoted'],
+  ['fashion', 'fashionable', 'elegant', 'cute'],
+  ['elect', 'election', 'executive', 'federal'],
+  ['educate', 'educational', 'schooling', 'truancy'],
+  ['float', 'flow', 'flood', 'fly'],
+  ['fold', 'folding', 'fasten', 'fixed'],
+  ['cracked', 'crash', 'crushed', 'punctured'],
+  ['considerably', 'constantly', 'currently', 'directly'],
+  ['entirely', 'equally', 'essentially', 'effectively'],
+  ['forever', 'formerly', 'elsewhere', 'ever'],
+  ['contrasting', 'difference', 'equivalent', 'exception'],
+  ['construction', 'cottage', 'fence', 'covering'],
+  ['court', 'crown', 'crowd', 'football'],
+  ['contest', 'fight', 'criminal', 'enemy'],
+  ['cough', 'disease', 'disability', 'faint'],
+  ['corner', 'counter', 'drawer', 'elbow'],
+  ['dish', 'envelope', 'flour', 'flesh'],
+  ['dad', 'father', 'fellow', 'folk'],
+  ['dialogue', 'expression', 'dictionary', 'critic'],
+  ['discovery', 'emerge', 'encounter', 'exhibit'],
+  ['existence', 'end', 'ending', 'exit'],
+  ['desire', 'desperate', 'dying', 'disturbing'],
+  ['freedom', 'freely', 'fairly', 'even'],
+  ['emphasize', 'determine', 'deserve', 'dare'],
+  ['detailed', 'diagram', 'drawing', 'figure'],
+  ['urban sprawl', 'stealth marketing', 'commercialism', 'boardroom'],
+  ['counterproductive', 'unproductive', 'underperforming', 'wastage'],
+  ['billionaire', 'multimillionaire', 'overdrawn', 'financial responsibility'],
+  ['biometrics', 'fingerprint', 'identifier', 'smart fridge'],
+  ['anthropologist', 'archaeologist', 'explorer', 'cave paintings'],
+  ['gatehouse', 'masonry', 'scaffolding', 'fortification'],
+  ['phonograph', 'celluloid', 'cartography', 'prehistory'],
+  ['customisation', 'prototyping', 'additive manufacturing', 'retractable'],
+  ['megacity', 'farmland', 'resort', 'sightseeing'],
+  ['rink', 'racecourse', 'championship', 'sponsorship'],
+  ['cholera', 'glucose', 'acupuncture', 'burnout'],
+  ['stranded', 'rift', 'opponent', 'frown'],
+  ['discourse', 'narrative', 'alphabetical', 'encode'],
+  ['relief', 'rescue', 'refuge', 'reclaim'],
+  ['tendency', 'optional', 'advisable', 'worthwhile'],
+  ['arvo', 'fortnight', 'brekkie', 'cuppa'],
+  ['g\'day', 'no worries', 'heaps', 'too easy'],
+  ['servo', 'bottle-o', 'thongs', 'ute'],
+  ['sunnies', 'maccas', 'woolies', 'mozzie'],
+  ['fair dinkum', 'bloke', 'sheila', 'aussie'],
+  ['barbie', 'snag', 'esky', 'dunny'],
+  ['devo', 'stoked', 'knackered', 'crook'],
+  ['chuck a sickie', 'she\'ll be right', 'how ya going', 'smoko'],
+  ['tradie', 'rego', 'uni', 'avo']
+];
+
+const BATCHES = [BATCH1, BATCH2, BATCH3, BATCH4, BATCH5, BATCH6, BATCH7, BATCH8, BATCH9, BATCH10, BATCH11, BATCH12, BATCH13];
 const BATCH1_WORDS = BATCH1.flat();
 const BATCH2_WORDS = BATCH2.flat();
 const BATCH3_WORDS = BATCH3.flat();
@@ -661,7 +742,8 @@ const BATCH9_WORDS = BATCH9.flat();
 const BATCH10_WORDS = BATCH10.flat();
 const BATCH11_WORDS = BATCH11.flat();
 const BATCH12_WORDS = BATCH12.flat();
-const BATCH_WORDS = [BATCH1_WORDS, BATCH2_WORDS, BATCH3_WORDS, BATCH4_WORDS, BATCH5_WORDS, BATCH6_WORDS, BATCH7_WORDS, BATCH8_WORDS, BATCH9_WORDS, BATCH10_WORDS, BATCH11_WORDS, BATCH12_WORDS];
+const BATCH13_WORDS = BATCH13.flat();
+const BATCH_WORDS = [BATCH1_WORDS, BATCH2_WORDS, BATCH3_WORDS, BATCH4_WORDS, BATCH5_WORDS, BATCH6_WORDS, BATCH7_WORDS, BATCH8_WORDS, BATCH9_WORDS, BATCH10_WORDS, BATCH11_WORDS, BATCH12_WORDS, BATCH13_WORDS];
 const BATCH_SETS = BATCH_WORDS.map(words => new Set(words));
 
 function load() {
@@ -679,7 +761,7 @@ const bank = new Set(WORDS.map(word => String(word.w).trim().toLowerCase()));
 
 // A group belongs to a batch when all of its items are that batch's headwords.
 const batchGroups = BATCH_SETS.map(set => SYNONYMS.groups.filter(group => group.items.every(item => set.has(String(item.w).toLowerCase()))));
-const [batch1Groups, batch2Groups, batch3Groups, batch4Groups, batch5Groups, batch6Groups, batch7Groups, batch8Groups, batch9Groups, batch10Groups, batch11Groups, batch12Groups] = batchGroups;
+const [batch1Groups, batch2Groups, batch3Groups, batch4Groups, batch5Groups, batch6Groups, batch7Groups, batch8Groups, batch9Groups, batch10Groups, batch11Groups, batch12Groups, batch13Groups] = batchGroups;
 const allBatchGroups = batchGroups.flat();
 
 // A sentence counts as using its headword when the headword appears as a whole
@@ -696,8 +778,8 @@ function checkComposition(groups, expected, label) {
   assert.deepEqual(actual, expected, label + ' group composition/order does not match the definition');
 }
 
-test('the twelve batches add exactly 585 groups and 2333 headwords on top of the earlier ones', () => {
-  assert.equal(SYNONYMS.groups.length, GROUPS_BEFORE + BATCH1.length + BATCH2.length + BATCH3.length + BATCH4.length + BATCH5.length + BATCH6.length + BATCH7.length + BATCH8.length + BATCH9.length + BATCH10.length + BATCH11.length + BATCH12.length);
+test('the thirteen batches add exactly 660 groups and 2633 headwords on top of the earlier ones', () => {
+  assert.equal(SYNONYMS.groups.length, GROUPS_BEFORE + BATCH1.length + BATCH2.length + BATCH3.length + BATCH4.length + BATCH5.length + BATCH6.length + BATCH7.length + BATCH8.length + BATCH9.length + BATCH10.length + BATCH11.length + BATCH12.length + BATCH13.length);
   assert.equal(batch1Groups.length, BATCH1.length);
   assert.equal(batch2Groups.length, BATCH2.length);
   assert.equal(batch3Groups.length, BATCH3.length);
@@ -710,6 +792,7 @@ test('the twelve batches add exactly 585 groups and 2333 headwords on top of the
   assert.equal(batch10Groups.length, BATCH10.length);
   assert.equal(batch11Groups.length, BATCH11.length);
   assert.equal(batch12Groups.length, BATCH12.length);
+  assert.equal(batch13Groups.length, BATCH13.length);
   assert.equal(BATCH1_WORDS.length, 97);
   assert.equal(BATCH2_WORDS.length, 96);
   assert.equal(BATCH3_WORDS.length, 100);
@@ -722,6 +805,7 @@ test('the twelve batches add exactly 585 groups and 2333 headwords on top of the
   assert.equal(BATCH10_WORDS.length, 240);
   assert.equal(BATCH11_WORDS.length, 300);
   assert.equal(BATCH12_WORDS.length, 300);
+  assert.equal(BATCH13_WORDS.length, 300);
   BATCH_WORDS.forEach((words, i) => {
     assert.equal(new Set(words).size, words.length, 'batch ' + (i + 1) + ' repeats a headword');
   });
@@ -733,9 +817,9 @@ test('the twelve batches add exactly 585 groups and 2333 headwords on top of the
       seen.add(word);
     }
   }
-  assert.equal(seen.size, 2333);
+  assert.equal(seen.size, 2633);
   const itemCount = SYNONYMS.groups.reduce((sum, group) => sum + group.items.length, 0);
-  assert.equal(itemCount, 1080 + 97 + 96 + 100 + 100 + 100 + 100 + 300 + 300 + 300 + 240 + 300 + 300);
+  assert.equal(itemCount, 1080 + 97 + 96 + 100 + 100 + 100 + 100 + 300 + 300 + 300 + 240 + 300 + 300 + 300);
   assert.equal(batch1Groups.reduce((sum, group) => sum + group.items.length, 0), 97);
   assert.equal(batch2Groups.reduce((sum, group) => sum + group.items.length, 0), 96);
   assert.equal(batch3Groups.reduce((sum, group) => sum + group.items.length, 0), 100);
@@ -748,6 +832,7 @@ test('the twelve batches add exactly 585 groups and 2333 headwords on top of the
   assert.equal(batch10Groups.reduce((sum, group) => sum + group.items.length, 0), 240);
   assert.equal(batch11Groups.reduce((sum, group) => sum + group.items.length, 0), 300);
   assert.equal(batch12Groups.reduce((sum, group) => sum + group.items.length, 0), 300);
+  assert.equal(batch13Groups.reduce((sum, group) => sum + group.items.length, 0), 300);
   // the array only grows at the end; earlier groups are untouched
   assert.equal(SYNONYMS.groups[0].items[0].w, 'glance');
   assert.equal(SYNONYMS.groups[GROUPS_BEFORE - 1].items[0].w, 'crossing');
@@ -772,8 +857,9 @@ test('the twelve batches add exactly 585 groups and 2333 headwords on top of the
   assert.equal(SYNONYMS.groups[GROUPS_BEFORE + BATCH1.length + BATCH2.length + BATCH3.length + BATCH4.length + BATCH5.length + BATCH6.length + BATCH7.length + BATCH8.length + BATCH9.length].items[0].w, 'receptionist');
   assert.equal(SYNONYMS.groups[GROUPS_BEFORE + BATCH1.length + BATCH2.length + BATCH3.length + BATCH4.length + BATCH5.length + BATCH6.length + BATCH7.length + BATCH8.length + BATCH9.length + BATCH10.length - 1].items[0].w, 'local food');
   assert.equal(SYNONYMS.groups[GROUPS_BEFORE + BATCH1.length + BATCH2.length + BATCH3.length + BATCH4.length + BATCH5.length + BATCH6.length + BATCH7.length + BATCH8.length + BATCH9.length + BATCH10.length].items[0].w, 'acquisition');
-  assert.equal(SYNONYMS.groups[SYNONYMS.groups.length - BATCH12.length].items[0].w, 'domain');
-  assert.equal(SYNONYMS.groups[SYNONYMS.groups.length - 1].items[0].w, 'cover letter');
+  assert.equal(SYNONYMS.groups[SYNONYMS.groups.length - BATCH12.length - BATCH13.length].items[0].w, 'domain');
+  assert.equal(SYNONYMS.groups[SYNONYMS.groups.length - BATCH13.length].items[0].w, 'lease');
+  assert.equal(SYNONYMS.groups[SYNONYMS.groups.length - 1].items[0].w, 'tradie');
 });
 
 test('every batch group is a real comparison with its own one-line rule', () => {
@@ -842,6 +928,7 @@ test('every batch group is a real comparison with its own one-line rule', () => 
   checkComposition(batch10Groups, BATCH10, 'batch 10');
   checkComposition(batch11Groups, BATCH11, 'batch 11');
   checkComposition(batch12Groups, BATCH12, 'batch 12');
+  checkComposition(batch13Groups, BATCH13, 'batch 13');
 });
 
 test('every batch item carries all seven fields, non-empty and in the right script', () => {
@@ -891,7 +978,7 @@ test('no headword is duplicated anywhere in groups or solos', () => {
     assert.equal(seen.has(key), false, 'duplicate headword: ' + key);
     seen.add(key);
   }
-  assert.equal(seen.size, 1080 + 97 + 96 + 100 + 100 + 100 + 100 + 300 + 300 + 300 + 240 + 300 + 300 + SYNONYMS.solos.length);
+  assert.equal(seen.size, 1080 + 97 + 96 + 100 + 100 + 100 + 100 + 300 + 300 + 300 + 240 + 300 + 300 + 300 + SYNONYMS.solos.length);
 });
 
 test('every example sentence actually uses its headword', () => {
