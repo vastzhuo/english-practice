@@ -6,7 +6,7 @@ import vm from 'node:vm';
 
 const root = path.resolve(import.meta.dirname, '..');
 
-// The synonym bank grew in ten appended content batches, none of which
+// The synonym bank grew in eleven appended content batches, none of which
 // touches the groups that were already there:
 //   content/synonym-batch-1 — 25 semantic groups holding 97 headwords
 //   content/synonym-batch-2 — 25 semantic groups holding 96 headwords
@@ -24,6 +24,8 @@ const root = path.resolve(import.meta.dirname, '..');
 //   content/synonym-batch-10 — 60 semantic groups holding 240 headwords, the
 //     scene-vocabulary close-out: every remaining scene word that can form a
 //     defensible group (the rest are slash records or 1-2 word fragments)
+//   content/synonym-batch-11 — 75 semantic groups holding 300 headwords from the
+//     雅思听力1000词 collection (a different collection from the scene batches)
 // GROUPS_BEFORE is the count of groups that existed before batch 1.
 const GROUPS_BEFORE = 439;
 const BATCH1 = [
@@ -486,7 +488,86 @@ const BATCH10 = [
   ['local food', 'kangaroo meat', 'carrot', 'junk food']
 ];
 
-const BATCHES = [BATCH1, BATCH2, BATCH3, BATCH4, BATCH5, BATCH6, BATCH7, BATCH8, BATCH9, BATCH10];
+// Batch 11: 雅思听力1000 words, 75 groups of 4 (300 headwords).
+const BATCH11 = [
+  ['acquisition', 'basis', 'rationale', 'perspective'],
+  ['argue', 'compete', 'compromise', 'confuse'],
+  ['attentive', 'rigorous', 'pliable', 'excusable'],
+  ['cultivation', 'modification', 'addition', 'allocation'],
+  ['deception', 'fraud', 'scandal', 'pretension'],
+  ['doctorate', 'exam', 'fluency', 'refresher'],
+  ['download', 'embed', 'transmit', 'sharpen'],
+  ['epic', 'ideal', 'intrinsic', 'inspiring'],
+  ['eradicate', 'erode', 'undermine', 'devastate'],
+  ['footer', 'header', 'typo', 'sample'],
+  ['forgo', 'revert', 'reorient', 'succeed'],
+  ['frustrate', 'horrify', 'threaten', 'spoil'],
+  ['grip', 'impulse', 'intelligence', 'opportunity'],
+  ['marsh', 'plateau', 'outcrop', 'sandstone'],
+  ['naturalistic', 'rectangular', 'dimensional', 'parallel'],
+  ['nourish', 'pollinate', 'fertilize', 'graze'],
+  ['recommendation', 'response', 'guidance', 'assistance'],
+  ['sphere', 'topography', 'pattern', 'case'],
+  ['blame', 'incur', 'counteract', 'enforce'],
+  ['burglar', 'exile', 'illegal', 'intentional'],
+  ['cabinet', 'congress', 'councilor', 'corporate'],
+  ['consensus', 'loyalty', 'morality', 'faith'],
+  ['conventional', 'exotic', 'far-reaching', 'regional'],
+  ['creep', 'gallop', 'onward', 'scatter'],
+  ['depression', 'disruption', 'dormancy', 'isolated'],
+  ['electrical', 'static', 'stuffy', 'stainless'],
+  ['gear', 'device', 'material', 'stock'],
+  ['mass', 'medium', 'miniature', 'margin'],
+  ['abundance', 'possession', 'disposal', 'claim'],
+  ['awesome', 'marvelous', 'pricey', 'nominal'],
+  ['deprive', 'enclose', 'surround', 'confine'],
+  ['exhaust', 'interrupt', 'intensify', 'jumble'],
+  ['extendable', 'portable', 'refundable', 'traceable'],
+  ['haul', 'stack', 'snap', 'crack'],
+  ['pellet', 'saucer', 'bubble', 'plate'],
+  ['postcode', 'whereabouts', 'situated', 'signage'],
+  ['aborigine', 'retailer', 'spectator', 'administrator'],
+  ['acclaim', 'sensation', 'screening', 'symphony'],
+  ['decorate', 'depict', 'ornament', 'historic'],
+  ['destination', 'distance', 'diversion', 'stretch'],
+  ['lodging', 'reservation', 'reunion', 'service'],
+  ['monolith', 'spire', 'sanctuary', 'tropical'],
+  ['sledge', 'bent', 'migratory', 'gamble'],
+  ['trap', 'activity', 'flexibility', 'eye-opener'],
+  ['capable', 'consistency', 'discretion', 'precision'],
+  ['capacity', 'responsibility', 'privilege', 'ambition'],
+  ['correspondence', 'duplicate', 'reconfigure', 'template'],
+  ['employ', 'enhance', 'promote', 'exert'],
+  ['manual', 'hand', 'detail', 'record'],
+  ['remind', 'vouch', 'entitle', 'pledge'],
+  ['vacant', 'suspicious', 'promising', 'miserable'],
+  ['undertake', 'cope', 'oversee', 'manipulate'],
+  ['aggravation', 'spasm', 'irritation', 'therapy'],
+  ['beneficial', 'soluble', 'cellular', 'optical'],
+  ['surgery', 'remedy', 'medical', 'psychiatric'],
+  ['equip', 'incapacitate', 'mishandle', 'penetrate'],
+  ['maturity', 'vitality', 'energetic', 'stamina'],
+  ['moderation', 'reliance', 'conditioner', 'implication'],
+  ['delicate', 'exclusive', 'decent', 'generally'],
+  ['exaggerate', 'underlying', 'identifiable', 'ignorance'],
+  ['majority', 'maximum', 'plus', 'twofold'],
+  ['farewell', 'tribute', 'profitable', 'impossible'],
+  ['department', 'division', 'divisional', 'trimester'],
+  ['cater', 'enquire', 'introduce', 'fill'],
+  ['prepare', 'specialize', 'orientate', 'familiarize'],
+  ['conversation', 'pardon', 'expectancy', 'reassurance'],
+  ['beforehand', 'meantime', 'otherwise', 'provided'],
+  ['bump', 'bypass', 'lower', 'underneath'],
+  ['cosmic', 'comparative', 'certainly', 'whatever'],
+  ['enable', 'utilize', 'instrumental', 'priority'],
+  ['admission', 'selection', 'subscription', 'association'],
+  ['contact', 'cooperative', 'interactive', 'cultural'],
+  ['curvy', 'frantically', 'distraction', 'expire'],
+  ['departmental', 'exploit', 'union', 'charity'],
+  ['dinosaur', 'serpent', 'mite', 'infest']
+];
+
+const BATCHES = [BATCH1, BATCH2, BATCH3, BATCH4, BATCH5, BATCH6, BATCH7, BATCH8, BATCH9, BATCH10, BATCH11];
 const BATCH1_WORDS = BATCH1.flat();
 const BATCH2_WORDS = BATCH2.flat();
 const BATCH3_WORDS = BATCH3.flat();
@@ -497,7 +578,8 @@ const BATCH7_WORDS = BATCH7.flat();
 const BATCH8_WORDS = BATCH8.flat();
 const BATCH9_WORDS = BATCH9.flat();
 const BATCH10_WORDS = BATCH10.flat();
-const BATCH_WORDS = [BATCH1_WORDS, BATCH2_WORDS, BATCH3_WORDS, BATCH4_WORDS, BATCH5_WORDS, BATCH6_WORDS, BATCH7_WORDS, BATCH8_WORDS, BATCH9_WORDS, BATCH10_WORDS];
+const BATCH11_WORDS = BATCH11.flat();
+const BATCH_WORDS = [BATCH1_WORDS, BATCH2_WORDS, BATCH3_WORDS, BATCH4_WORDS, BATCH5_WORDS, BATCH6_WORDS, BATCH7_WORDS, BATCH8_WORDS, BATCH9_WORDS, BATCH10_WORDS, BATCH11_WORDS];
 const BATCH_SETS = BATCH_WORDS.map(words => new Set(words));
 
 function load() {
@@ -515,7 +597,7 @@ const bank = new Set(WORDS.map(word => String(word.w).trim().toLowerCase()));
 
 // A group belongs to a batch when all of its items are that batch's headwords.
 const batchGroups = BATCH_SETS.map(set => SYNONYMS.groups.filter(group => group.items.every(item => set.has(String(item.w).toLowerCase()))));
-const [batch1Groups, batch2Groups, batch3Groups, batch4Groups, batch5Groups, batch6Groups, batch7Groups, batch8Groups, batch9Groups, batch10Groups] = batchGroups;
+const [batch1Groups, batch2Groups, batch3Groups, batch4Groups, batch5Groups, batch6Groups, batch7Groups, batch8Groups, batch9Groups, batch10Groups, batch11Groups] = batchGroups;
 const allBatchGroups = batchGroups.flat();
 
 // A sentence counts as using its headword when the headword appears as a whole
@@ -532,8 +614,8 @@ function checkComposition(groups, expected, label) {
   assert.deepEqual(actual, expected, label + ' group composition/order does not match the definition');
 }
 
-test('the ten batches add exactly 435 groups and 1733 headwords on top of the earlier ones', () => {
-  assert.equal(SYNONYMS.groups.length, GROUPS_BEFORE + BATCH1.length + BATCH2.length + BATCH3.length + BATCH4.length + BATCH5.length + BATCH6.length + BATCH7.length + BATCH8.length + BATCH9.length + BATCH10.length);
+test('the eleven batches add exactly 510 groups and 2033 headwords on top of the earlier ones', () => {
+  assert.equal(SYNONYMS.groups.length, GROUPS_BEFORE + BATCH1.length + BATCH2.length + BATCH3.length + BATCH4.length + BATCH5.length + BATCH6.length + BATCH7.length + BATCH8.length + BATCH9.length + BATCH10.length + BATCH11.length);
   assert.equal(batch1Groups.length, BATCH1.length);
   assert.equal(batch2Groups.length, BATCH2.length);
   assert.equal(batch3Groups.length, BATCH3.length);
@@ -544,6 +626,7 @@ test('the ten batches add exactly 435 groups and 1733 headwords on top of the ea
   assert.equal(batch8Groups.length, BATCH8.length);
   assert.equal(batch9Groups.length, BATCH9.length);
   assert.equal(batch10Groups.length, BATCH10.length);
+  assert.equal(batch11Groups.length, BATCH11.length);
   assert.equal(BATCH1_WORDS.length, 97);
   assert.equal(BATCH2_WORDS.length, 96);
   assert.equal(BATCH3_WORDS.length, 100);
@@ -554,6 +637,7 @@ test('the ten batches add exactly 435 groups and 1733 headwords on top of the ea
   assert.equal(BATCH8_WORDS.length, 300);
   assert.equal(BATCH9_WORDS.length, 300);
   assert.equal(BATCH10_WORDS.length, 240);
+  assert.equal(BATCH11_WORDS.length, 300);
   BATCH_WORDS.forEach((words, i) => {
     assert.equal(new Set(words).size, words.length, 'batch ' + (i + 1) + ' repeats a headword');
   });
@@ -565,9 +649,9 @@ test('the ten batches add exactly 435 groups and 1733 headwords on top of the ea
       seen.add(word);
     }
   }
-  assert.equal(seen.size, 1733);
+  assert.equal(seen.size, 2033);
   const itemCount = SYNONYMS.groups.reduce((sum, group) => sum + group.items.length, 0);
-  assert.equal(itemCount, 1080 + 97 + 96 + 100 + 100 + 100 + 100 + 300 + 300 + 300 + 240);
+  assert.equal(itemCount, 1080 + 97 + 96 + 100 + 100 + 100 + 100 + 300 + 300 + 300 + 240 + 300);
   assert.equal(batch1Groups.reduce((sum, group) => sum + group.items.length, 0), 97);
   assert.equal(batch2Groups.reduce((sum, group) => sum + group.items.length, 0), 96);
   assert.equal(batch3Groups.reduce((sum, group) => sum + group.items.length, 0), 100);
@@ -578,6 +662,7 @@ test('the ten batches add exactly 435 groups and 1733 headwords on top of the ea
   assert.equal(batch8Groups.reduce((sum, group) => sum + group.items.length, 0), 300);
   assert.equal(batch9Groups.reduce((sum, group) => sum + group.items.length, 0), 300);
   assert.equal(batch10Groups.reduce((sum, group) => sum + group.items.length, 0), 240);
+  assert.equal(batch11Groups.reduce((sum, group) => sum + group.items.length, 0), 300);
   // the array only grows at the end; earlier groups are untouched
   assert.equal(SYNONYMS.groups[0].items[0].w, 'glance');
   assert.equal(SYNONYMS.groups[GROUPS_BEFORE - 1].items[0].w, 'crossing');
@@ -600,7 +685,9 @@ test('the ten batches add exactly 435 groups and 1733 headwords on top of the ea
   assert.equal(SYNONYMS.groups[GROUPS_BEFORE + BATCH1.length + BATCH2.length + BATCH3.length + BATCH4.length + BATCH5.length + BATCH6.length + BATCH7.length + BATCH8.length].items[0].w, 'make a reservation');
   assert.equal(SYNONYMS.groups[GROUPS_BEFORE + BATCH1.length + BATCH2.length + BATCH3.length + BATCH4.length + BATCH5.length + BATCH6.length + BATCH7.length + BATCH8.length + BATCH9.length - 1].items[0].w, 'loose clothes');
   assert.equal(SYNONYMS.groups[GROUPS_BEFORE + BATCH1.length + BATCH2.length + BATCH3.length + BATCH4.length + BATCH5.length + BATCH6.length + BATCH7.length + BATCH8.length + BATCH9.length].items[0].w, 'receptionist');
-  assert.equal(SYNONYMS.groups[SYNONYMS.groups.length - 1].items[0].w, 'local food');
+  assert.equal(SYNONYMS.groups[GROUPS_BEFORE + BATCH1.length + BATCH2.length + BATCH3.length + BATCH4.length + BATCH5.length + BATCH6.length + BATCH7.length + BATCH8.length + BATCH9.length + BATCH10.length - 1].items[0].w, 'local food');
+  assert.equal(SYNONYMS.groups[GROUPS_BEFORE + BATCH1.length + BATCH2.length + BATCH3.length + BATCH4.length + BATCH5.length + BATCH6.length + BATCH7.length + BATCH8.length + BATCH9.length + BATCH10.length].items[0].w, 'acquisition');
+  assert.equal(SYNONYMS.groups[SYNONYMS.groups.length - 1].items[0].w, 'dinosaur');
 });
 
 test('every batch group is a real comparison with its own one-line rule', () => {
@@ -650,6 +737,12 @@ test('every batch group is a real comparison with its own one-line rule', () => 
     assert.ok(group.items.length <= 4, 'batch 10 must never hold more than four words');
     assert.equal(group.items.length, 4, group.items.map(item => item.w).join(','));
   }
+  // batch 11 moves to the 雅思听力1000词 collection, same 4-word shape
+  for (const group of batch11Groups) {
+    assert.ok(group.items.length >= 3 && group.items.length <= 4, group.items.map(item => item.w).join(','));
+    assert.ok(group.items.length <= 4, 'batch 11 must never hold more than four words');
+    assert.equal(group.items.length, 4, group.items.map(item => item.w).join(','));
+  }
   // group composition must match the batch definition, order included
   checkComposition(batch1Groups, BATCH1, 'batch 1');
   checkComposition(batch2Groups, BATCH2, 'batch 2');
@@ -661,6 +754,7 @@ test('every batch group is a real comparison with its own one-line rule', () => 
   checkComposition(batch8Groups, BATCH8, 'batch 8');
   checkComposition(batch9Groups, BATCH9, 'batch 9');
   checkComposition(batch10Groups, BATCH10, 'batch 10');
+  checkComposition(batch11Groups, BATCH11, 'batch 11');
 });
 
 test('every batch item carries all seven fields, non-empty and in the right script', () => {
@@ -710,7 +804,7 @@ test('no headword is duplicated anywhere in groups or solos', () => {
     assert.equal(seen.has(key), false, 'duplicate headword: ' + key);
     seen.add(key);
   }
-  assert.equal(seen.size, 1080 + 97 + 96 + 100 + 100 + 100 + 100 + 300 + 300 + 300 + 240 + SYNONYMS.solos.length);
+  assert.equal(seen.size, 1080 + 97 + 96 + 100 + 100 + 100 + 100 + 300 + 300 + 300 + 240 + 300 + SYNONYMS.solos.length);
 });
 
 test('every example sentence actually uses its headword', () => {
