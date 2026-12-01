@@ -177,6 +177,22 @@ so the fourth consecutive miss parks the row for **two days** and the mistake bo
 says 「这题先放一放，隔两天再来」. The FSRS formula is untouched: only the
 "again" due date is overridden, and one correct answer clears the streak.
 
+**Reading picks (v56).** Pressing a button collapses the text selection (desktop folds
+it on mousedown, mobile drops the handles), so the word is captured while the reader
+is still selecting: a `selectionchange` / `mouseup` / `touchend` listener stores the
+normalised word in `PTE_PLAY.readPicked` and the button only submits it. `readPick()`
+accepts one to three English words; Chinese text, whole sentences and single letters
+are refused. The same word already in the book from another source (say a quiz miss)
+is not added a second time — `missCollect()` returns `existed`/`cross` and the panel
+says so. Selecting a word in an article and pressing 「收进错题本」
+files it under the `read:` source through `missCollect()`, not `missRecord()`. A
+collected word is a **new card**: `n` stays 0 (it was never answered wrong), there
+are no lapses, and it starts on the GOOD initial stability with a due date
+tomorrow. The mistake book shows it as 「生词 · 待复习」 instead of 「错 N 次」, and
+its chip is separate from the exercise sources, so a later statistics pass over
+mistakes never counts self-picked words. The first real wrong answer turns it into
+a normal mistake row.
+
 ### Pull requests
 
 One logical change per PR, with a test in `test/pte.test.mjs` for every

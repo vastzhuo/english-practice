@@ -216,8 +216,8 @@
   // A row is { n: wrong count, last: last wrong date, due: review date,
   // ok: consecutive good answers since the last wrong one }. A missing S.miss
   // on an old save is normal and never touches the rest of the progress.
-  const MISS_SOURCES = ['quiz', 'wfd', 'rs', 'ra', 'swt', 'spell', 'sgd', 'write', 'speak'];
-  const MISS_LABEL = { quiz: 'Quiz', wfd: 'WFD', rs: 'RS', ra: 'RA', swt: 'SWT', spell: '拼写', sgd: 'SGD', write: '写作', speak: '口语' };
+  const MISS_SOURCES = ['quiz', 'wfd', 'rs', 'ra', 'swt', 'spell', 'sgd', 'read', 'write', 'speak'];
+  const MISS_LABEL = { quiz: 'Quiz', wfd: 'WFD', rs: 'RS', ra: 'RA', swt: 'SWT', spell: '拼写', sgd: 'SGD', read: '阅读收词', write: '写作', speak: '口语' };
   const MISS_GAPS = [1, 3, 7];
   // v49: writing / speaking auto-eval rows also carry one 失分原因 + one 改进一句.
   // Both fields are free text from local heuristics, capped so a saved row stays small.
@@ -294,18 +294,21 @@
   // 1/3/7 gap into an initial stability so the first new interval is close to the
   // old one, and keep every field the other screens already read.
   function missUpgrade(row) {
-    if (!(Number(row.s) > 0)) row.s = round3(missGap(row.n));
-    if (!(Number(row.d) > 0)) row.d = 5;
+    const collected = Number(row.col) === 1;
+    if (!(Number(row.s) > 0)) row.s = collected ? round3(fsrsInitStability(MISS_RATING_GOOD)) : round3(missGap(row.n));
+    if (!(Number(row.d) > 0)) row.d = collected ? round3(fsrsInitDifficulty(MISS_RATING_GOOD)) : 5;
     const state = Math.round(Number(row.state));
     row.state = state >= 0 && state <= 3 ? state : MISS_STATE_REVIEW;
     const reps = Math.round(Number(row.reps));
-    row.reps = reps > 0 ? reps : Math.max(1, Math.round(Number(row.n)) || 1);
+    // A collected word (n = 0) has never been answered, so reps may stay 0.
+    row.reps = reps > 0 ? reps : (collected ? 0 : Math.max(1, Math.round(Number(row.n)) || 1));
     const lapses = Math.round(Number(row.lapses));
-    row.lapses = lapses > 0 ? lapses : Math.max(0, (Math.round(Number(row.n)) || 1) - 1);
+    row.lapses = lapses > 0 ? lapses : (collected ? 0 : Math.max(0, (Math.round(Number(row.n)) || 1) - 1));
     // A v50 row never recorded how many times in a row it was wrong, so start the
     // streak at zero: an old row is not put in cooldown on the first new miss.
     const wr = Math.round(Number(row.wr));
     row.wr = wr > 0 ? wr : 0;
+    if (collected) row.col = 1;
     return row;
   }
 
@@ -363,7 +366,11 @@
       const row = bag[key];
       if (!row || typeof row !== 'object' || Array.isArray(row)) { delete bag[key]; return; }
       const n = Math.round(Number(row.n));
-      if (!(n > 0) || !isDate(row.last) || !isDate(row.due)) { delete bag[key]; return; }
+      const collected = Number(row.col) === 1;
+      // A collected word legitimately carries n = 0: it was picked while reading,
+      // never answered wrong. Only rows that are neither a mistake nor a collected
+      // word are dropped.
+      if ((!(n > 0) && !collected) || !isDate(row.last) || !isDate(row.due)) { delete bag[key]; return; }
       const ok = Math.round(Number(row.ok));
       const clean = missUpgrade({
         n: n, last: row.last, due: row.due, ok: ok > 0 ? ok : 0,
@@ -372,7 +379,8 @@
         state: row.state,
         reps: Number(row.reps) || 0,
         lapses: Number(row.lapses) || 0,
-        wr: Number(row.wr) || 0
+        wr: Number(row.wr) || 0,
+        col: collected ? 1 : 0
       });
       const why = typeof row.why === 'string' ? missText(row.why) : '';
       const fix = typeof row.fix === 'string' ? missText(row.fix) : '';
@@ -381,6 +389,47 @@
       bag[key] = clean;
     });
     return bag;
+  }
+  // A word the learner picked while reading. It is NOT a mistake: it enters the
+  // book as a brand-new card (n = 0, reps = 0, no lapses), so the mistake count
+  // stays honest and any later statistics over mistakes never counts self-picked
+  // words. The first real answer then schedules it like any other card.
+  function missCollect(S, key, date, detail) {
+    const k = String(key == null ? '' : key);
+    if (!k) return null;
+    const bag = missEnsure(S);
+    if (bag[k]) {
+      return { key: k, existed: true, cross: false, n: bag[k].n, due: bag[k].due, last: bag[k].last };
+    }
+    // The same word may already sit in the book from another source (a quiz miss
+    // and a reading pick are different keys). Adding a second row for one word
+    // would double-count it, so the existing row wins and the caller says so.
+    const word = missIdOf(k);
+    const twin = Object.keys(bag).filter(other => other !== k && missIdOf(other) === word);
+    if (twin.length) {
+      const hit = bag[twin[0]];
+      return {
+        key: twin[0], existed: true, cross: true, n: hit.n, due: hit.due, last: hit.last,
+        source: missSourceOf(twin[0])
+      };
+    }
+    const day = isDate(date) ? date : localDate(new Date());
+    const note = missDetail(detail);
+    const row = {
+      n: 0, last: day, due: addDays(day, 1), ok: 0,
+      state: MISS_STATE_NEW,
+      s: round3(fsrsInitStability(MISS_RATING_GOOD)),
+      d: round3(fsrsInitDifficulty(MISS_RATING_GOOD)),
+      reps: 0, lapses: 0, wr: 0, col: 1
+    };
+    if (note.why) row.why = note.why;
+    if (note.fix) row.fix = note.fix;
+    bag[k] = row;
+    return {
+      key: k, existed: false, cross: false, n: 0, last: day, due: row.due, ok: 0,
+      s: row.s, d: row.d, state: row.state, wr: 0,
+      why: row.why || '', fix: row.fix || ''
+    };
   }
   // A wrong answer. FSRS treats it as "again": the item drops to relearning, its
   // stability is recomputed from the forgetting curve, and at day resolution it
@@ -413,10 +462,15 @@
         ? fsrsForgetStability(old.d, Math.max(old.s, 0.1), retrievability)
         : Math.min(Math.max(old.s, 0.1), fsrsInitStability(MISS_RATING_AGAIN));
       const streak = (old.wr || 0) + 1;
+      // A collected word (state NEW) becomes a learning card the first time it is
+      // actually answered wrong.
+      const nextState = relapsed
+        ? MISS_STATE_RELEARNING
+        : (old.state === MISS_STATE_NEW ? MISS_STATE_LEARNING : old.state);
       row = {
         n: n, last: day, ok: 0,
         due: addDays(day, streak >= MISS_COOLDOWN_AFTER ? MISS_COOLDOWN_DAYS : 1),
-        state: relapsed ? MISS_STATE_RELEARNING : old.state,
+        state: nextState,
         s: round3(Math.max(nextStability, 0.1)),
         d: round3(fsrsNextDifficulty(old.d, MISS_RATING_AGAIN)),
         reps: (old.reps || 0) + 1,
@@ -485,6 +539,7 @@
         reps: row.reps || 0,
         lapses: row.lapses || 0,
         wr: row.wr || 0,
+        collected: row.n === 0,
         why: row.why || '',
         fix: row.fix || ''
       };
@@ -638,6 +693,7 @@
     missGap: missGap,
     missDue: missDue,
     missEnsure: missEnsure,
+    missCollect: missCollect,
     missRecord: missRecord,
     missOk: missOk,
     missResolve: missResolve,

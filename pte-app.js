@@ -25,6 +25,34 @@ function pteMark(source, id, wrong, detail) {
   if (wrong) StudyPlan.missRecord(S, key, StudyPlan.localDate(new Date()), detail);
   else StudyPlan.missOk(S, key);
 }
+// --- reading picks -----------------------------------------------------------
+// Pressing a button collapses the text selection (desktop folds it on mousedown,
+// mobile drops the handles), so the selected word has to be captured while the
+// reader is still selecting. This listener only stores it; the button submits.
+function currentPick() {
+  if (typeof window === 'undefined' || !window.getSelection) return '';
+  const raw = String(window.getSelection() || '');
+  return (typeof PTELogic !== 'undefined' && PTELogic.readPick) ? PTELogic.readPick(raw) : '';
+}
+let readSelectionBound = false;
+function bindReadSelection() {
+  if (readSelectionBound || typeof document === 'undefined' || !document.addEventListener) return;
+  readSelectionBound = true;
+  const capture = () => {
+    if (!PTE_PLAY.readId) return;
+    const word = currentPick();
+    if (!word || word === PTE_PLAY.readPicked) return;
+    PTE_PLAY.readPicked = word;
+    PTE_PLAY.readResult = '';
+    const wordHost = document.getElementById('ptePickWord');
+    if (wordHost) wordHost.textContent = word;
+    const resultHost = document.getElementById('ptePickResult');
+    if (resultHost) resultHost.textContent = '';
+  };
+  document.addEventListener('selectionchange', capture);
+  document.addEventListener('mouseup', capture);
+  document.addEventListener('touchend', capture);
+}
 // A row in the mistake book pins one item at the top of its module.
 function pteFocusPin(source, list) {
   const f = PTE_PLAY.focus;
@@ -558,14 +586,18 @@ function viewRead(st) {
   return `${pteModes(st)}<div class="card"><b>阅读词汇</b><p>${articles.length ? '共 ' + articles.length + ' 篇。' : ''}重点是考试里会再见到的词：英文、中文、例句和搭配。没有原文的词标成按题目预测。信号词和句型按题型讲解。每篇可以勾第一遍或第二遍。</p>${filter}${decks}</div>${groups}`;
 }
 function viewArticle(st) {
+  bindReadSelection();
   const article = readArticles().find(a => a.id === PTE_PLAY.readId);
   if (!article) { PTE_PLAY.readId = ''; return viewRead(st); }
   const type = typeById(article.type);
   const bank = (article.vocab || []).length;
+  const picked = PTE_PLAY.readPicked || '';
+  const result = PTE_PLAY.readResult || '';
+  const pickBar = article.text ? `<div class="card" id="ptePickCard"><h3>收生词</h3><p class="pte-tip">在原文里选中一个英文词（最多三个词），下面会自动显示你选中的词；再点按钮收进错题本。收进来的是「生词」，不算错题，第一次复习是明天。错题本里单独显示「阅读收词」。</p><p class="pte-tip">已选：<b id="ptePickWord">${picked ? esc(picked) : '（还没选中）'}</b></p><button type="button" class="btn" data-pte-act="read-pick" data-id="${esc(article.id)}">收进错题本</button>${result ? `<p class="pte-tip" id="ptePickResult">${esc(result)}</p>` : '<p class="pte-tip" id="ptePickResult"></p>'}</div>` : '';
   const passage = article.text ? `<div class="card"><h3>原文</h3><p lang="en">${esc(article.text)}</p></div>` : '';
   const decks = bank ? `<button type="button" class="btn" data-pte-act="deck" data-scope="${esc(article.id)}" data-kind="card">抽认这篇的词</button><button type="button" class="btn alt" data-pte-act="deck" data-scope="${esc(article.id)}" data-kind="quiz">小测这篇的词</button>` : '';
   const note = extraNote(article);
-  return `${pteModes(st)}<button type="button" class="btn alt" data-pte-act="back">返回篇目</button><div class="card"><div class="pte-kicker">${esc(type ? type.name : '')} · 题号 ${esc(article.no || article.sourceNumber || '')}${note ? ' · ' + esc(note) : ''}</div><h2>${esc(article.title || '')}</h2>${passButtons(article.id)}${errSelect(article.id)}</div>${passage}<div class="card"><h3>词汇</h3>${vocabHtml(article)}${decks}</div><div class="card"><h3>${esc(type ? type.name : '这一类')}的信号词和句型</h3>${lessonHtml(type)}</div>${flowHtml(article.id)}`;
+  return `${pteModes(st)}<button type="button" class="btn alt" data-pte-act="back">返回篇目</button><div class="card"><div class="pte-kicker">${esc(type ? type.name : '')} · 题号 ${esc(article.no || article.sourceNumber || '')}${note ? ' · ' + esc(note) : ''}</div><h2>${esc(article.title || '')}</h2>${passButtons(article.id)}${errSelect(article.id)}</div>${passage}${pickBar}<div class="card"><h3>词汇</h3>${vocabHtml(article)}${decks}</div><div class="card"><h3>${esc(type ? type.name : '这一类')}的信号词和句型</h3>${lessonHtml(type)}</div>${flowHtml(article.id)}`;
 }
 function viewDeck(st) {
   const cards = PTE_PLAY.cards || [];
@@ -693,8 +725,42 @@ function onPteClick(e) {
   if (act === 'wfd-next') { PTE_PLAY.focus = null; advance('wfd'); pteRefresh(true); return; }
   if (act === 'rs-next') { PTE_PLAY.focus = null; advance('rs'); pteRefresh(true); return; }
   if (act === 'mask') { PTE_PLAY.mask[b.dataset.id] = !PTE_PLAY.mask[b.dataset.id]; pteRefresh(true); return; }
-  if (act === 'open') { PTE_PLAY.readId = b.dataset.id; PTE_PLAY.deck = null; pteRefresh(false); return; }
-  if (act === 'back') { flowStop(); PTE_PLAY.readId = ''; PTE_PLAY.deck = null; pteRefresh(false); return; }
+  if (act === 'open') { PTE_PLAY.readId = b.dataset.id; PTE_PLAY.deck = null; PTE_PLAY.readPicked = ''; PTE_PLAY.readResult = ''; bindReadSelection(); pteRefresh(false); return; }
+  if (act === 'back') { flowStop(); PTE_PLAY.readId = ''; PTE_PLAY.deck = null; PTE_PLAY.readPicked = ''; PTE_PLAY.readResult = ''; pteRefresh(false); return; }
+  // Reading pick: the selection is a new word, never a wrong answer, so it goes
+  // through missCollect (n = 0) instead of missRecord. The click itself collapses
+  // the selection on desktop and mobile, so the word is captured continuously by
+  // bindReadSelection() before the click and only submitted here.
+  if (act === 'read-pick') {
+    const id = b.dataset.id || PTE_PLAY.readId;
+    const article = readArticles().find(a => a.id === id);
+    const word = PTE_PLAY.readPicked || currentPick();
+    const setResult = (text, pickedNow) => {
+      PTE_PLAY.readResult = text;
+      PTE_PLAY.readPicked = pickedNow;
+      const wordHost = document.getElementById('ptePickWord');
+      const resultHost = document.getElementById('ptePickResult');
+      if (wordHost) wordHost.textContent = pickedNow || '（还没选中）';
+      if (resultHost) resultHost.textContent = text;
+    };
+    if (!word) {
+      setResult('没选中英文词：先在原文里选中一个单词（最多三个）再点。', '');
+      return;
+    }
+    if (typeof StudyPlan === 'undefined' || !StudyPlan.missCollect || typeof S === 'undefined') {
+      setResult('错题本不可用，这次没有记下。', word);
+      return;
+    }
+    const res = StudyPlan.missCollect(S, StudyPlan.missKey('read', word), StudyPlan.localDate(new Date()), {
+      why: '阅读收词：' + (article ? (article.title || '') : '')
+    });
+    if (res && !res.existed) save();
+    if (!res) setResult('没记下：这次收词没有成功。', word);
+    else if (res.existed && res.cross) setResult(`「${word}」已在错题本里（来源「${StudyPlan.MISS_LABEL[res.source] || res.source}」），不重复添加。`, '');
+    else if (res.existed) setResult(`「${word}」已在错题本里，不重复添加。`, '');
+    else setResult(`已收：「${word}」，明天第一次复习。`, '');
+    return;
+  }
   if (act === 'flow-go') { flowStart(Number(b.dataset.step)); return; }
   if (act === 'flow-stop') { flowStop(); PTE_PLAY.flowLeft = 0; paintFlow(); return; }
   if (act === 'flow-step' && PTE_PLAY.readId) {
