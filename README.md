@@ -148,6 +148,29 @@ the page:
 - Browsers without speech recognition show 「此浏览器不支持自动评级」 and keep the
   manual self-check, instead of an error.
 
+### Mistake book scheduling (FSRS)
+
+The mistake book used to reschedule on a fixed ladder (1, 3, then 7 days). Since
+v51 each row carries its own stability, difficulty and review state and is
+scheduled with **FSRS-4.5**, the algorithm published by the
+[open-spaced-repetition](https://github.com/open-spaced-repetition) project. The
+equations and the default weights are ported from its reference implementation
+`fsrs.js` (MIT); they live in `study-plan.js` and add no dependency.
+
+Two deliberate reductions, so the schedule stays a plain calendar:
+
+- **Whole days only.** A wrong answer is FSRS "again" and comes back the next
+  day; a right answer is "good" and its next date follows from the recomputed
+  stability. There are no sub-day learning steps, because the app only ever plans
+  by date.
+- **Two ratings only.** The UI asks right or wrong, never "how easy was that", so
+  hard/easy are never recorded.
+
+Rows saved by v50 or earlier are migrated in place: the old 1/3/7 gap becomes the
+row's first stability, its difficulty starts neutral, and the saved due date is
+kept, so upgrading never loses or jumps a review. `missGap()` and `missDue()` stay
+exported for that migration path.
+
 ### Pull requests
 
 One logical change per PR, with a test in `test/pte.test.mjs` for every

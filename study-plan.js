@@ -223,6 +223,81 @@
   // Both fields are free text from local heuristics, capped so a saved row stays small.
   const MISS_NOTE_MAX = 120;
 
+  // --- FSRS-4.5 scheduler for the mistake book ------------------------------
+  // v51 replaces the fixed 1/3/7 day ladder with FSRS: each row keeps its own
+  // stability / difficulty / review state, so an easy item comes back later and a
+  // hard one comes back sooner. Equations and default weights are ported from the
+  // reference implementation, open-spaced-repetition/fsrs.js (MIT). Two
+  // deliberate reductions for this app:
+  //   * whole-calendar-day resolution — "again" is always due the next day,
+  //     because a PWA that only plans by date has no sub-day learning steps;
+  //   * only two ratings are recorded, again (a wrong answer) and good (a right
+  //     answer), because the UI never asks the learner to grade their own recall.
+  // MISS_GAPS / missGap / missDue stay exported as the v50 behaviour: they are
+  // what a row without FSRS fields is migrated to, and old callers still work.
+  const FSRS_RETENTION = 0.9;
+  const FSRS_MAX_IVL = 36500;
+  const FSRS_W = [
+    0.4, 0.6, 2.4, 5.8, 4.93, 0.94, 0.86, 0.01, 1.49,
+    0.14, 0.94, 2.18, 0.05, 0.34, 1.26, 0.29, 2.61
+  ];
+  const MISS_STATE_NEW = 0;
+  const MISS_STATE_LEARNING = 1;
+  const MISS_STATE_REVIEW = 2;
+  const MISS_STATE_RELEARNING = 3;
+  const MISS_RATING_AGAIN = 1;
+  const MISS_RATING_GOOD = 3;
+
+  function clamp(value, low, high) {
+    return Math.min(Math.max(value, low), high);
+  }
+  function round3(value) { return Math.round(value * 1000) / 1000; }
+  function fsrsInitStability(rating) { return Math.max(FSRS_W[rating - 1], 0.1); }
+  function fsrsInitDifficulty(rating) {
+    return clamp(FSRS_W[4] - FSRS_W[5] * (rating - 3), 1, 10);
+  }
+  function fsrsInterval(stability) {
+    const raw = stability * 9 * (1 / FSRS_RETENTION - 1);
+    return clamp(Math.round(raw), 1, FSRS_MAX_IVL);
+  }
+  function fsrsRetrievability(elapsed, stability) {
+    const s = Number(stability);
+    if (!(s > 0)) return 0;
+    return Math.pow(1 + Math.max(0, Number(elapsed) || 0) / (9 * s), -1);
+  }
+  function fsrsNextDifficulty(difficulty, rating) {
+    const d = clamp(Number(difficulty) || 5, 1, 10);
+    const next = d - FSRS_W[6] * (rating - 3);
+    const reverted = FSRS_W[7] * FSRS_W[4] + (1 - FSRS_W[7]) * next;
+    return clamp(reverted, 1, 10);
+  }
+  function fsrsRecallStability(difficulty, stability, retrievability, rating) {
+    const hardPenalty = rating === 2 ? FSRS_W[15] : 1;
+    const easyBonus = rating === 4 ? FSRS_W[16] : 1;
+    return stability * (1 +
+      Math.exp(FSRS_W[8]) * (11 - difficulty) * Math.pow(stability, -FSRS_W[9]) *
+      (Math.exp((1 - retrievability) * FSRS_W[10]) - 1) * hardPenalty * easyBonus);
+  }
+  function fsrsForgetStability(difficulty, stability, retrievability) {
+    return FSRS_W[11] * Math.pow(difficulty, -FSRS_W[12]) *
+      (Math.pow(stability + 1, FSRS_W[13]) - 1) *
+      Math.exp((1 - retrievability) * FSRS_W[14]);
+  }
+  // A saved row from v50 (or a hand-written one) has no FSRS fields. Turn its
+  // 1/3/7 gap into an initial stability so the first new interval is close to the
+  // old one, and keep every field the other screens already read.
+  function missUpgrade(row) {
+    if (!(Number(row.s) > 0)) row.s = round3(missGap(row.n));
+    if (!(Number(row.d) > 0)) row.d = 5;
+    const state = Math.round(Number(row.state));
+    row.state = state >= 0 && state <= 3 ? state : MISS_STATE_REVIEW;
+    const reps = Math.round(Number(row.reps));
+    row.reps = reps > 0 ? reps : Math.max(1, Math.round(Number(row.n)) || 1);
+    const lapses = Math.round(Number(row.lapses));
+    row.lapses = lapses > 0 ? lapses : Math.max(0, (Math.round(Number(row.n)) || 1) - 1);
+    return row;
+  }
+
   function addDays(iso, days) {
     if (!isDate(iso)) return iso;
     const p = parts(iso);
@@ -243,7 +318,8 @@
     const at = String(key == null ? '' : key).indexOf(':');
     return at > 0 ? String(key).slice(at + 1) : String(key == null ? '' : key);
   }
-  // 1st wrong -> tomorrow, 2nd -> in 3 days, 3rd and later -> in 7 days.
+  // Legacy ladder, kept for migrating v50 rows and for callers that never touch
+  // FSRS: 1st wrong -> tomorrow, 2nd -> in 3 days, 3rd and later -> in 7 days.
   function missGap(n) {
     const k = Math.round(Number(n) || 0);
     if (k <= 1) return MISS_GAPS[0];
@@ -278,7 +354,14 @@
       const n = Math.round(Number(row.n));
       if (!(n > 0) || !isDate(row.last) || !isDate(row.due)) { delete bag[key]; return; }
       const ok = Math.round(Number(row.ok));
-      const clean = { n: n, last: row.last, due: row.due, ok: ok > 0 ? ok : 0 };
+      const clean = missUpgrade({
+        n: n, last: row.last, due: row.due, ok: ok > 0 ? ok : 0,
+        s: Number(row.s) || 0,
+        d: Number(row.d) || 0,
+        state: row.state,
+        reps: Number(row.reps) || 0,
+        lapses: Number(row.lapses) || 0
+      });
       const why = typeof row.why === 'string' ? missText(row.why) : '';
       const fix = typeof row.fix === 'string' ? missText(row.fix) : '';
       if (why) clean.why = why;
@@ -287,6 +370,9 @@
     });
     return bag;
   }
+  // A wrong answer. FSRS treats it as "again": the item drops to relearning, its
+  // stability is recomputed from the forgetting curve, and at day resolution it
+  // comes back tomorrow. A brand-new row starts in the learning state.
   function missRecord(S, key, date, detail) {
     const k = String(key == null ? '' : key);
     if (!k) return null;
@@ -295,25 +381,66 @@
     const day = isDate(date) ? date : localDate(new Date());
     const n = old && old.n > 0 ? old.n + 1 : 1;
     const note = missDetail(detail);
-    const row = { n: n, last: day, due: missDue(n, day), ok: 0 };
+    let row;
+    if (!old) {
+      row = {
+        n: n, last: day, due: addDays(day, 1), ok: 0,
+        state: MISS_STATE_LEARNING,
+        s: round3(fsrsInitStability(MISS_RATING_AGAIN)),
+        d: round3(fsrsInitDifficulty(MISS_RATING_AGAIN)),
+        reps: 1, lapses: 0
+      };
+    } else {
+      const elapsed = Math.max(0, dayDiff(old.last, day) || 0);
+      const retrievability = fsrsRetrievability(elapsed, old.s);
+      const relapsed = old.state === MISS_STATE_REVIEW;
+      // A card that was in review and is forgotten gets the forgetting-curve
+      // stability. A card still in learning/relearning never had a stable memory
+      // yet, so failing it again keeps its (tiny) stability instead of inflating it.
+      const nextStability = relapsed
+        ? fsrsForgetStability(old.d, Math.max(old.s, 0.1), retrievability)
+        : Math.min(Math.max(old.s, 0.1), fsrsInitStability(MISS_RATING_AGAIN));
+      row = {
+        n: n, last: day, due: addDays(day, 1), ok: 0,
+        state: relapsed ? MISS_STATE_RELEARNING : old.state,
+        s: round3(Math.max(nextStability, 0.1)),
+        d: round3(fsrsNextDifficulty(old.d, MISS_RATING_AGAIN)),
+        reps: (old.reps || 0) + 1,
+        lapses: (old.lapses || 0) + (relapsed ? 1 : 0)
+      };
+    }
     // An old note survives a re-record that carries no new note (e.g. a plain
     // WFD miss); a new note always replaces it.
     if (note.why || (old && old.why)) row.why = note.why || old.why;
     if (note.fix || (old && old.fix)) row.fix = note.fix || old.fix;
     bag[k] = row;
-    return { key: k, n: row.n, last: row.last, due: row.due, ok: 0, why: row.why || '', fix: row.fix || '' };
+    return {
+      key: k, n: row.n, last: row.last, due: row.due, ok: 0,
+      s: row.s, d: row.d, state: row.state,
+      why: row.why || '', fix: row.fix || ''
+    };
   }
-  // A good answer on an item that is in the book. Two in a row removes it.
-  function missOk(S, key) {
+  // A good answer on an item that is in the book. FSRS recomputes stability from
+  // the elapsed days, so a quick correct answer and a late one schedule
+  // differently. Two in a row still retires the item.
+  function missOk(S, key, date) {
     const k = String(key == null ? '' : key);
     const bag = missEnsure(S);
     const row = bag[k];
     if (!row) return '';
+    const day = isDate(date) ? date : localDate(new Date());
     row.ok = (row.ok || 0) + 1;
     if (row.ok >= 2) {
       delete bag[k];
       return 'resolved';
     }
+    const elapsed = Math.max(0, dayDiff(row.last, day) || 0);
+    const retrievability = fsrsRetrievability(elapsed, row.s);
+    row.s = round3(Math.max(fsrsRecallStability(row.d, Math.max(row.s, 0.1), retrievability, MISS_RATING_GOOD), 0.1));
+    row.d = round3(fsrsNextDifficulty(row.d, MISS_RATING_GOOD));
+    row.state = MISS_STATE_REVIEW;
+    row.reps = (row.reps || 0) + 1;
+    row.due = addDays(day, fsrsInterval(row.s));
     return 'kept';
   }
   function missResolve(S, key) {
@@ -335,6 +462,11 @@
         last: row.last,
         due: row.due,
         ok: row.ok || 0,
+        s: row.s || 0,
+        d: row.d || 0,
+        state: row.state == null ? MISS_STATE_REVIEW : row.state,
+        reps: row.reps || 0,
+        lapses: row.lapses || 0,
         why: row.why || '',
         fix: row.fix || ''
       };
