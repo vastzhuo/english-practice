@@ -584,6 +584,27 @@
     return st;
   }
 
+  // Reading picks: the learner selects a word in an article and files it as a new
+  // word (not a mistake). Only a short English selection is accepted, so stray
+  // punctuation, half a sentence or a Chinese gloss never lands in the book.
+  function readPick(value) {
+    const raw = String(value == null ? '' : value).replace(/\s+/g, ' ').trim();
+    if (!raw || raw.length > 48) return '';
+    const cleaned = raw
+      .replace(/^[^A-Za-z]+/, '')
+      .replace(/[^A-Za-z'’\- ]+$/, '')
+      .replace(/[’]/g, "'")
+      .replace(/\s+/g, ' ')
+      .trim()
+      .toLowerCase();
+    if (!cleaned) return '';
+    if (!/^[a-z][a-z'\- ]*$/.test(cleaned)) return '';
+    const words = cleaned.split(' ');
+    if (words.length > 3) return '';
+    if (words.some(word => word.length < 2)) return '';
+    return cleaned;
+  }
+
   root.PTELogic = {
     CAT_ORDER: CAT_ORDER,
     PTE_PAUSE_MS: PTE_PAUSE_MS,
@@ -603,6 +624,7 @@
     diffWords: diffWords,
     drivePool: drivePool,
     vocabSource: vocabSource,
+    readPick: readPick,
     parseRsLines: parseRsLines,
     asRs: asRs,
     quizChoices: quizChoices,

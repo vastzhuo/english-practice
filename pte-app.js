@@ -562,10 +562,12 @@ function viewArticle(st) {
   if (!article) { PTE_PLAY.readId = ''; return viewRead(st); }
   const type = typeById(article.type);
   const bank = (article.vocab || []).length;
+  const picked = PTE_PLAY.readPicked || '';
+  const pickBar = article.text ? `<div class="card"><h3>收生词</h3><p class="pte-tip">在原文里选中一个英文词（最多三个词），再点下面的按钮，它就进错题本当生词，第一次复习是明天。和做题错的词分开记，错题本里单独显示「阅读收词」。</p><button type="button" class="btn" data-pte-act="read-pick" data-id="${esc(article.id)}">收进错题本</button>${picked ? `<p class="pte-tip">已收：${esc(picked)}</p>` : ''}</div>` : '';
   const passage = article.text ? `<div class="card"><h3>原文</h3><p lang="en">${esc(article.text)}</p></div>` : '';
   const decks = bank ? `<button type="button" class="btn" data-pte-act="deck" data-scope="${esc(article.id)}" data-kind="card">抽认这篇的词</button><button type="button" class="btn alt" data-pte-act="deck" data-scope="${esc(article.id)}" data-kind="quiz">小测这篇的词</button>` : '';
   const note = extraNote(article);
-  return `${pteModes(st)}<button type="button" class="btn alt" data-pte-act="back">返回篇目</button><div class="card"><div class="pte-kicker">${esc(type ? type.name : '')} · 题号 ${esc(article.no || article.sourceNumber || '')}${note ? ' · ' + esc(note) : ''}</div><h2>${esc(article.title || '')}</h2>${passButtons(article.id)}${errSelect(article.id)}</div>${passage}<div class="card"><h3>词汇</h3>${vocabHtml(article)}${decks}</div><div class="card"><h3>${esc(type ? type.name : '这一类')}的信号词和句型</h3>${lessonHtml(type)}</div>${flowHtml(article.id)}`;
+  return `${pteModes(st)}<button type="button" class="btn alt" data-pte-act="back">返回篇目</button><div class="card"><div class="pte-kicker">${esc(type ? type.name : '')} · 题号 ${esc(article.no || article.sourceNumber || '')}${note ? ' · ' + esc(note) : ''}</div><h2>${esc(article.title || '')}</h2>${passButtons(article.id)}${errSelect(article.id)}</div>${passage}${pickBar}<div class="card"><h3>词汇</h3>${vocabHtml(article)}${decks}</div><div class="card"><h3>${esc(type ? type.name : '这一类')}的信号词和句型</h3>${lessonHtml(type)}</div>${flowHtml(article.id)}`;
 }
 function viewDeck(st) {
   const cards = PTE_PLAY.cards || [];
@@ -693,8 +695,25 @@ function onPteClick(e) {
   if (act === 'wfd-next') { PTE_PLAY.focus = null; advance('wfd'); pteRefresh(true); return; }
   if (act === 'rs-next') { PTE_PLAY.focus = null; advance('rs'); pteRefresh(true); return; }
   if (act === 'mask') { PTE_PLAY.mask[b.dataset.id] = !PTE_PLAY.mask[b.dataset.id]; pteRefresh(true); return; }
-  if (act === 'open') { PTE_PLAY.readId = b.dataset.id; PTE_PLAY.deck = null; pteRefresh(false); return; }
-  if (act === 'back') { flowStop(); PTE_PLAY.readId = ''; PTE_PLAY.deck = null; pteRefresh(false); return; }
+  if (act === 'open') { PTE_PLAY.readId = b.dataset.id; PTE_PLAY.deck = null; PTE_PLAY.readPicked = ''; pteRefresh(false); return; }
+  if (act === 'back') { flowStop(); PTE_PLAY.readId = ''; PTE_PLAY.deck = null; PTE_PLAY.readPicked = ''; pteRefresh(false); return; }
+  // Reading pick: the selection is a new word, never a wrong answer, so it goes
+  // through missCollect (n = 0) instead of missRecord.
+  if (act === 'read-pick') {
+    const id = b.dataset.id || PTE_PLAY.readId;
+    const article = readArticles().find(a => a.id === id);
+    const raw = (window.getSelection && window.getSelection()) ? String(window.getSelection()) : '';
+    const word = (typeof PTELogic !== 'undefined' && PTELogic.readPick) ? PTELogic.readPick(raw) : '';
+    if (word && typeof StudyPlan !== 'undefined' && StudyPlan.missCollect && typeof S !== 'undefined') {
+      StudyPlan.missCollect(S, StudyPlan.missKey('read', word), StudyPlan.localDate(new Date()), {
+        why: '阅读收词：' + (article ? (article.title || '') : '')
+      });
+      save();
+    }
+    PTE_PLAY.readPicked = word || '（没选中英文词，先选中再点）';
+    pteRefresh(true);
+    return;
+  }
   if (act === 'flow-go') { flowStart(Number(b.dataset.step)); return; }
   if (act === 'flow-stop') { flowStop(); PTE_PLAY.flowLeft = 0; paintFlow(); return; }
   if (act === 'flow-step' && PTE_PLAY.readId) {

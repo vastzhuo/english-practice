@@ -632,7 +632,7 @@ test('old saves without a mistake book initialise and keep the rest of the progr
   const overview = Plan.missOverview(S, '2024-06-10');
   assert.equal(overview.total, 0);
   assert.equal(overview.due, 0);
-  assert.equal(JSON.stringify(overview.groups), JSON.stringify({ quiz: 0, wfd: 0, rs: 0, ra: 0, swt: 0, spell: 0, sgd: 0, write: 0, speak: 0 }));
+  assert.equal(JSON.stringify(overview.groups), JSON.stringify({ quiz: 0, wfd: 0, rs: 0, ra: 0, swt: 0, spell: 0, sgd: 0, read: 0, write: 0, speak: 0 }));
   assert.equal(Plan.missingToday(S, '2024-06-10').length, 0);
   // A non-object field is replaced; a broken row is dropped; valid rows survive.
   S.miss = 'oops';
@@ -762,6 +762,52 @@ test('a card missed four times in a row gets a two-day cooldown instead of comin
   assert.equal(again.wr, 1);
 });
 
+test('a word collected while reading is a new card, not a mistake', () => {
+  const Plan = planContext();
+  const S = { days: {}, learned: [] };
+  const key = Plan.missKey('read', 'glance');
+  const first = Plan.missCollect(S, key, '2024-06-10', { why: '阅读收词：The Faculty of Arts' });
+  assert.equal(first.n, 0, 'a collected word has never been answered wrong');
+  assert.equal(first.due, '2024-06-11');
+  assert.equal(S.miss[key].n, 0);
+  assert.equal(S.miss[key].state, 0, 'it starts as a new card');
+  assert.equal(S.miss[key].reps, 0);
+  assert.equal(S.miss[key].lapses, 0);
+  assert.equal(S.miss[key].why, '阅读收词：The Faculty of Arts');
+  // n = 0 rows must survive a normal read of the state, not be cleaned away.
+  assert.equal(Object.keys(Plan.missEnsure(S)).length, 1);
+  assert.equal(S.miss[key].n, 0);
+  // It is its own source in the overview, separate from exercise mistakes.
+  const overview = Plan.missOverview(S, '2024-06-12');
+  assert.equal(overview.groups.read, 1);
+  assert.equal(overview.groups.quiz, 0);
+  assert.equal(overview.rows[0].collected, true);
+  // Collecting the same word again never resets the row.
+  const again = Plan.missCollect(S, key, '2024-06-11');
+  assert.equal(again.existed, true);
+  assert.equal(S.miss[key].n, 0);
+  // The first real wrong answer turns it into a normal mistake row (n = 1).
+  const wrong = Plan.missRecord(S, key, '2024-06-12');
+  assert.equal(wrong.n, 1);
+  assert.equal(S.miss[key].state, 1, 'new -> learning on the first wrong answer');
+  assert.equal(S.miss[key].col, undefined, 'it is a plain mistake row now');
+});
+
+test('reading picks only accept a short English selection', () => {
+  const { PTELogic } = load();
+  assert.equal(PTELogic.readPick('  Glance  '), 'glance');
+  assert.equal(PTELogic.readPick('"glance,"'), 'glance');
+  assert.equal(PTELogic.readPick('break the ice'), 'break the ice');
+  assert.equal(PTELogic.readPick('look forward to'), 'look forward to');
+  assert.equal(PTELogic.readPick("don't"), "don't");
+  assert.equal(PTELogic.readPick(''), '');
+  assert.equal(PTELogic.readPick('   '), '');
+  assert.equal(PTELogic.readPick('这是一个中文句子'), '');
+  assert.equal(PTELogic.readPick('one two three four'), '', 'more than three words is not a word');
+  assert.equal(PTELogic.readPick('a'), '', 'a single letter is not a word');
+  assert.equal(PTELogic.readPick('He glanced at the clock and hurried out of the room before the meeting started'), '');
+});
+
 // The v51 upgrade changes when an item comes back, so the size of the "due
 // today" queue changes too. This pins that change: the same deterministic
 // learner runs through both schedulers for 60 days and the queues are compared.
@@ -856,7 +902,7 @@ test('mistake book overview counts every source and only lists what is due', () 
   Plan.missRecord(S, Plan.missKey('swt', 's1'), day);
   Plan.missRecord(S, Plan.missKey('wfd', 'future'), '2024-06-10');
   const overview = Plan.missOverview(S, '2024-06-10');
-  assert.equal(JSON.stringify(overview.groups), JSON.stringify({ quiz: 2, wfd: 2, rs: 1, ra: 1, swt: 1, spell: 0, sgd: 0, write: 0, speak: 0 }));
+  assert.equal(JSON.stringify(overview.groups), JSON.stringify({ quiz: 2, wfd: 2, rs: 1, ra: 1, swt: 1, spell: 0, sgd: 0, read: 0, write: 0, speak: 0 }));
   assert.equal(overview.total, 7);
   assert.equal(overview.due, 6);
   assert.equal(overview.dueRows.some(row => row.id === 'future'), false);
@@ -944,6 +990,8 @@ test('a wrong spelling enters the shared mistake book under source spell', () =>
   const S = { days: {}, learned: [] };
   assert.ok(Plan.MISS_SOURCES.indexOf('spell') >= 0, 'spell is a registered source');
   assert.equal(Plan.MISS_LABEL.spell, '拼写');
+  assert.ok(Plan.MISS_SOURCES.indexOf('read') >= 0, 'read is a registered source');
+  assert.equal(Plan.MISS_LABEL.read, '阅读收词');
   assert.equal(ctx.PTESpell.mark('colour', true, S), true);
   assert.equal(S.miss['spell:colour'].n, 1);
   assert.equal(S.miss['spell:colour'].due, Plan.addDays(Plan.localDate(new Date()), 1));
@@ -1196,7 +1244,7 @@ test('v46 wires the skeleton panels and the SGD drill into the PTE tab without t
   assert.match(weUi, /function weSkeleton/);
   assert.match(speakUi, /function swtSkeletonHtml/);
   assert.match(speakUi, /function diSkeletonHtml/);
-  assert.match(plan, /'sgd', 'write', 'speak'\]/);
+  assert.match(plan, /'sgd', 'read', 'write', 'speak'\]/);
   assert.match(plan, /sgd: 'SGD'/);
   assert.match(shell, /source==='sgd'/);
   // The v45 spelling module and its mistake-book source must still be there.
