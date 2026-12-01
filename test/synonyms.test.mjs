@@ -6,7 +6,7 @@ import vm from 'node:vm';
 
 const root = path.resolve(import.meta.dirname, '..');
 
-// The synonym bank grew in five appended content batches, none of which
+// The synonym bank grew in seven appended content batches, none of which
 // touches the groups that were already there:
 //   content/synonym-batch-1 — 25 semantic groups holding 97 headwords
 //   content/synonym-batch-2 — 25 semantic groups holding 96 headwords
@@ -15,6 +15,8 @@ const root = path.resolve(import.meta.dirname, '..');
 //   content/synonym-batch-5 — 25 semantic groups holding 100 headwords
 //   content/synonym-batch-6 — 25 semantic groups holding 100 headwords, all
 //     headwords taken from the 雅思听力场景词汇 collections (IELTS listening scenes)
+//   content/synonym-batch-7 — 75 semantic groups holding 300 headwords, again
+//     all from the 雅思听力场景词汇 collections and each group exactly 4 words
 // GROUPS_BEFORE is the count of groups that existed before batch 1.
 const GROUPS_BEFORE = 439;
 const BATCH1 = [
@@ -179,15 +181,94 @@ const BATCH6 = [
   ['appetizer', 'main course', 'dessert', 'refreshment'],
   ['vacancy', 'opening', 'applicant', 'interviewer']
 ];
+// Batch 7: the IELTS listening scene vocabulary again, 75 groups of 4 words.
+const BATCH7 = [
+  ['package tour', 'four-wheel-drive tour', 'observation tour', 'charity tour'],
+  ['bush walk', 'beach walk', 'bridge walk', 'cliff walk'],
+  ['outing', 'casual tour', 'special trip', 'explorer\'s trip'],
+  ['go camping', 'go fishing', 'bird-watching', 'survival course'],
+  ['kangaroo', 'ostrich', 'parrot', 'crocodile'],
+  ['reptile animal', 'domestic animal', 'wild animal', 'sea creature'],
+  ['reef', 'coral', 'marine life', 'underwater life'],
+  ['scenic spot', 'scenic resort', 'place of interest', 'main attraction'],
+  ['racing bicycle', 'touring bicycle', 'mountain bicycle', 'ordinary bicycle'],
+  ['single trip', 'round trip', 'return trip', 'length of trip'],
+  ['rear entrance', 'rear door', 'side door', 'entrance gate'],
+  ['sleeping bag', 'hiking boots', 'riding helmet', 'first-aid kit'],
+  ['essay', 'research paper', 'project', 'tutorial paper'],
+  ['enrolment', 'enrollment', 'registration', 'participation'],
+  ['drop out', 'dropout', 'play hooky', 'play truant'],
+  ['compulsory course', 'optional course', 'basic course', 'specialized course'],
+  ['course requirement', 'course description', 'course arrangement', 'teaching program'],
+  ['bachelor\'s degree', 'master\'s degree', 'degrees', 'associate bachelor'],
+  ['elementary education', 'secondary education', 'adult education', 'compulsory education'],
+  ['institution of higher education', 'comprehensive university', 'university of liberal arts', 'multiversity'],
+  ['mid-term exam', 'final exam', 'open-book exam', 'pop quiz'],
+  ['make-up examination', 'resit', 'exemption', 'credit hours'],
+  ['academic record', 'school report', 'report card', 'transcript'],
+  ['cheating', 'fabrication', 'falsification of records', 'double submission of papers'],
+  ['grants', 'fellowship', 'subsidy', 'monetary grants'],
+  ['board expenses', 'food allowance', 'living expenses', 'incidental expenses'],
+  ['handbook', 'prospectus', 'information package', 'welcome package'],
+  ['lecture theatre', 'lecture room', 'computer lab', 'art studio'],
+  ['student union building', 'campus theatre', 'dance studio', 'squash courts'],
+  ['outdoor sports', 'martial arts', 'aerobics', 'club'],
+  ['medical centre', 'college clinic', 'counseling centre', 'welfare officer'],
+  ['placement test', 'multiple choice questions', 'subjective test', 'objective test'],
+  ['campus clinic', 'community clinic', 'community hospital', 'mental hospital'],
+  ['practitioner', 'nurse', 'warden', 'health expert'],
+  ['check up', 'dental care', 'take one\'s blood pressure', 'take one\'s temperature'],
+  ['see a doctor', 'send for a doctor', 'make an appointment', 'give a prescription'],
+  ['have a stomachache', 'have a sore throat', 'have a headache', 'have a toothache'],
+  ['have a fever', 'high temperature', 'feel chilly', 'feel dizzy'],
+  ['have a cough', 'stuffed nose', 'have a stuffed nose', 'phlegm'],
+  ['vomit', 'throw up', 'puke', 'nauseate'],
+  ['insomnia', 'sleeplessness', 'drowsiness', 'homesickness'],
+  ['tablet', 'mixture', 'cold cure', 'febrifuge'],
+  ['circulation desk', 'loan desk', 'return area', 'reference section'],
+  ['self-taught room', 'typewriter room', 'audio-visual resource centre', 'micro-computer lab'],
+  ['current issue', 'current magazines', 'bound periodical', 'local newspaper'],
+  ['get the hold of', 'put on a hold for', 'a telephone request', 'inter-library card'],
+  ['be due', 'date of expiry', 'loan period', 'two-week extension'],
+  ['audio player', 'video player', 'headphone', 'audio lab'],
+  ['magnetize', 'demagnetize', 'magnetically coded', 'identification card'],
+  ['plump', 'stout', 'stocky', 'overweight'],
+  ['well-built', 'broad-shouldered', 'slim and tall', 'tallish'],
+  ['medium-built', 'medium weight', 'average weight', 'below average'],
+  ['short hair', 'long hair', 'thick hair', 'brown hair'],
+  ['wavy', 'curly', 'dyed', 'bald'],
+  ['ponytail', 'pigtail', 'with plaits', 'swept back'],
+  ['beard', 'moustache', 'unshaven', 'clean-shaven'],
+  ['with a scar', 'a beauty-spot', 'with dimple', 'with spots'],
+  ['round', 'high cheekbones', 'double chin', 'forehead'],
+  ['big nose', 'long nose', 'straight nose', 'turned-up nose'],
+  ['bushy eyebrows', 'thin eyebrows', 'double eyelids', 'long eyelashes'],
+  ['a fork on the road', 'a t-road', 'clover-leaf junction', 'road junction'],
+  ['single line', 'double white lines', 'dual carriage-way', 'carriage-way'],
+  ['zebra stripes', 'traffic line marker', 'lane auxiliary', 'two-way traffic'],
+  ['traffic post', 'police box', 'traffic police', 'pantomime'],
+  ['guide post', 'speed limit', 'restricted stop', 'restricted waiting'],
+  ['caution pedestrian crossing', 'caution animals', 'road works', 'careless pedestrian'],
+  ['joint account', 'separate account', 'saving account', 'cash account'],
+  ['cash card', 'debit card', 'atm card', 'charge card'],
+  ['platinum card', 'classic card', 'value card', 'supplementary card'],
+  ['affinity card', 'co-branded card', 'corporate card', 'student card'],
+  ['annual fee', 'annual interest rate', 'interest free', 'no-interest loan'],
+  ['meeting room', 'seminar room', 'dining hall', 'ball room'],
+  ['representative', 'delegate', 'session chairman', 'organizer'],
+  ['opening speech', 'closing speech', 'agenda', 'session'],
+  ['canyon', 'cavern', 'channel', 'crest']
+];
 
-const BATCHES = [BATCH1, BATCH2, BATCH3, BATCH4, BATCH5, BATCH6];
+const BATCHES = [BATCH1, BATCH2, BATCH3, BATCH4, BATCH5, BATCH6, BATCH7];
 const BATCH1_WORDS = BATCH1.flat();
 const BATCH2_WORDS = BATCH2.flat();
 const BATCH3_WORDS = BATCH3.flat();
 const BATCH4_WORDS = BATCH4.flat();
 const BATCH5_WORDS = BATCH5.flat();
 const BATCH6_WORDS = BATCH6.flat();
-const BATCH_WORDS = [BATCH1_WORDS, BATCH2_WORDS, BATCH3_WORDS, BATCH4_WORDS, BATCH5_WORDS, BATCH6_WORDS];
+const BATCH7_WORDS = BATCH7.flat();
+const BATCH_WORDS = [BATCH1_WORDS, BATCH2_WORDS, BATCH3_WORDS, BATCH4_WORDS, BATCH5_WORDS, BATCH6_WORDS, BATCH7_WORDS];
 const BATCH_SETS = BATCH_WORDS.map(words => new Set(words));
 
 function load() {
@@ -205,7 +286,7 @@ const bank = new Set(WORDS.map(word => String(word.w).trim().toLowerCase()));
 
 // A group belongs to a batch when all of its items are that batch's headwords.
 const batchGroups = BATCH_SETS.map(set => SYNONYMS.groups.filter(group => group.items.every(item => set.has(String(item.w).toLowerCase()))));
-const [batch1Groups, batch2Groups, batch3Groups, batch4Groups, batch5Groups, batch6Groups] = batchGroups;
+const [batch1Groups, batch2Groups, batch3Groups, batch4Groups, batch5Groups, batch6Groups, batch7Groups] = batchGroups;
 const allBatchGroups = batchGroups.flat();
 
 // A sentence counts as using its headword when the headword appears as a whole
@@ -222,20 +303,22 @@ function checkComposition(groups, expected, label) {
   assert.deepEqual(actual, expected, label + ' group composition/order does not match the definition');
 }
 
-test('the six batches add exactly 150 groups and 593 headwords on top of the earlier ones', () => {
-  assert.equal(SYNONYMS.groups.length, GROUPS_BEFORE + BATCH1.length + BATCH2.length + BATCH3.length + BATCH4.length + BATCH5.length + BATCH6.length);
+test('the seven batches add exactly 225 groups and 893 headwords on top of the earlier ones', () => {
+  assert.equal(SYNONYMS.groups.length, GROUPS_BEFORE + BATCH1.length + BATCH2.length + BATCH3.length + BATCH4.length + BATCH5.length + BATCH6.length + BATCH7.length);
   assert.equal(batch1Groups.length, BATCH1.length);
   assert.equal(batch2Groups.length, BATCH2.length);
   assert.equal(batch3Groups.length, BATCH3.length);
   assert.equal(batch4Groups.length, BATCH4.length);
   assert.equal(batch5Groups.length, BATCH5.length);
   assert.equal(batch6Groups.length, BATCH6.length);
+  assert.equal(batch7Groups.length, BATCH7.length);
   assert.equal(BATCH1_WORDS.length, 97);
   assert.equal(BATCH2_WORDS.length, 96);
   assert.equal(BATCH3_WORDS.length, 100);
   assert.equal(BATCH4_WORDS.length, 100);
   assert.equal(BATCH5_WORDS.length, 100);
   assert.equal(BATCH6_WORDS.length, 100);
+  assert.equal(BATCH7_WORDS.length, 300);
   BATCH_WORDS.forEach((words, i) => {
     assert.equal(new Set(words).size, words.length, 'batch ' + (i + 1) + ' repeats a headword');
   });
@@ -247,15 +330,16 @@ test('the six batches add exactly 150 groups and 593 headwords on top of the ear
       seen.add(word);
     }
   }
-  assert.equal(seen.size, 593);
+  assert.equal(seen.size, 893);
   const itemCount = SYNONYMS.groups.reduce((sum, group) => sum + group.items.length, 0);
-  assert.equal(itemCount, 1080 + 97 + 96 + 100 + 100 + 100 + 100);
+  assert.equal(itemCount, 1080 + 97 + 96 + 100 + 100 + 100 + 100 + 300);
   assert.equal(batch1Groups.reduce((sum, group) => sum + group.items.length, 0), 97);
   assert.equal(batch2Groups.reduce((sum, group) => sum + group.items.length, 0), 96);
   assert.equal(batch3Groups.reduce((sum, group) => sum + group.items.length, 0), 100);
   assert.equal(batch4Groups.reduce((sum, group) => sum + group.items.length, 0), 100);
   assert.equal(batch5Groups.reduce((sum, group) => sum + group.items.length, 0), 100);
   assert.equal(batch6Groups.reduce((sum, group) => sum + group.items.length, 0), 100);
+  assert.equal(batch7Groups.reduce((sum, group) => sum + group.items.length, 0), 300);
   // the array only grows at the end; earlier groups are untouched
   assert.equal(SYNONYMS.groups[0].items[0].w, 'glance');
   assert.equal(SYNONYMS.groups[GROUPS_BEFORE - 1].items[0].w, 'crossing');
@@ -267,7 +351,9 @@ test('the six batches add exactly 150 groups and 593 headwords on top of the ear
   assert.equal(SYNONYMS.groups[GROUPS_BEFORE + BATCH1.length + BATCH2.length + BATCH3.length].items[0].w, 'colander');
   assert.equal(SYNONYMS.groups[GROUPS_BEFORE + BATCH1.length + BATCH2.length + BATCH3.length + BATCH4.length].items[0].w, 'fry');
   assert.equal(SYNONYMS.groups[GROUPS_BEFORE + BATCH1.length + BATCH2.length + BATCH3.length + BATCH4.length + BATCH5.length].items[0].w, 'abscess');
-  assert.equal(SYNONYMS.groups[SYNONYMS.groups.length - 1].items[0].w, 'vacancy');
+  assert.equal(SYNONYMS.groups[SYNONYMS.groups.length - 1].items[0].w, 'canyon');
+  assert.equal(SYNONYMS.groups[GROUPS_BEFORE + BATCH1.length + BATCH2.length + BATCH3.length + BATCH4.length + BATCH5.length + BATCH6.length - 1].items[0].w, 'vacancy');
+  assert.equal(SYNONYMS.groups[GROUPS_BEFORE + BATCH1.length + BATCH2.length + BATCH3.length + BATCH4.length + BATCH5.length + BATCH6.length].items[0].w, 'package tour');
 });
 
 test('every batch group is a real comparison with its own one-line rule', () => {
@@ -293,6 +379,12 @@ test('every batch group is a real comparison with its own one-line rule', () => 
     assert.ok(group.items.length <= 4, 'batch 6 must never hold more than four words');
     assert.equal(group.items.length, 4, group.items.map(item => item.w).join(','));
   }
+  // batch 7 keeps the same scene-vocabulary shape, and is four words throughout
+  for (const group of batch7Groups) {
+    assert.ok(group.items.length >= 3 && group.items.length <= 4, group.items.map(item => item.w).join(','));
+    assert.ok(group.items.length <= 4, 'batch 7 must never hold more than four words');
+    assert.equal(group.items.length, 4, group.items.map(item => item.w).join(','));
+  }
   // group composition must match the batch definition, order included
   checkComposition(batch1Groups, BATCH1, 'batch 1');
   checkComposition(batch2Groups, BATCH2, 'batch 2');
@@ -300,6 +392,7 @@ test('every batch group is a real comparison with its own one-line rule', () => 
   checkComposition(batch4Groups, BATCH4, 'batch 4');
   checkComposition(batch5Groups, BATCH5, 'batch 5');
   checkComposition(batch6Groups, BATCH6, 'batch 6');
+  checkComposition(batch7Groups, BATCH7, 'batch 7');
 });
 
 test('every batch item carries all seven fields, non-empty and in the right script', () => {
@@ -349,7 +442,7 @@ test('no headword is duplicated anywhere in groups or solos', () => {
     assert.equal(seen.has(key), false, 'duplicate headword: ' + key);
     seen.add(key);
   }
-  assert.equal(seen.size, 1080 + 97 + 96 + 100 + 100 + 100 + 100 + SYNONYMS.solos.length);
+  assert.equal(seen.size, 1080 + 97 + 96 + 100 + 100 + 100 + 100 + 300 + SYNONYMS.solos.length);
 });
 
 test('every example sentence actually uses its headword', () => {
@@ -395,4 +488,15 @@ test('every example sentence actually uses its headword', () => {
   assert.equal(containsHeadword('We spent the afternoon boating on the lake.', 'boating'), true);
   assert.equal(containsHeadword('The books on that shelf are for reference only.', 'for reference only'), true);
   assert.equal(containsHeadword('The sign says do not enter.', 'no entry'), false);
+  // batch-7 shapes: apostrophes inside a headword, hyphenated compounds, and a
+  // phrase whose verb part must not be inflected
+  assert.equal(containsHeadword('She set off on an explorer\'s trip up the valley.', 'explorer\'s trip'), true);
+  assert.equal(containsHeadword('He is studying for a bachelor\'s degree.', 'bachelor\'s degree'), true);
+  assert.equal(containsHeadword('The nurse took one\'s blood pressure at the desk.', 'take one\'s blood pressure'), false);
+  assert.equal(containsHeadword('They will take one\'s blood pressure before the jab.', 'take one\'s blood pressure'), true);
+  assert.equal(containsHeadword('Slow down at the a t-road ahead.', 'a t-road'), true);
+  assert.equal(containsHeadword('A clover-leaf junction joins the two motorways.', 'clover-leaf junction'), true);
+  assert.equal(containsHeadword('The bank offers a no-interest loan to students.', 'no-interest loan'), true);
+  assert.equal(containsHeadword('Patients who have a fever stay in bed.', 'have a fever'), true);
+  assert.equal(containsHeadword('She has a fever tonight.', 'have a fever'), false);
 });
