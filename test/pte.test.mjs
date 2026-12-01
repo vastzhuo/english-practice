@@ -741,6 +741,88 @@ test('a v50 mistake row migrates to FSRS fields without losing what is saved', (
   assert.ok(recalled.due > '2024-06-12');
 });
 
+// The v51 upgrade changes when an item comes back, so the size of the "due
+// today" queue changes too. This pins that change: the same deterministic
+// learner runs through both schedulers for 60 days and the queues are compared.
+// Measured when the FSRS scheduler landed (2026-12-02):
+//   3 misses/day, 60% correct -> fsrs 715 vs ladder 363 (x1.97), peaks 17 vs 11
+//   2 misses/day, 70% correct -> fsrs 438 vs ladder 354 (x1.24), peaks  9 vs  9
+//   3 misses/day, 80% correct -> fsrs 493 vs ladder 379 (x1.30), peaks  9 vs 10
+// So the queue grows with the failure rate, up to about double on a hard run.
+// The bands below are the guard against a future change quietly multiplying it.
+test('the FSRS due queue stays in the same ballpark as the v50 ladder', () => {
+  const Plan = planContext();
+
+  function simulate(newPerDay, correctPct) {
+    const keys = [];
+    for (let i = 0; i < 40; i++) keys.push(Plan.missKey('quiz', 'k' + i));
+    const answer = (index, dayIndex) => ((index * 7 + dayIndex * 3) % 10) < correctPct;
+    const gap = n => (n <= 1 ? 1 : n === 2 ? 3 : 7);
+
+    // FSRS
+    const S = { days: {}, learned: [] };
+    let fsrsTotal = 0;
+    let fsrsPeak = 0;
+    let day = '2024-06-01';
+    for (let d = 0; d < 60; d++) {
+      for (let j = 0; j < newPerDay; j++) Plan.missRecord(S, keys[(d * 7 + j) % 40], day);
+      const due = Plan.missingToday(S, day);
+      fsrsTotal += due.length;
+      fsrsPeak = Math.max(fsrsPeak, due.length);
+      due.forEach(row => {
+        const index = keys.indexOf(row.key);
+        if (answer(index, d)) Plan.missOk(S, row.key, day);
+        else Plan.missRecord(S, row.key, day);
+      });
+      day = Plan.addDays(day, 1);
+    }
+
+    // v50 ladder, reimplemented here so the comparison does not depend on the
+    // legacy exports having stayed untouched.
+    const rows = {};
+    const miss = (key, date) => {
+      const row = rows[key] || { n: 0 };
+      row.n += 1;
+      row.last = date;
+      row.due = Plan.addDays(date, gap(row.n));
+      row.ok = 0;
+      rows[key] = row;
+    };
+    const good = key => {
+      const row = rows[key];
+      row.ok = (row.ok || 0) + 1;
+      if (row.ok >= 2) delete rows[key];
+    };
+    let ladderTotal = 0;
+    let ladderPeak = 0;
+    let date = '2024-06-01';
+    for (let d = 0; d < 60; d++) {
+      for (let j = 0; j < newPerDay; j++) miss(keys[(d * 7 + j) % 40], date);
+      const due = Object.keys(rows).filter(key => rows[key].due <= date);
+      ladderTotal += due.length;
+      ladderPeak = Math.max(ladderPeak, due.length);
+      due.forEach(key => {
+        const index = keys.indexOf(key);
+        if (answer(index, d)) good(key);
+        else miss(key, date);
+      });
+      date = Plan.addDays(date, 1);
+    }
+    return { fsrsTotal, ladderTotal, fsrsPeak, ladderPeak, ratio: fsrsTotal / ladderTotal };
+  }
+
+  const mild = simulate(2, 7);
+  assert.ok(mild.ratio >= 0.9 && mild.ratio <= 1.6, `a steady learner stays close to the old queue (x${mild.ratio.toFixed(2)})`);
+  assert.ok(mild.fsrsPeak <= mild.ladderPeak + 4, 'the daily peak does not balloon on a steady learner');
+
+  const hard = simulate(3, 6);
+  assert.ok(hard.ratio >= 1.0 && hard.ratio <= 2.2, `a struggling learner queues more, but bounded (x${hard.ratio.toFixed(2)})`);
+  assert.ok(hard.fsrsPeak <= 30, 'the daily queue stays a size a person can clear');
+
+  const mixed = simulate(3, 8);
+  assert.ok(mixed.ratio >= 0.9 && mixed.ratio <= 1.6, `a strong learner is not punished by the scheduler (x${mixed.ratio.toFixed(2)})`);
+});
+
 test('mistake book overview counts every source and only lists what is due', () => {
   const Plan = planContext();
   const S = { days: {}, learned: [] };
