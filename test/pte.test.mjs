@@ -808,6 +808,19 @@ test('reading picks only accept a short English selection', () => {
   assert.equal(PTELogic.readPick('He glanced at the clock and hurried out of the room before the meeting started'), '');
 });
 
+test('a collected word already in the book from another source is not added twice', () => {
+  const Plan = planContext();
+  const S = { days: {}, learned: [] };
+  Plan.missRecord(S, Plan.missKey('quiz', 'glance'), '2024-06-10');
+  const res = Plan.missCollect(S, Plan.missKey('read', 'glance'), '2024-06-11');
+  assert.equal(res.existed, true, 'the word is already in the book');
+  assert.equal(res.cross, true, 'it came from a different source');
+  assert.equal(res.source, 'quiz');
+  assert.equal(Object.keys(S.miss).length, 1, 'no second row for the same word');
+  assert.equal(S.miss['quiz:glance'].n, 1, 'the quiz row is untouched');
+  assert.equal(S.miss['read:glance'], undefined);
+});
+
 // The v51 upgrade changes when an item comes back, so the size of the "due
 // today" queue changes too. This pins that change: the same deterministic
 // learner runs through both schedulers for 60 days and the queues are compared.

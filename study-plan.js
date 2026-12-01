@@ -399,7 +399,19 @@
     if (!k) return null;
     const bag = missEnsure(S);
     if (bag[k]) {
-      return { key: k, existed: true, n: bag[k].n, due: bag[k].due, last: bag[k].last };
+      return { key: k, existed: true, cross: false, n: bag[k].n, due: bag[k].due, last: bag[k].last };
+    }
+    // The same word may already sit in the book from another source (a quiz miss
+    // and a reading pick are different keys). Adding a second row for one word
+    // would double-count it, so the existing row wins and the caller says so.
+    const word = missIdOf(k);
+    const twin = Object.keys(bag).filter(other => other !== k && missIdOf(other) === word);
+    if (twin.length) {
+      const hit = bag[twin[0]];
+      return {
+        key: twin[0], existed: true, cross: true, n: hit.n, due: hit.due, last: hit.last,
+        source: missSourceOf(twin[0])
+      };
     }
     const day = isDate(date) ? date : localDate(new Date());
     const note = missDetail(detail);
@@ -414,7 +426,7 @@
     if (note.fix) row.fix = note.fix;
     bag[k] = row;
     return {
-      key: k, existed: false, n: 0, last: day, due: row.due, ok: 0,
+      key: k, existed: false, cross: false, n: 0, last: day, due: row.due, ok: 0,
       s: row.s, d: row.d, state: row.state, wr: 0,
       why: row.why || '', fix: row.fix || ''
     };
