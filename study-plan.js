@@ -247,6 +247,13 @@
   const MISS_STATE_RELEARNING = 3;
   const MISS_RATING_AGAIN = 1;
   const MISS_RATING_GOOD = 3;
+  // A card that has been wrong four times in a row keeps a stability of a few
+  // hours, so FSRS alone would hand it back every single day. That is a grind,
+  // not extra practice, so the book puts the card down for two days and says so
+  // in its row. The formula is untouched: this only overrides the "again" due
+  // date, and one correct answer clears the streak again.
+  const MISS_COOLDOWN_AFTER = 4;
+  const MISS_COOLDOWN_DAYS = 2;
 
   function clamp(value, low, high) {
     return Math.min(Math.max(value, low), high);
@@ -295,6 +302,10 @@
     row.reps = reps > 0 ? reps : Math.max(1, Math.round(Number(row.n)) || 1);
     const lapses = Math.round(Number(row.lapses));
     row.lapses = lapses > 0 ? lapses : Math.max(0, (Math.round(Number(row.n)) || 1) - 1);
+    // A v50 row never recorded how many times in a row it was wrong, so start the
+    // streak at zero: an old row is not put in cooldown on the first new miss.
+    const wr = Math.round(Number(row.wr));
+    row.wr = wr > 0 ? wr : 0;
     return row;
   }
 
@@ -360,7 +371,8 @@
         d: Number(row.d) || 0,
         state: row.state,
         reps: Number(row.reps) || 0,
-        lapses: Number(row.lapses) || 0
+        lapses: Number(row.lapses) || 0,
+        wr: Number(row.wr) || 0
       });
       const why = typeof row.why === 'string' ? missText(row.why) : '';
       const fix = typeof row.fix === 'string' ? missText(row.fix) : '';
@@ -388,7 +400,7 @@
         state: MISS_STATE_LEARNING,
         s: round3(fsrsInitStability(MISS_RATING_AGAIN)),
         d: round3(fsrsInitDifficulty(MISS_RATING_AGAIN)),
-        reps: 1, lapses: 0
+        reps: 1, lapses: 0, wr: 1
       };
     } else {
       const elapsed = Math.max(0, dayDiff(old.last, day) || 0);
@@ -400,13 +412,16 @@
       const nextStability = relapsed
         ? fsrsForgetStability(old.d, Math.max(old.s, 0.1), retrievability)
         : Math.min(Math.max(old.s, 0.1), fsrsInitStability(MISS_RATING_AGAIN));
+      const streak = (old.wr || 0) + 1;
       row = {
-        n: n, last: day, due: addDays(day, 1), ok: 0,
+        n: n, last: day, ok: 0,
+        due: addDays(day, streak >= MISS_COOLDOWN_AFTER ? MISS_COOLDOWN_DAYS : 1),
         state: relapsed ? MISS_STATE_RELEARNING : old.state,
         s: round3(Math.max(nextStability, 0.1)),
         d: round3(fsrsNextDifficulty(old.d, MISS_RATING_AGAIN)),
         reps: (old.reps || 0) + 1,
-        lapses: (old.lapses || 0) + (relapsed ? 1 : 0)
+        lapses: (old.lapses || 0) + (relapsed ? 1 : 0),
+        wr: streak
       };
     }
     // An old note survives a re-record that carries no new note (e.g. a plain
@@ -416,13 +431,14 @@
     bag[k] = row;
     return {
       key: k, n: row.n, last: row.last, due: row.due, ok: 0,
-      s: row.s, d: row.d, state: row.state,
+      s: row.s, d: row.d, state: row.state, wr: row.wr || 0,
       why: row.why || '', fix: row.fix || ''
     };
   }
   // A good answer on an item that is in the book. FSRS recomputes stability from
   // the elapsed days, so a quick correct answer and a late one schedule
-  // differently. Two in a row still retires the item.
+  // differently. Two in a row still retires the item, and one correct answer
+  // clears the wrong streak (so a cooldown row gets a fresh start).
   function missOk(S, key, date) {
     const k = String(key == null ? '' : key);
     const bag = missEnsure(S);
@@ -430,6 +446,7 @@
     if (!row) return '';
     const day = isDate(date) ? date : localDate(new Date());
     row.ok = (row.ok || 0) + 1;
+    row.wr = 0;
     if (row.ok >= 2) {
       delete bag[k];
       return 'resolved';
@@ -467,6 +484,7 @@
         state: row.state == null ? MISS_STATE_REVIEW : row.state,
         reps: row.reps || 0,
         lapses: row.lapses || 0,
+        wr: row.wr || 0,
         why: row.why || '',
         fix: row.fix || ''
       };
@@ -613,6 +631,8 @@
     MISS_SOURCES: MISS_SOURCES,
     MISS_LABEL: MISS_LABEL,
     MISS_NOTE_MAX: MISS_NOTE_MAX,
+    MISS_COOLDOWN_AFTER: MISS_COOLDOWN_AFTER,
+    MISS_COOLDOWN_DAYS: MISS_COOLDOWN_DAYS,
     addDays: addDays,
     missKey: missKey,
     missGap: missGap,

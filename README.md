@@ -171,6 +171,12 @@ row's first stability, its difficulty starts neutral, and the saved due date is
 kept, so upgrading never loses or jumps a review. `missGap()` and `missDue()` stay
 exported for that migration path.
 
+**Cooldown (v52).** A card missed four times in a row keeps such a small stability
+that FSRS alone would return it every day. That is a grind rather than practice,
+so the fourth consecutive miss parks the row for **two days** and the mistake book
+says 「这题先放一放，隔两天再来」. The FSRS formula is untouched: only the
+"again" due date is overridden, and one correct answer clears the streak.
+
 ### Pull requests
 
 One logical change per PR, with a test in `test/pte.test.mjs` for every
