@@ -122,7 +122,8 @@ function missBook(){
   const rows=ov.rows.slice(0,12).map(row=>{
     const dueLabel=row.due<=TK?'今天到期':row.due+' 到期';
     const note=(row.why?'<div class="miss-why">失分：'+esc(row.why)+'</div>':'')+(row.fix?'<div class="miss-fix">改进：'+esc(row.fix)+'</div>':'');
-    return `<div class="miss-row"><div class="miss-main"><span class="miss-tag">${esc(StudyPlan.MISS_LABEL[row.source]||row.source)}</span>${esc(missRowText(row))}</div>${note}<small>错 ${row.n} 次 · ${dueLabel}${row.ok?' · 已答对 '+row.ok+' 次':''}</small><button class="btn alt half" data-miss-go="${esc(row.key)}">去练</button></div>`
+    const rest=(StudyPlan.MISS_COOLDOWN_AFTER&&row.wr>=StudyPlan.MISS_COOLDOWN_AFTER)?'<div class="miss-rest">这题先放一放，隔两天再来</div>':'';
+    return `<div class="miss-row"><div class="miss-main"><span class="miss-tag">${esc(StudyPlan.MISS_LABEL[row.source]||row.source)}</span>${esc(missRowText(row))}</div>${note}${rest}<small>错 ${row.n} 次 · ${dueLabel}${row.ok?' · 已答对 '+row.ok+' 次':''}</small><button class="btn alt half" data-miss-go="${esc(row.key)}">去练</button></div>`
   }).join('');
   const more=ov.rows.length>12?'<small>只列最早到期的 12 题，其余还在错题本里。</small>':'';
   return head+`<p>共 <b>${ov.total}</b> 题，今天到期 <b>${ov.due}</b> 题。</p><div class="miss-chips">${chips}</div><p class="miss-note">答错当天记为「忘了」，第二天必回；答对一次就按你这题的历史重新算下次日期（越熟隔越久，越难回得越早），连续答对 2 次移出。有 Quiz 错题时「只刷今日到期」进入只考这些词的选择题；只有 PTE 错题时跳到对应模块并把这题置顶。</p><button class="btn" id="missDue" ${ov.due?'':'disabled'}>只刷今日到期（${ov.due}）</button>${allQuiz?`<button class="btn alt" id="missQuizAll">Quiz 错题全部重练（${allQuiz}）</button>`:''}<div class="miss-list">${rows}</div>${more}</div>`

@@ -692,7 +692,8 @@ test('mistake book schedules with FSRS, retires after two correct answers and fi
   assert.equal(third.due, '2024-06-21');
   const fourth = Plan.missRecord(S, key, '2024-06-28');
   assert.equal(fourth.n, 4);
-  assert.equal(fourth.due, '2024-06-29');
+  assert.equal(fourth.due, '2024-06-30', 'the fourth wrong in a row puts the card down for two days');
+  assert.equal(fourth.wr, 4);
   assert.ok(fourth.d >= third.d && third.d >= second.d, 'difficulty never drops on failures');
 
   // Two good answers in a row retire the item; one wrong answer resets the count.
@@ -739,6 +740,26 @@ test('a v50 mistake row migrates to FSRS fields without losing what is saved', (
   assert.equal(recalled.state, 2);
   assert.ok(recalled.s > lapse.s, 'recall grows stability again');
   assert.ok(recalled.due > '2024-06-12');
+});
+
+test('a card missed four times in a row gets a two-day cooldown instead of coming back every day', () => {
+  const Plan = planContext();
+  assert.equal(Plan.MISS_COOLDOWN_AFTER, 4);
+  assert.equal(Plan.MISS_COOLDOWN_DAYS, 2);
+  const S = { days: {}, learned: [] };
+  const key = Plan.missKey('quiz', 'stubborn');
+  const dues = ['2024-06-01', '2024-06-02', '2024-06-03', '2024-06-04']
+    .map(day => Plan.missRecord(S, key, day).due);
+  assert.deepEqual(dues.slice(0, 3), ['2024-06-02', '2024-06-03', '2024-06-04'], 'the first three misses are due tomorrow');
+  assert.equal(dues[3], '2024-06-06', 'the fourth miss parks the card for two days');
+  assert.equal(S.miss[key].wr, 4);
+  assert.equal(Plan.missRows(S)[0].wr, 4, 'the row carries the streak so the UI can explain the cooldown');
+  // One correct answer clears the streak, so the next miss is back to tomorrow.
+  Plan.missOk(S, key, '2024-06-06');
+  assert.equal(S.miss[key].wr, 0);
+  const again = Plan.missRecord(S, key, '2024-06-08');
+  assert.equal(again.due, '2024-06-09');
+  assert.equal(again.wr, 1);
 });
 
 // The v51 upgrade changes when an item comes back, so the size of the "due
