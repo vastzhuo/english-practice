@@ -193,6 +193,16 @@ its chip is separate from the exercise sources, so a later statistics pass over
 mistakes never counts self-picked words. The first real wrong answer turns it into
 a normal mistake row.
 
+**WFD makeup drill (v58).** After a wrong dictation, a button offers to re-type
+**only the words that were missed** — not the whole sentence, not every word. Extra
+words the learner added are ignored, because re-typing them would teach the wrong
+thing. The drill is optional and adding it does not change the default flow: skip
+the button and the dictation is scored exactly as before. Finishing the drill
+appends one line 「补敲完成」 to the row's `why` through `missAnnotate()` (it does not
+touch `n`, the due date or the stability), and the sentence is then re-sat once. A
+clean re-sit is an ordinary `missOk()`: the row **stays** in the book with a longer
+FSRS interval, and only the second consecutive correct answer retires it.
+
 ### Pull requests
 
 One logical change per PR, with a test in `test/pte.test.mjs` for every

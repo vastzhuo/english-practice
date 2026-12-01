@@ -518,6 +518,29 @@ function vocabHtml(article) {
   return note + (rows || '<p>这篇还没有词表。</p>');
 }
 
+// WFD makeup drill: optional, and it never changes the default answer path. It
+// lists exactly the words that were missed; each one has to be typed correctly,
+// then the sentence is re-sat once.
+function makeupState() {
+  return PTE_PLAY.makeup || (PTE_PLAY.makeup = { words: [], typed: [], done: false });
+}
+function makeupPanel(item) {
+  const misses = (typeof PTELogic !== 'undefined' && PTELogic.wfdMakeup)
+    ? PTELogic.wfdMakeup(item.text, PTE_PLAY.heard || '')
+    : [];
+  const st = makeupState();
+  const active = st.item === item.id && st.words.length;
+  if (!active) {
+    if (!misses.length) return '';
+    return `<div class="card pte-makeup"><p class="pte-tip">漏了 ${misses.length} 个词。可以只补敲这几个词，再重考整句（可选）。</p><button type="button" class="btn alt" data-pte-act="makeup-start" data-id="${esc(item.id)}">补敲漏掉的 ${misses.length} 个词</button></div>`;
+  }
+  const next = st.words.find((word, i) => !st.typed[i]);
+  if (!next) {
+    return `<div class="card pte-makeup"><p class="pte-tip">${st.words.length} 个词都敲对了。现在重考整句一遍。</p><button type="button" class="btn" data-pte-act="makeup-resit" data-id="${esc(item.id)}">重考整句</button></div>`;
+  }
+  const progress = st.words.map((word, i) => (st.typed[i] ? `<span class="pte-ok">${esc(word)}</span>` : '<span class="pte-pending">…</span>')).join(' ');
+  return `<div class="card pte-makeup"><p class="pte-tip">补敲第 ${st.typed.filter(Boolean).length + 1}/${st.words.length} 个词：${progress}</p><input id="pteMakeupWord" class="pte-box" placeholder="敲这个词" value=""><button type="button" class="btn" data-pte-act="makeup-check" data-id="${esc(item.id)}">对这一个词</button></div>`;
+}
 function viewWfd(st) {
   const order = slotOrder('wfd', pteWfdPool(), st.wfdOrd);
   const mini = `<div class="pte-mini"><button type="button" data-pte-act="wfd-view" data-view="dict" class="${st.wfdView !== 'list' ? 'on' : ''}">听写</button><button type="button" data-pte-act="wfd-view" data-view="list" class="${st.wfdView === 'list' ? 'on' : ''}">列表</button></div>`;
@@ -536,7 +559,7 @@ function viewWfd(st) {
   const item = pin || order[PTE_PLAY.wfdIdx];
   if (!item) return head + '<div class="card"><p>这个分类里没有句子。</p></div>';
   const on = !!st.wfdMem[item.id];
-  const answer = PTE_PLAY.revealed ? `${bigLine(item.text)}${diffBlock(item.text, PTE_PLAY.heard)}<button type="button" class="btn ${on ? 'done' : 'alt'}" data-pte-act="mem" data-bag="wfd" data-id="${esc(item.id)}">${on ? '✓ 已掌握' : '标记已掌握'}</button><button type="button" class="btn" data-pte-act="wfd-next">下一句</button>` : `<textarea id="pteHeard" class="pte-box" placeholder="在这里写下听到的句子"></textarea><button type="button" class="btn" data-pte-act="check">对答案</button>`;
+  const answer = PTE_PLAY.revealed ? `${bigLine(item.text)}${diffBlock(item.text, PTE_PLAY.heard)}${makeupPanel(item)}<button type="button" class="btn ${on ? 'done' : 'alt'}" data-pte-act="mem" data-bag="wfd" data-id="${esc(item.id)}">${on ? '✓ 已掌握' : '标记已掌握'}</button><button type="button" class="btn" data-pte-act="wfd-next">下一句</button>` : `<textarea id="pteHeard" class="pte-box" placeholder="在这里写下听到的句子"></textarea><button type="button" class="btn" data-pte-act="check">对答案</button>`;
   return head + (pin ? pteFocusNote('wfd') : '') + `<div class="card"><div class="pte-kicker">${pin ? '错题本定位' : '第 ' + (PTE_PLAY.wfdIdx + 1) + '/' + order.length} · 题号 ${item.sourceNumber} · ${esc(item.category)}</div><button type="button" class="btn" data-pte-act="play-wfd"${pteSayAttr()}>播放</button>${answer}</div>`;
 }
 function viewRs(st) {
@@ -709,6 +732,7 @@ function onPteClick(e) {
   }
   if (act === 'check') {
     PTE_PLAY.heard = ($('pteHeard') && $('pteHeard').value) || '';
+    PTE_PLAY.makeup = null;
     PTE_PLAY.revealed = true;
     const item = pteWfdCurrent(st);
     if (item) {
@@ -722,7 +746,39 @@ function onPteClick(e) {
     pteRefresh(true);
     return;
   }
-  if (act === 'wfd-next') { PTE_PLAY.focus = null; advance('wfd'); pteRefresh(true); return; }
+  if (act === 'makeup-start') {
+    const item = pteWfdCurrent(st);
+    if (!item) return;
+    const words = (typeof PTELogic !== 'undefined' && PTELogic.wfdMakeup) ? PTELogic.wfdMakeup(item.text, PTE_PLAY.heard || '') : [];
+    PTE_PLAY.makeup = { item: item.id, words: words, typed: words.map(() => false) };
+    pteRefresh(true);
+    return;
+  }
+  if (act === 'makeup-check') {
+    const item = pteWfdCurrent(st);
+    const mk = PTE_PLAY.makeup;
+    if (!item || !mk || !mk.words.length || typeof PTELogic === 'undefined' || !PTELogic.wfdWordOk) return;
+    const box = $('pteMakeupWord');
+    const index = mk.typed.findIndex(done => !done);
+    if (index < 0) return;
+    if (PTELogic.wfdWordOk(mk.words[index], box ? box.value : '')) {
+      mk.typed[index] = true;
+      if (mk.typed.every(Boolean) && typeof StudyPlan !== 'undefined' && StudyPlan.missAnnotate && typeof S !== 'undefined') {
+        StudyPlan.missAnnotate(S, StudyPlan.missKey('wfd', item.id), '补敲完成');
+        save();
+      }
+    }
+    pteRefresh(true);
+    return;
+  }
+  if (act === 'makeup-resit') {
+    PTE_PLAY.makeup = null;
+    PTE_PLAY.heard = '';
+    PTE_PLAY.revealed = false;
+    pteRefresh(true);
+    return;
+  }
+  if (act === 'wfd-next') { PTE_PLAY.focus = null; PTE_PLAY.makeup = null; advance('wfd'); pteRefresh(true); return; }
   if (act === 'rs-next') { PTE_PLAY.focus = null; advance('rs'); pteRefresh(true); return; }
   if (act === 'mask') { PTE_PLAY.mask[b.dataset.id] = !PTE_PLAY.mask[b.dataset.id]; pteRefresh(true); return; }
   if (act === 'open') { PTE_PLAY.readId = b.dataset.id; PTE_PLAY.deck = null; PTE_PLAY.readPicked = ''; PTE_PLAY.readResult = ''; bindReadSelection(); pteRefresh(false); return; }
@@ -756,9 +812,9 @@ function onPteClick(e) {
     });
     if (res && !res.existed) save();
     if (!res) setResult('没记下：这次收词没有成功。', word);
-    else if (res.existed && res.cross) setResult(`「${word}」已在错题本里（来源「${StudyPlan.MISS_LABEL[res.source] || res.source}」），不重复添加。`, '');
-    else if (res.existed) setResult(`「${word}」已在错题本里，不重复添加。`, '');
-    else setResult(`已收：「${word}」，明天第一次复习。`, '');
+    else if (res.existed && res.cross) setResult(`「${word}」已在错题本里（来源「${StudyPlan.MISS_LABEL[res.source] || res.source}」），不重复添加。`, word);
+    else if (res.existed) setResult(`「${word}」已在错题本里，不重复添加。`, word);
+    else setResult(`已收：「${word}」，明天第一次复习。`, word);
     return;
   }
   if (act === 'flow-go') { flowStart(Number(b.dataset.step)); return; }

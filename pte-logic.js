@@ -144,6 +144,36 @@
     return { tokens: out, score: n ? Math.round(100 * ok / n) : 0 };
   }
 
+  // WFD makeup: after a dictation attempt only the words the learner actually
+  // missed are re-typed (not the whole sentence, not every word). Extra words the
+  // learner added are ignored - retyping them would teach the wrong thing.
+  function wfdMakeup(expected, heard) {
+    const diff = diffWords(expected, heard);
+    const seen = new Set();
+    const words = [];
+    diff.tokens.forEach(token => {
+      if (token.t !== 'miss') return;
+      const word = String(token.w || '');
+      const key = word.toLowerCase();
+      if (!key || seen.has(key)) return;
+      seen.add(key);
+      words.push(word);
+    });
+    return words;
+  }
+
+  function wfdWordOk(word, input) {
+    const clean = value => String(value == null ? '' : value)
+      .replace(/\u2019/g, "'")
+      .replace(/[^A-Za-z'\- ]+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .toLowerCase();
+    const want = clean(word);
+    const got = clean(input);
+    return Boolean(want) && want === got;
+  }
+
   function tagSet(list, kind) {
     return (list || []).map(item => Object.assign({}, item, { driveSet: kind }));
   }
@@ -622,6 +652,8 @@
     runLoop: runLoop,
     ensureState: ensureState,
     diffWords: diffWords,
+    wfdMakeup: wfdMakeup,
+    wfdWordOk: wfdWordOk,
     drivePool: drivePool,
     vocabSource: vocabSource,
     readPick: readPick,

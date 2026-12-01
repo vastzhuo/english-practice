@@ -514,6 +514,18 @@
     row.due = addDays(day, fsrsInterval(row.s));
     return 'kept';
   }
+  // Append a note to a row without touching its schedule, counts or stability.
+  // Used when the learner finishes the WFD "type the missed words" drill: the row
+  // is still the same mistake, only its why gains one line.
+  function missAnnotate(S, key, note) {
+    const k = String(key == null ? '' : key);
+    const bag = missEnsure(S);
+    const row = bag[k];
+    const text = missText(note);
+    if (!row || !text) return false;
+    row.why = row.why ? missText(row.why + '；' + text) : text;
+    return true;
+  }
   function missResolve(S, key) {
     const k = String(key == null ? '' : key);
     const bag = missEnsure(S);
@@ -694,6 +706,7 @@
     missDue: missDue,
     missEnsure: missEnsure,
     missCollect: missCollect,
+    missAnnotate: missAnnotate,
     missRecord: missRecord,
     missOk: missOk,
     missResolve: missResolve,

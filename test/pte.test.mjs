@@ -821,6 +821,35 @@ test('a collected word already in the book from another source is not added twic
   assert.equal(S.miss['read:glance'], undefined);
 });
 
+test('the WFD makeup drill asks only for the words that were missed', () => {
+  const { PTELogic } = load();
+  const expected = 'Students need a plan before the exam starts';
+  assert.equal(JSON.stringify(PTELogic.wfdMakeup(expected, 'Students need before the starts')), JSON.stringify(['a', 'plan', 'exam']));
+  assert.equal(JSON.stringify(PTELogic.wfdMakeup(expected, expected)), '[]', 'a clean attempt needs no drill');
+  assert.equal(JSON.stringify(PTELogic.wfdMakeup(expected, expected + ' okay')), '[]', 'extra words are not re-typed');
+  assert.equal(PTELogic.wfdWordOk('plan', ' Plan '), true);
+  assert.equal(PTELogic.wfdWordOk('plan', 'plans'), false);
+  assert.equal(PTELogic.wfdWordOk("don't", 'Don\u2019t'), true);
+  assert.equal(PTELogic.wfdWordOk('', ''), false);
+});
+
+test('finishing the makeup drill annotates the row without rescheduling or recounting it', () => {
+  const Plan = planContext();
+  const S = { days: {}, learned: [] };
+  const key = Plan.missKey('wfd', '123061');
+  const first = Plan.missRecord(S, key, '2024-06-10');
+  assert.equal(Plan.missAnnotate(S, key, '补敲完成'), true);
+  assert.equal(S.miss[key].n, 1, 'the mistake count is unchanged');
+  assert.equal(S.miss[key].due, first.due, 'the due date is unchanged');
+  assert.equal(S.miss[key].why, '补敲完成');
+  // A clean re-sit keeps the row on the first correct answer (it retires after two)
+  // and pushes the due date out through FSRS.
+  assert.equal(Plan.missOk(S, key, '2024-06-12'), 'kept');
+  assert.equal(S.miss[key].ok, 1);
+  assert.ok(S.miss[key].due > '2024-06-12', 'the interval grows after a clean re-sit');
+  assert.equal(Plan.missAnnotate(S, 'wfd:nope', 'x'), false);
+});
+
 // The v51 upgrade changes when an item comes back, so the size of the "due
 // today" queue changes too. This pins that change: the same deterministic
 // learner runs through both schedulers for 60 days and the queues are compared.
