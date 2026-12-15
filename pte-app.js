@@ -383,7 +383,7 @@ function pteVoiceLine() {
 }
 function pteModes(st) {
   const btn = (id, label) => `<button type="button" data-pte-act="mode" data-mode="${id}" class="${st.mode === id ? 'on' : ''}">${label}</button>`;
-  return `<div class="pte-sub">${btn('wfd', 'WFD')}${btn('rs', 'RS')}${btn('read', '阅读')}${btn('we', 'WE')}${btn('sst', 'SST')}${btn('ra', 'RA')}${btn('di', 'DI')}${btn('swt', 'SWT')}${btn('sgd', 'SGD')}${btn('spell', '拼写')}${btn('drive', '开车')}<button type="button" class="pte-voice-btn" data-pte-act="voice-check">🔊 声音自检</button></div>${pteVoiceLine()}`;
+  return `<div class="pte-sub">${btn('wfd', 'WFD')}${btn('rs', 'RS')}${btn('read', '阅读')}${btn('we', 'WE')}${btn('sst', 'SST')}${btn('ra', 'RA')}${btn('di', 'DI')}${btn('swt', 'SWT')}${btn('sgd', 'SGD')}${btn('spell', '拼写')}${btn('drive', '开车')}${btn('mock', '模考')}<button type="button" class="pte-voice-btn" data-pte-act="voice-check">🔊 声音自检</button></div>${pteVoiceLine()}`;
 }
 function slotOrder(slot, items, ord) {
   const key = slot + '|' + ord + '|' + items.map(item => item.id).join('.');
@@ -564,8 +564,8 @@ function viewWfd(st) {
 }
 function viewRs(st) {
   const list = pteRsList();
-  const mini = `<div class="pte-mini"><button type="button" data-pte-act="rs-view" data-view="practice" class="${st.rsView !== 'list' ? 'on' : ''}">跟读</button><button type="button" data-pte-act="rs-view" data-view="list" class="${st.rsView === 'list' ? 'on' : ''}">列表</button></div>`;
-  const head = `${pteModes(st)}<div class="card"><b>周二真题预测 50 句</b><p>Repeat Sentence，${list.length} 句。句子按原表照录。每天练这一套：先听，再大声复述，大字一直显示。</p><p>已练习 ${pteMemCount(list, st.rsMem)}/${list.length}</p>${mini}</div>`;
+  const mini = `<div class="pte-mini"><button type="button" data-pte-act="rs-view" data-view="practice" class="${st.rsView === 'practice' ? 'on' : ''}">跟读</button><button type="button" data-pte-act="rs-view" data-view="exam" class="${st.rsView === 'exam' ? 'on' : ''}">考试模式（隐藏原文）</button><button type="button" data-pte-act="rs-view" data-view="list" class="${st.rsView === 'list' ? 'on' : ''}">列表</button></div>`;
+  const head = `${pteModes(st)}<div class="card"><b>Repeat Sentence 复述</b><p>共 ${list.length} 句（周二预测 50 句 + 自制练习句）。跟读模式大字一直显示；考试模式和真考一样只听不看，复述完再揭晓原文对照。</p><p>已练习 ${pteMemCount(list, st.rsMem)}/${list.length}</p>${mini}</div>`;
   if (!list.length) return head + '<div class="card"><p>这套复述句子还没有载入。</p></div>';
   if (st.rsView === 'list') {
     const pin = pteFocusPin('rs', list);
@@ -588,6 +588,15 @@ function viewRs(st) {
     ? `<button type="button" class="btn alt" data-pte-act="rs-eval" data-id="${esc(item.id)}">🎤 自动评级</button>`
     : '<p class="pte-tip">此浏览器不支持自动评级（需要 Chrome / Edge 的语音识别）。可以先听原音跟读，再手动标「已练习」。</p>';
   const evalBox = typeof window.pteSpeakEvalHtml === 'function' ? `<div id="pteSpeakEval">${window.pteSpeakEvalHtml('rs', item.id)}</div>` : '';
+  if (st.rsView === 'exam') {
+    // Exam mode: audio only, exactly like the real test. The sentence stays
+    // hidden until the learner reveals it after repeating aloud.
+    const revealed = !!PTE_PLAY.rsRevealed;
+    const body = revealed
+      ? `${bigLine(item.text)}<p class="pte-tip">对照原文：漏了哪个词、语序对不对？自动评级分数只是浏览器识别的估算，不是 Pearson 官方评分。</p>`
+      : '<div class="pte-hidden">🎧 原文已隐藏<br><small>先点播放听一遍，立刻大声复述，再点「揭晓原文」对照</small></div>';
+    return head + (rpin ? pteFocusNote('rs') : '') + `<div class="card"><div class="pte-kicker">${rpin ? '错题本定位' : '第 ' + (PTE_PLAY.rsIdx + 1) + '/' + order.length} · 题号 ${esc(item.sourceNumber)} · 考试模式</div>${body}<button type="button" class="btn" data-pte-act="hear" data-id="${esc(item.id)}"${pteSayAttr()}>播放（只听一遍）</button>${mic}${revealed ? '' : '<button type="button" class="btn alt" data-pte-act="rs-reveal">揭晓原文</button>'}<button type="button" class="btn ${on ? 'done' : ''}" data-pte-act="mem" data-bag="rs" data-id="${esc(item.id)}">${on ? '✓ 已练习' : '未练习'}</button><button type="button" class="btn alt" data-pte-act="rs-next">下一句</button>${evalBox}</div>`;
+  }
   return head + (rpin ? pteFocusNote('rs') : '') + `<div class="card"><div class="pte-kicker">${rpin ? '错题本定位' : '第 ' + (PTE_PLAY.rsIdx + 1) + '/' + order.length} · 题号 ${esc(item.sourceNumber)}</div>${bigLine(item.text)}<button type="button" class="btn" data-pte-act="hear" data-id="${esc(item.id)}"${pteSayAttr()}>播放</button>${mic}<button type="button" class="btn ${on ? 'done' : ''}" data-pte-act="mem" data-bag="rs" data-id="${esc(item.id)}">${on ? '✓ 已练习' : '未练习'}</button><button type="button" class="btn alt" data-pte-act="rs-next">下一句</button>${evalBox}</div>`;
 }
 function articleCard(article) {
@@ -674,6 +683,7 @@ function pteView() {
   if (st.mode === 'ra' && window.pteRaView) return window.pteRaView(st);
   if (st.mode === 'di' && window.pteDiView) return window.pteDiView(st);
   if (st.mode === 'swt' && window.pteSwtView) return window.pteSwtView(st);
+  if (st.mode === 'mock' && window.pteMockView) return window.pteMockView(st);
   return viewWfd(st);
 }
 function pteOpen() {
@@ -702,8 +712,9 @@ function onPteClick(e) {
   if (act === 'mode') {
     flowStop();
     const m = b.dataset.mode;
-    st.mode = (m === 'rs' || m === 'read' || m === 'drive' || m === 'we' || m === 'sst' || m === 'ra' || m === 'di' || m === 'swt' || m === 'spell' || m === 'sgd') ? m : 'wfd';
+    st.mode = (m === 'rs' || m === 'read' || m === 'drive' || m === 'we' || m === 'sst' || m === 'ra' || m === 'di' || m === 'swt' || m === 'spell' || m === 'sgd' || m === 'mock') ? m : 'wfd';
     if (window.pteSpeakStop) window.pteSpeakStop();
+    if (m !== 'mock' && window.pteMockStop) window.pteMockStop();
     if (m !== 'we' && window.pteWeStop) window.pteWeStop();
     if (m !== 'sst' && window.pteSstStop) window.pteSstStop();
     if (m !== 'read') PTE_PLAY.deck = null;
@@ -723,7 +734,8 @@ function onPteClick(e) {
   }
   if (act === 'rep') { pteBumpRep(Number(b.dataset.dir) || 0); return; }
   if (act === 'wfd-view') { st.wfdView = b.dataset.view === 'list' ? 'list' : 'dict'; save(); pteRefresh(false); return; }
-  if (act === 'rs-view') { st.rsView = b.dataset.view === 'list' ? 'list' : 'practice'; save(); pteRefresh(false); return; }
+  if (act === 'rs-view') { st.rsView = b.dataset.view === 'list' ? 'list' : (b.dataset.view === 'exam' ? 'exam' : 'practice'); PTE_PLAY.rsRevealed = false; save(); pteRefresh(false); return; }
+  if (act === 'rs-reveal') { PTE_PLAY.rsRevealed = true; pteRefresh(true); return; }
   if (act === 'reshuffle') { PTE_PLAY.focus = null; PTE_PLAY.wfdKey = ''; PTE_PLAY.rsKey = ''; PTE_PLAY.revealed = false; PTE_PLAY.heard = ''; pteRefresh(false); return; }
   if (act === 'play-wfd') {
     const item = pteWfdCurrent(st);
@@ -779,7 +791,7 @@ function onPteClick(e) {
     return;
   }
   if (act === 'wfd-next') { PTE_PLAY.focus = null; PTE_PLAY.makeup = null; advance('wfd'); pteRefresh(true); return; }
-  if (act === 'rs-next') { PTE_PLAY.focus = null; advance('rs'); pteRefresh(true); return; }
+  if (act === 'rs-next') { PTE_PLAY.focus = null; PTE_PLAY.rsRevealed = false; advance('rs'); pteRefresh(true); return; }
   if (act === 'mask') { PTE_PLAY.mask[b.dataset.id] = !PTE_PLAY.mask[b.dataset.id]; pteRefresh(true); return; }
   if (act === 'open') { PTE_PLAY.readId = b.dataset.id; PTE_PLAY.deck = null; PTE_PLAY.readPicked = ''; PTE_PLAY.readResult = ''; bindReadSelection(); pteRefresh(false); return; }
   if (act === 'back') { flowStop(); PTE_PLAY.readId = ''; PTE_PLAY.deck = null; PTE_PLAY.readPicked = ''; PTE_PLAY.readResult = ''; pteRefresh(false); return; }

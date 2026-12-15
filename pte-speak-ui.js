@@ -188,8 +188,8 @@ function sourceStats() {
   const fixed = (typeof PTE_RA !== 'undefined' && PTE_RA && Array.isArray(PTE_RA.passages)) ? PTE_RA.passages.length : 0;
   const articles = typeof readArticles === 'function' ? readArticles() : [];
   const withText = articles.filter(article => article && typeof article.text === 'string' && article.text.trim()).length;
-  if (withText) return `其中 ${withText} 段取自阅读原文，其余取自 SST 讲座转写`;
-  return `阅读原文暂时没有正文，${fixed} 段全部取自 SST 讲座转写`;
+  if (withText) return `其中 ${withText} 段取自阅读原文，其余取自 SST 讲座转写和自制练习段落`;
+  return `共 ${fixed} 段：前 12 段取自 SST 讲座转写，其余为自制练习段落`;
 }
 
 // --- v49 auto evaluation (writing + speaking) -------------------------------
@@ -395,7 +395,7 @@ function raView(st) {
   const item = raCurrent(st);
   const phase = PTE_PLAY.raPhase || 'idle';
   const note = (typeof PTE_RA !== 'undefined' && PTE_RA && PTE_RA.note) ? PTE_RA.note : '';
-  const head = `${pteModes(st)}<div class="card"><b>RA 朗读 · Read Aloud</b><p>${bank.length} 段，每段 45–75 词，约 60 词。${esc(sourceStats())}，来源标在每段上，没有编造的范文。</p><p>已自评 ${Object.keys(bag.self).length}/${bank.length}</p>${pteOrdRow('ra', bag.ord)}<p class="pte-tip">${esc(note)}</p></div>`;
+  const head = `${pteModes(st)}<div class="card"><b>RA 朗读 · Read Aloud</b><p>${bank.length} 段，每段约 45–90 词。${esc(sourceStats())}，来源标在每段上。</p><p>已自评 ${Object.keys(bag.self).length}/${bank.length}</p>${pteOrdRow('ra', bag.ord)}<p class="pte-tip">${esc(note)}</p></div>`;
   if (!item) return head + '<div class="card"><p>还没有可读的段落。</p></div>';
   const self = bag.self[item.id] || {};
   let body = '';

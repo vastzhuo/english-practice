@@ -206,3 +206,7 @@ textarea.study-box{min-height:140px}
 .eval-miss{color:#b91c1c;font-weight:600;overflow-wrap:anywhere}
 .eval-extra{color:#b45309;font-weight:600;overflow-wrap:anywhere}
 .eval-tip{margin:8px 0 0;font-size:.8rem;line-height:1.45;color:#64748b}
+/* v62 mock test */
+.mock-table{width:100%;border-collapse:collapse;font-size:.9rem;margin:8px 0}
+.mock-table th,.mock-table td{border-bottom:1px solid #e0e7ff;padding:6px 4px;text-align:left;vertical-align:top}
+.mock-table th{color:#4f46e5}
