@@ -8,14 +8,15 @@ data files in this repository, and all progress stays in the browser.
 Live: **https://vastzhuo.github.io/english-practice/** (GitHub Pages, deployed
 from `main`).
 
-## The seven tabs
+## The eight tabs
 
 | Tab | Label | What it does |
 | --- | --- | --- |
 | Learn | 📖 Learn | The home screen: category picker, daily goal (20/50/75/100), quiz length, and **今日学习** — a day's queue built from your own progress by `study-plan.js` (new words, SST reviews, WFD/RS/writing practice). |
 | Quiz | ✏️ Quiz | 10/20/50 multiple-choice questions drawn from `words.js`, mixing four question types: meaning → word, fill in the blank, listen-and-choose (speech synthesis), and word → meaning. |
 | Shadow | 🗣️ 跟读 | Listen to the word or example sentence with text-to-speech, then read it back; the browser's speech recognition scores the attempt. Optional recording is kept only in the page. Needs network access for recognition. |
-| Drive | 🚗 开车 | Hands-free listening loop for the car: English word → pause → English example → pause for you to repeat → Chinese meaning, then the next item. Gap, rate, repeat count and order are configurable; screen wake lock and media-session controls (phone/steering-wheel buttons) are used, and the page warns you not to look at the screen. |
+| Drive | 🚗 开车 | Hands-free listening loop for the car over the main word bank (speech synthesis). Gap, rate, repeat count and order are configurable; screen wake lock and media-session controls are used, and the page warns you not to look at the screen. **我的生词开车复习** opens the MP3 driving loop for the handwritten list. |
+| My Words | 📝 生词 | Daily review of the handwritten word list in `data/my-words.json`: new words plus due words, flashcards with MP3 pronunciation, Know / Don't know, phone-side add/export, and a lock-screen Driving Mode. |
 | PTE | 📝 PTE | PTE Academic practice, one sub-module at a time — see the next section. |
 | Grammar | 语法 | 360 grammar cards from the DK grammar guide, in the book's own order, grouped into 12 chapters; previous/next navigation with progress saved. |
 | Progress | 📊 Progress | Current streak, best streak, the stats behind today's plan, the mistake book (wrong items with 失分原因 / 改进一句 for writing and speaking auto-grades), and two collapsible reference cards: the 8-炸 daily plan (题型 / 建议时长 / 每日练习量 per skill) and the mixed listening plan (daily amount, material types, rounds, common pitfalls). |
@@ -50,7 +51,8 @@ from `main`).
     missing/extra words, order inversions, tiers). Neither file touches the DOM
     or the network, so both are unit-tested directly.
   - `grammar.js` — derives the 360 grammar points from `words.js`; `study-plan.js` — the daily queue, the mistake book (sources `quiz` / `wfd` / `rs` / `ra` / `swt` / `spell` / `sgd` / `write` / `speak`), and the two reference plan datasets (`PLAN_JOEL`, `PLAN_LISTENING`)
-- **UI** is split by tab/module: `app.js`, `drive.js`, `study-ui.js`,
+  - `data/my-words.json` — the handwritten daily word list; `data/my-words-audio.json` — generated clip paths and durations; MP3s live under `audio/my-words/`
+- **UI** is split by tab/module: `app.js`, `drive.js`, `my-words.js`, `my-words-ui.js`, `study-ui.js`,
   `grammar-ui.js`, `pte-app.js`, `pte-we-ui.js`, `pte-sst-ui.js`,
   `pte-speak-ui.js` (RA / DI / SWT panels plus the writing 自检 and the one
   speech-recognition runner), `study-plan-ui.js` (the Progress reference cards),
@@ -64,7 +66,8 @@ from `main`).
   `readFlow`, `readPass`, `readErr`, `we`, `sst`, `ra`, `di`, `swt`, `mode`),
   the mistake book `miss` (a `source:id` → `{n,last,due,ok,why,fix}` row; `why` /
   `fix` are the writing/speaking 失分原因 / 改进一句), the `study` queue and `dv`
-  drive settings. Nothing is sent to a server.
+  drive settings. My Words progress, phone-added words and driving settings
+  live in a separate key, `epMyWords`. Nothing is sent to a server.
 - **Offline** comes from `sw.js`: a cache named `ep-vNN` plus a precache list of
   every script, stylesheet and icon. `manifest.json` makes it installable.
   Audio and byte-range requests are **network-only**: an `<audio>` element asks
@@ -83,12 +86,14 @@ from `main`).
 ```
 node test/pte.test.mjs
 node test/synonyms.test.mjs
+node test/my-words.test.mjs
 ```
 
 Run the files directly; `node --test` is not needed and is not used. Everything is
 built into Node (the `node:test` runner, `vm` for loading the browser scripts),
 so no install step is involved. CI (`.github/workflows/ci.yml`) runs
-`node test/pte.test.mjs` on every push and every pull request, on Node 20.
+`node test/pte.test.mjs` and `node test/my-words.test.mjs` on every push and
+every pull request, on Node 20.
 
 ### Version numbers
 
@@ -112,6 +117,44 @@ It rewrites every tag, prints the files and lines it touched, refuses
 non-numeric or backwards targets, errors when an expected tag is missing, and is
 safe to run twice. The test suite reads the current version from `index.html`
 dynamically, so bumping the version does not require editing tests.
+
+### My Words (`data/my-words.json`)
+
+Keep this file a plain JSON array. Append new objects; do not rename fields:
+
+```json
+{"word": "strict", "pos": "adj.", "zh": "严格的", "added": "2026-12-30", "example": "Our teacher is strict but fair."}
+```
+
+- `word` — the English headword or phrase (required)
+- `pos` — `n.` / `v.` / `adj.` / `phrase`, or empty
+- `zh` — Chinese meaning, or empty
+- `added` — `YYYY-MM-DD`
+- `example` — optional short English sentence
+
+The usual way to add a day's list is to commit new rows to this file. On the
+phone, **📝 生词 → 在手机上添加生词** accepts one line per word, for example
+`strict adj. 严格的`. Those extra rows stay in `localStorage` (`epMyWords`) and
+are merged with the JSON list. Export them before clearing site data, then paste
+the new rows into `data/my-words.json` if they should stay in the repo.
+
+Driving Mode does **not** use the Web Speech API, because iOS stops that audio
+when the screen locks. It plays pre-generated MP3s through one `<audio>`
+element (clips concatenated into a single playlist) and sets Media Session
+metadata so Bluetooth / lock-screen play, pause, next and previous work.
+
+After `data/my-words.json` changes, generate any missing clips:
+
+```
+pip install edge-tts
+python3 tools/generate-my-words-audio.py
+```
+
+English uses `en-AU-NatashaNeural`; Chinese uses `zh-CN-XiaoxiaoNeural`. The
+GitHub Actions workflow `.github/workflows/my-words-audio.yml` runs the same
+script on `main` when the JSON file changes and commits any new MP3s. Phone-only
+words have no MP3 until they are added to the JSON file and the generator runs;
+normal review can still fall back to the browser speaker for those rows.
 
 ### Content sourcing
 

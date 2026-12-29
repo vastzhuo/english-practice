@@ -22,3 +22,5 @@ jobs:
           node-version: '20'
       - name: Run the node test file
         run: node test/pte.test.mjs
+      - name: Run the My Words tests
+        run: node test/my-words.test.mjs

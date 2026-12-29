@@ -210,3 +210,33 @@ textarea.study-box{min-height:140px}
 .mock-table{width:100%;border-collapse:collapse;font-size:.9rem;margin:8px 0}
 .mock-table th,.mock-table td{border-bottom:1px solid #e0e7ff;padding:6px 4px;text-align:left;vertical-align:top}
 .mock-table th{color:#4f46e5}
+
+/* My Words daily review + driving overlay */
+.mw-note{color:#475569;font-size:.9rem;line-height:1.45;margin:8px 0}
+.mw-card .mw-word{font-size:2rem;margin:10px 0}
+.mw-pos{color:#3730a3;font-weight:700;margin-bottom:8px}
+.mw-rate{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.mw-rate .btn{margin-top:0}
+.mw-know{background:#16a34a}
+.mw-box{width:100%;min-height:120px;padding:12px;border:2px solid #e0e7ff;border-radius:12px;font:inherit;font-size:1rem}
+.mw-list{display:grid;gap:8px;margin-top:10px}
+.mw-row{background:#f8fafc;border-radius:10px;padding:8px 10px}
+.mw-add summary,.card summary{cursor:pointer;font-weight:700}
+#mwPlayer,#mwDrivePlayer{display:none}
+#mwDriveOverlay{position:fixed;inset:0;z-index:95;background:#05070a;color:#fff;display:flex;flex-direction:column;box-sizing:border-box;padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
+#mwDriveOverlay[hidden]{display:none !important}
+.mw-dv-warn{background:#5a1a1a;color:#ffd6d6;padding:12px;border-radius:12px;font-weight:800;text-align:center}
+.mw-dv-now{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.mw-dv-kicker{color:#9fd3ff;font-weight:700;margin-bottom:8px}
+.mw-dv-word{font-size:2.4rem;font-weight:800;line-height:1.2}
+.mw-dv-status{text-align:center;color:#cbd5e1;margin:0 0 12px}
+.mw-dv-play{width:100%;border:0;border-radius:22px;background:#1f7a3a;color:#fff;font-size:2.4rem;font-weight:800;padding:36px 8px}
+.mw-dv-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.mw-dv-side{border:0;border-radius:18px;background:#22303f;color:#fff;font-size:1.5rem;font-weight:800;padding:26px 8px}
+.mw-dv-set{margin-top:14px;color:#cbd5e1}
+.mw-dv-set label{display:block;margin:8px 0}
+.mw-dv-set select{width:100%;padding:10px;font-size:16px;border-radius:10px;background:#1b2430;color:#fff;border:1px solid #334}
+.mw-dv-check{display:flex !important;align-items:center;gap:8px}
+.mw-dv-close{margin-top:12px;border:0;border-radius:12px;background:#1b2430;color:#fff;padding:14px;font-weight:700}
+body.mw-driving{overflow:hidden}
+body.mw-driving nav,body.mw-driving header{visibility:hidden}

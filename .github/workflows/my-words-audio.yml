@@ -1,0 +1,44 @@
+# When the handwritten word list changes, fill in any missing MP3 clips and
+# commit them so GitHub Pages can serve Driving Mode audio.
+name: My Words audio
+
+on:
+  push:
+    paths:
+      - "data/my-words.json"
+      - "tools/generate-my-words-audio.py"
+      - ".github/workflows/my-words-audio.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    name: Generate missing My Words MP3s
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install ffmpeg and edge-tts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          pip install edge-tts
+      - name: Generate missing clips
+        run: python tools/generate-my-words-audio.py
+      - name: Commit new audio when needed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audio/my-words data/my-words-audio.json
+          if git diff --cached --quiet; then
+            echo "No new audio files."
+            exit 0
+          fi
+          git commit -m "Generate missing My Words audio"
+          git push

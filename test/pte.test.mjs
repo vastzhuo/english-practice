@@ -246,11 +246,12 @@ test('version bump keeps the PTE files, the new practice modules and the existin
   assert.match(index, /data-t="quiz"/);
   assert.match(index, /data-t="shadow"/);
   assert.match(index, /data-t="drive"/);
+  assert.match(index, /data-t="mywords"/);
   assert.match(index, /data-t="grammar"/);
   assert.match(index, /id="tab-grammar"/);
   assert.match(index, /data-t="progress"/);
   assert.match(app, /今日学习/);
-  for (const file of ['style.css', 'words.js', 'synonyms.js', 'pte.js', 'pte-rs.js', 'pte-read.js', 'pte-logic.js', 'pte-write-eval.js', 'pte-speak-eval.js', 'pte-we.js', 'pte-sst.js', 'pte-ra.js', 'pte-di.js', 'pte-swt.js', 'pte-templates.js', 'study-plan.js', 'study-plan-ui.js', 'grammar.js', 'voice-check.js', 'pte-spelling.js', 'pte-sgd.js', 'pte-app.js', 'pte-we-ui.js', 'pte-sst-ui.js', 'pte-speak-ui.js', 'study-ui.js', 'grammar-ui.js', 'app.js', 'drive.js']) {
+  for (const file of ['style.css', 'words.js', 'synonyms.js', 'pte.js', 'pte-rs.js', 'pte-read.js', 'pte-logic.js', 'pte-write-eval.js', 'pte-speak-eval.js', 'pte-we.js', 'pte-sst.js', 'pte-ra.js', 'pte-di.js', 'pte-swt.js', 'pte-templates.js', 'study-plan.js', 'study-plan-ui.js', 'grammar.js', 'voice-check.js', 'pte-spelling.js', 'pte-sgd.js', 'pte-app.js', 'pte-we-ui.js', 'pte-sst-ui.js', 'pte-speak-ui.js', 'study-ui.js', 'grammar-ui.js', 'app.js', 'drive.js', 'my-words.js', 'my-words-ui.js']) {
     assert.match(index, new RegExp(file.replace('.', '\\.') + '\\?v=' + version));
   }
   assert.equal(index.includes('?v=' + previous), false);
@@ -2063,7 +2064,8 @@ test('CI runs the node test file on every push and pull request', () => {
   assert.match(yml, /uses:\s*actions\/setup-node@v4/);
   assert.match(yml, /node-version:\s*['"]?20['"]?\s*$/m);
   assert.match(yml, /run:\s*node test\/pte\.test\.mjs\s*$/m);
-  assert.equal(lines.filter(line => /^\s+- name:/.test(line)).length, 3);
+  assert.match(yml, /run:\s*node test\/my-words\.test\.mjs\s*$/m);
+  assert.equal(lines.filter(line => /^\s+- name:/.test(line)).length, 4);
   const body = lines.filter(line => !/^\s*#/.test(line)).join('\n');
   assert.equal(/npm (install|ci)/.test(body), false);
   assert.equal(body.includes('package.json'), false);
