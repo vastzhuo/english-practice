@@ -4,347 +4,347 @@
   "clips": {
     "skeptic": {
       "en": "audio/my-words/skeptic-en.mp3",
-      "en_s": 1.92,
+      "en_s": 1.872,
       "zh": "audio/my-words/skeptic-zh.mp3",
-      "zh_s": 1.92,
+      "zh_s": 1.872,
       "ex": "audio/my-words/skeptic-ex.mp3",
-      "ex_s": 2.976
+      "ex_s": 2.928
     },
     "skeptical": {
       "en": "audio/my-words/skeptical-en.mp3",
-      "en_s": 1.92,
+      "en_s": 1.872,
       "zh": "audio/my-words/skeptical-zh.mp3",
-      "zh_s": 1.92,
+      "zh_s": 1.872,
       "ex": "audio/my-words/skeptical-ex.mp3",
-      "ex_s": 2.736
+      "ex_s": 2.688
     },
     "forecasters": {
       "en": "audio/my-words/forecasters-en.mp3",
-      "en_s": 2.016,
+      "en_s": 1.968,
       "zh": "audio/my-words/forecasters-zh.mp3",
-      "zh_s": 1.92,
+      "zh_s": 1.872,
       "ex": "audio/my-words/forecasters-ex.mp3",
-      "ex_s": 3.336
+      "ex_s": 3.288
     },
     "investment": {
       "en": "audio/my-words/investment-en.mp3",
-      "en_s": 1.92,
+      "en_s": 1.872,
       "zh": "audio/my-words/investment-zh.mp3",
-      "zh_s": 1.92,
+      "zh_s": 1.872,
       "ex": "audio/my-words/investment-ex.mp3",
-      "ex_s": 2.976
+      "ex_s": 2.928
     },
     "strict": {
       "en": "audio/my-words/strict-en.mp3",
-      "en_s": 1.92,
+      "en_s": 1.872,
       "zh": "audio/my-words/strict-zh.mp3",
-      "zh_s": 1.92,
+      "zh_s": 1.872,
       "ex": "audio/my-words/strict-ex.mp3",
-      "ex_s": 3.0
+      "ex_s": 2.952
     },
     "demanding": {
       "en": "audio/my-words/demanding-en.mp3",
-      "en_s": 1.92,
+      "en_s": 1.872,
       "zh": "audio/my-words/demanding-zh.mp3",
-      "zh_s": 1.92,
+      "zh_s": 1.872,
       "ex": "audio/my-words/demanding-ex.mp3",
-      "ex_s": 2.64
+      "ex_s": 2.592
     },
     "stratospheric": {
       "en": "audio/my-words/stratospheric-en.mp3",
-      "en_s": 2.088,
+      "en_s": 2.04,
       "zh": "audio/my-words/stratospheric-zh.mp3",
-      "zh_s": 2.448,
+      "zh_s": 2.4,
       "ex": "audio/my-words/stratospheric-ex.mp3",
-      "ex_s": 3.288
+      "ex_s": 3.24
     },
     "decimals": {
       "en": "audio/my-words/decimals-en.mp3",
-      "en_s": 1.92,
+      "en_s": 1.872,
       "zh": "audio/my-words/decimals-zh.mp3",
-      "zh_s": 3.648,
+      "zh_s": 3.6,
       "ex": "audio/my-words/decimals-ex.mp3",
-      "ex_s": 3.0
+      "ex_s": 2.952
     },
     "parallelogram": {
       "en": "audio/my-words/parallelogram-en.mp3",
-      "en_s": 2.064,
+      "en_s": 2.016,
       "zh": "audio/my-words/parallelogram-zh.mp3",
-      "zh_s": 2.016,
+      "zh_s": 1.968,
       "ex": "audio/my-words/parallelogram-ex.mp3",
-      "ex_s": 4.272
+      "ex_s": 4.224
     },
     "motivational": {
       "en": "audio/my-words/motivational-en.mp3",
-      "en_s": 1.944,
+      "en_s": 1.896,
       "zh": "audio/my-words/motivational-zh.mp3",
-      "zh_s": 2.304,
+      "zh_s": 2.256,
       "ex": "audio/my-words/motivational-ex.mp3",
-      "ex_s": 3.024
+      "ex_s": 2.976
     },
     "characteristic": {
       "en": "audio/my-words/characteristic-en.mp3",
-      "en_s": 2.016,
+      "en_s": 1.968,
       "zh": "audio/my-words/characteristic-zh.mp3",
-      "zh_s": 2.328,
+      "zh_s": 2.28,
       "ex": "audio/my-words/characteristic-ex.mp3",
-      "ex_s": 3.624
+      "ex_s": 3.576
     },
     "cadets": {
       "en": "audio/my-words/cadets-en.mp3",
-      "en_s": 1.92,
+      "en_s": 1.872,
       "zh": "audio/my-words/cadets-zh.mp3",
-      "zh_s": 1.92,
+      "zh_s": 1.872,
       "ex": "audio/my-words/cadets-ex.mp3",
-      "ex_s": 2.976
+      "ex_s": 2.928
     },
     "just-on-board": {
       "en": "audio/my-words/just-on-board-en.mp3",
-      "en_s": 2.064,
+      "en_s": 2.016,
       "zh": "audio/my-words/just-on-board-zh.mp3",
-      "zh_s": 1.92,
+      "zh_s": 1.872,
       "ex": "audio/my-words/just-on-board-ex.mp3",
-      "ex_s": 2.856
+      "ex_s": 2.808
     },
     "rookie": {
       "en": "audio/my-words/rookie-en.mp3",
-      "en_s": 1.92,
+      "en_s": 1.872,
       "zh": "audio/my-words/rookie-zh.mp3",
-      "zh_s": 2.088,
+      "zh_s": 2.04,
       "ex": "audio/my-words/rookie-ex.mp3",
-      "ex_s": 3.096
+      "ex_s": 3.048
     },
     "grit": {
       "en": "audio/my-words/grit-en.mp3",
-      "en_s": 1.92,
+      "en_s": 1.872,
       "zh": "audio/my-words/grit-zh.mp3",
-      "zh_s": 1.92,
+      "zh_s": 1.872,
       "ex": "audio/my-words/grit-ex.mp3",
-      "ex_s": 2.352
+      "ex_s": 2.304
     },
     "courage": {
       "en": "audio/my-words/courage-en.mp3",
-      "en_s": 1.92,
+      "en_s": 1.872,
       "zh": "audio/my-words/courage-zh.mp3",
-      "zh_s": 1.92,
+      "zh_s": 1.872,
       "ex": "audio/my-words/courage-ex.mp3",
-      "ex_s": 2.664
+      "ex_s": 2.616
     },
     "burgeon": {
       "en": "audio/my-words/burgeon-en.mp3",
-      "en_s": 1.92,
+      "en_s": 1.872,
       "zh": "audio/my-words/burgeon-zh.mp3",
-      "zh_s": 1.92,
+      "zh_s": 1.872,
       "ex": "audio/my-words/burgeon-ex.mp3",
-      "ex_s": 3.216
+      "ex_s": 3.168
     },
     "desirable": {
       "en": "audio/my-words/desirable-en.mp3",
-      "en_s": 1.92,
+      "en_s": 1.872,
       "zh": "audio/my-words/desirable-zh.mp3",
-      "zh_s": 1.92,
+      "zh_s": 1.872,
       "ex": "audio/my-words/desirable-ex.mp3",
-      "ex_s": 3.36
+      "ex_s": 3.312
     },
     "valuable": {
       "en": "audio/my-words/valuable-en.mp3",
-      "en_s": 1.92,
+      "en_s": 1.872,
       "zh": "audio/my-words/valuable-zh.mp3",
-      "zh_s": 1.92,
+      "zh_s": 1.872,
       "ex": "audio/my-words/valuable-ex.mp3",
-      "ex_s": 2.496
+      "ex_s": 2.448
     },
     "subliminal": {
       "en": "audio/my-words/subliminal-en.mp3",
-      "en_s": 1.92,
+      "en_s": 1.872,
       "zh": "audio/my-words/subliminal-zh.mp3",
-      "zh_s": 4.296,
+      "zh_s": 4.248,
       "ex": "audio/my-words/subliminal-ex.mp3",
-      "ex_s": 3.6
+      "ex_s": 3.552
     },
     "subconscious": {
       "en": "audio/my-words/subconscious-en.mp3",
-      "en_s": 1.992,
+      "en_s": 1.944,
       "zh": "audio/my-words/subconscious-zh.mp3",
-      "zh_s": 1.92,
+      "zh_s": 1.872,
       "ex": "audio/my-words/subconscious-ex.mp3",
-      "ex_s": 3.672
+      "ex_s": 3.624
     },
     "unconscious": {
       "en": "audio/my-words/unconscious-en.mp3",
-      "en_s": 1.92,
+      "en_s": 1.872,
       "zh": "audio/my-words/unconscious-zh.mp3",
-      "zh_s": 1.92,
+      "zh_s": 1.872,
       "ex": "audio/my-words/unconscious-ex.mp3",
-      "ex_s": 3.72
+      "ex_s": 3.672
     },
     "conscious": {
       "en": "audio/my-words/conscious-en.mp3",
-      "en_s": 1.92,
+      "en_s": 1.872,
       "zh": "audio/my-words/conscious-zh.mp3",
-      "zh_s": 2.4,
+      "zh_s": 2.352,
       "ex": "audio/my-words/conscious-ex.mp3",
-      "ex_s": 2.52
+      "ex_s": 2.472
     },
     "realize": {
       "en": "audio/my-words/realize-en.mp3",
-      "en_s": 1.92,
+      "en_s": 1.872,
       "zh": "audio/my-words/realize-zh.mp3",
-      "zh_s": 1.92,
+      "zh_s": 1.872,
       "ex": "audio/my-words/realize-ex.mp3",
-      "ex_s": 2.928
+      "ex_s": 2.88
     },
     "frequent": {
       "en": "audio/my-words/frequent-en.mp3",
-      "en_s": 1.92,
+      "en_s": 1.872,
       "zh": "audio/my-words/frequent-zh.mp3",
-      "zh_s": 1.92,
+      "zh_s": 1.872,
       "ex": "audio/my-words/frequent-ex.mp3",
-      "ex_s": 2.856
+      "ex_s": 2.808
     },
     "i-dont-wish-to": {
       "en": "audio/my-words/i-dont-wish-to-en.mp3",
-      "en_s": 2.088,
+      "en_s": 2.04,
       "zh": "audio/my-words/i-dont-wish-to-zh.mp3",
-      "zh_s": 2.232,
+      "zh_s": 2.184,
       "ex": "audio/my-words/i-dont-wish-to-ex.mp3",
-      "ex_s": 2.448
+      "ex_s": 2.4
     },
     "what-was-she-to-you": {
       "en": "audio/my-words/what-was-she-to-you-en.mp3",
-      "en_s": 2.112,
+      "en_s": 2.064,
       "zh": "audio/my-words/what-was-she-to-you-zh.mp3",
-      "zh_s": 2.52,
+      "zh_s": 2.472,
       "ex": "audio/my-words/what-was-she-to-you-ex.mp3",
-      "ex_s": 4.296
+      "ex_s": 4.248
     }
   },
   "letters": {
     "a": {
       "src": "audio/my-words/letters/a.mp3",
-      "s": 1.92
+      "s": 1.872
     },
     "b": {
       "src": "audio/my-words/letters/b.mp3",
-      "s": 1.92
+      "s": 1.872
     },
     "c": {
       "src": "audio/my-words/letters/c.mp3",
-      "s": 1.92
+      "s": 1.872
     },
     "d": {
       "src": "audio/my-words/letters/d.mp3",
-      "s": 1.92
+      "s": 1.872
     },
     "e": {
       "src": "audio/my-words/letters/e.mp3",
-      "s": 1.92
+      "s": 1.872
     },
     "f": {
       "src": "audio/my-words/letters/f.mp3",
-      "s": 1.92
+      "s": 1.872
     },
     "g": {
       "src": "audio/my-words/letters/g.mp3",
-      "s": 1.92
+      "s": 1.872
     },
     "h": {
       "src": "audio/my-words/letters/h.mp3",
-      "s": 1.92
+      "s": 1.872
     },
     "i": {
       "src": "audio/my-words/letters/i.mp3",
-      "s": 1.92
+      "s": 1.872
     },
     "j": {
       "src": "audio/my-words/letters/j.mp3",
-      "s": 1.92
+      "s": 1.872
     },
     "k": {
       "src": "audio/my-words/letters/k.mp3",
-      "s": 1.92
+      "s": 1.872
     },
     "l": {
       "src": "audio/my-words/letters/l.mp3",
-      "s": 1.92
+      "s": 1.872
     },
     "m": {
       "src": "audio/my-words/letters/m.mp3",
-      "s": 1.92
+      "s": 1.872
     },
     "n": {
       "src": "audio/my-words/letters/n.mp3",
-      "s": 1.92
+      "s": 1.872
     },
     "o": {
       "src": "audio/my-words/letters/o.mp3",
-      "s": 1.92
+      "s": 1.872
     },
     "p": {
       "src": "audio/my-words/letters/p.mp3",
-      "s": 1.92
+      "s": 1.872
     },
     "q": {
       "src": "audio/my-words/letters/q.mp3",
-      "s": 1.92
+      "s": 1.872
     },
     "r": {
       "src": "audio/my-words/letters/r.mp3",
-      "s": 1.92
+      "s": 1.872
     },
     "s": {
       "src": "audio/my-words/letters/s.mp3",
-      "s": 1.92
+      "s": 1.872
     },
     "t": {
       "src": "audio/my-words/letters/t.mp3",
-      "s": 1.92
+      "s": 1.872
     },
     "u": {
       "src": "audio/my-words/letters/u.mp3",
-      "s": 1.92
+      "s": 1.872
     },
     "v": {
       "src": "audio/my-words/letters/v.mp3",
-      "s": 1.92
+      "s": 1.872
     },
     "w": {
       "src": "audio/my-words/letters/w.mp3",
-      "s": 1.92
+      "s": 1.872
     },
     "x": {
       "src": "audio/my-words/letters/x.mp3",
-      "s": 1.92
+      "s": 1.872
     },
     "y": {
       "src": "audio/my-words/letters/y.mp3",
-      "s": 1.92
+      "s": 1.872
     },
     "z": {
       "src": "audio/my-words/letters/z.mp3",
-      "s": 1.92
+      "s": 1.872
     }
   },
   "silence": {
     "1": {
       "src": "audio/my-words/silence/1s.mp3",
-      "s": 1.056
+      "s": 1.0
     },
     "2": {
       "src": "audio/my-words/silence/2s.mp3",
-      "s": 2.064
+      "s": 2.0
     },
     "3": {
       "src": "audio/my-words/silence/3s.mp3",
-      "s": 3.048
+      "s": 3.0
     },
     "5": {
       "src": "audio/my-words/silence/5s.mp3",
-      "s": 5.064
+      "s": 5.0
     },
     "8": {
       "src": "audio/my-words/silence/8s.mp3",
-      "s": 8.064
+      "s": 8.0
     }
   }
 }
