@@ -1,0 +1,139 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import test from 'node:test';
+import vm from 'node:vm';
+
+const root = path.resolve(import.meta.dirname, '..');
+
+function loadMyWords() {
+  const context = { console };
+  vm.createContext(context);
+  vm.runInContext(fs.readFileSync(path.join(root, 'my-words.js'), 'utf8') + '\nglobalThis.MyWords = MyWords;\n', context);
+  return context.MyWords;
+}
+
+const MyWords = loadMyWords();
+const bank = JSON.parse(fs.readFileSync(path.join(root, 'data/my-words.json'), 'utf8'));
+const manifest = JSON.parse(fs.readFileSync(path.join(root, 'data/my-words-audio.json'), 'utf8'));
+
+test('my-words.json is a simple append-only list of the first handwritten batch', () => {
+  assert.equal(Array.isArray(bank), true);
+  assert.equal(bank.length, 27);
+  const words = bank.map(row => row.word);
+  for (const need of ['skeptic', 'skeptical', 'forecasters', 'strict', 'decimals', 'just on board', 'subliminal', "I don't wish to", 'What was she to you?']) {
+    assert.ok(words.includes(need), need);
+  }
+  for (const row of bank) {
+    assert.equal(typeof row.word, 'string');
+    assert.ok(row.word.trim());
+    assert.equal(typeof row.pos, 'string');
+    assert.equal(typeof row.zh, 'string');
+    assert.ok(row.zh.trim(), row.word + ' needs a Chinese meaning');
+    assert.match(row.added, /^\d{4}-\d{2}-\d{2}$/);
+    assert.equal(row.added, '2026-12-30');
+    if (row.example) assert.equal(typeof row.example, 'string');
+  }
+  const strict = bank.find(row => row.word === 'strict');
+  assert.equal(strict.zh, '严格的');
+  const phrase = bank.find(row => row.word === 'What was she to you?');
+  assert.match(phrase.zh, /她/);
+});
+
+test('paste parser reads phone lines and slugifies phrases', () => {
+  const rows = MyWords.parsePaste("strict adj. 严格的\nI don't wish to 我不想\n# comment\njust on board phrase 刚入职", '2026-12-30');
+  assert.equal(rows.length, 3);
+  assert.equal(rows[0].word, 'strict');
+  assert.equal(rows[0].pos, 'adj.');
+  assert.equal(rows[0].zh, '严格的');
+  assert.equal(rows[1].id, 'i-dont-wish-to');
+  assert.equal(rows[2].pos, 'phrase');
+  assert.equal(MyWords.slug('What was she to you?'), 'what-was-she-to-you');
+});
+
+test('local extra words merge without duplicating the JSON bank', () => {
+  const extra = [
+    MyWords.cleanEntry({ word: 'strict', pos: 'adj.', zh: '严格的', added: '2026-12-31' }),
+    MyWords.cleanEntry({ word: 'hesitant', pos: 'adj.', zh: '犹豫的', added: '2026-12-31' })
+  ];
+  const merged = MyWords.merge(bank, extra);
+  assert.equal(merged.length, 28);
+  assert.equal(merged.filter(row => row.id === 'strict').length, 1);
+  assert.ok(merged.some(row => row.word === 'hesitant'));
+});
+
+test('daily queue is new words plus due words, and Know schedules tomorrow', () => {
+  const words = bank.map(row => MyWords.cleanEntry(row));
+  const state = MyWords.emptyState();
+  const day = '2026-12-30';
+  assert.equal(MyWords.todayQueue(words, state, day).length, 27);
+  MyWords.rate(state, 'skeptic', true, day);
+  assert.equal(state.srs.skeptic.due, '2026-12-31');
+  assert.equal(state.srs.skeptic.interval, 1);
+  const left = MyWords.todayQueue(words, state, day);
+  assert.equal(left.length, 26);
+  assert.equal(left.some(row => row.id === 'skeptic'), false);
+  MyWords.rate(state, 'skeptical', false, day);
+  assert.equal(state.srs.skeptical.due, day);
+  assert.ok(MyWords.todayQueue(words, state, day).some(row => row.id === 'skeptical'));
+  assert.equal(MyWords.todayQueue(words, state, '2026-12-31').some(row => row.id === 'skeptic'), true);
+});
+
+test('every JSON word has English, Chinese and example MP3s', () => {
+  assert.equal(manifest.voice_en, 'en-AU-NatashaNeural');
+  assert.equal(manifest.voice_zh, 'zh-CN-XiaoxiaoNeural');
+  for (const row of bank) {
+    const id = MyWords.slug(row.word);
+    const clip = manifest.clips[id];
+    assert.ok(clip, id);
+    for (const kind of ['en', 'zh', 'ex']) {
+      const file = path.join(root, clip[kind]);
+      assert.ok(fs.existsSync(file), clip[kind]);
+      assert.ok(fs.statSync(file).size > 800, clip[kind] + ' too small');
+    }
+  }
+  for (const ch of 'abcdefghijklmnopqrstuvwxyz') {
+    const file = path.join(root, manifest.letters[ch].src);
+    assert.ok(fs.existsSync(file), ch);
+  }
+  for (const sec of ['1', '2', '3', '5', '8']) {
+    assert.ok(fs.existsSync(path.join(root, manifest.silence[sec].src)), sec);
+  }
+});
+
+test('driving playlist walks word, pause, Chinese, example, word again', () => {
+  const words = bank.slice(0, 2).map(row => MyWords.cleanEntry(row));
+  const playlist = MyWords.buildPlaylist(words, { gap: 3, rep: 1, spell: false }, manifest);
+  const roles = playlist.filter(item => item.id === 'skeptic').map(item => item.role);
+  assert.deepEqual(Array.from(roles.filter(role => role !== 'pause')), ['en', 'zh', 'ex', 'en2']);
+  const starts = MyWords.wordStarts(playlist);
+  assert.equal(starts.length, 2);
+  assert.equal(starts[0].id, 'skeptic');
+  assert.ok(starts[1].t > starts[0].t);
+  const spelled = MyWords.buildPlaylist(words, { gap: 3, rep: 1, spell: true }, manifest);
+  assert.ok(spelled.some(item => item.role === 'spell'));
+});
+
+test('My Words tab, scripts and audio workflow are wired into the static site', () => {
+  const index = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
+  const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+  const ui = fs.readFileSync(path.join(root, 'my-words-ui.js'), 'utf8');
+  const version = (index.match(/<small\s+id="ver"[^>]*>v(\d+)</) || [])[1];
+  assert.match(index, /data-t="mywords"/);
+  assert.match(index, /id="tab-mywords"/);
+  assert.match(index, /id="mwDriveOverlay"/);
+  assert.match(index, /id="mwDrivePlayer"/);
+  assert.match(index, new RegExp('my-words\\.js\\?v=' + version));
+  assert.match(index, new RegExp('my-words-ui\\.js\\?v=' + version));
+  assert.match(sw, new RegExp('my-words\\.js\\?v=' + version));
+  assert.match(sw, /data\/my-words\.json/);
+  assert.match(app, /t==='mywords'/);
+  assert.match(ui, /mediaSession/);
+  assert.match(ui, /concatPlaylist/);
+  assert.match(ui, /speechSynthesis/);
+  assert.equal(ui.includes('dvSay'), false);
+  const workflow = fs.readFileSync(path.join(root, '.github/workflows/my-words-audio.yml'), 'utf8');
+  assert.match(workflow, /data\/my-words\.json/);
+  assert.match(workflow, /generate-my-words-audio\.py/);
+});
