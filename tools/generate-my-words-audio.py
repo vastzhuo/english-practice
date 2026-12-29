@@ -101,6 +101,23 @@ async def main() -> int:
         print("data/my-words.json must be a JSON array", file=sys.stderr)
         return 1
 
+    previous = {}
+    if MANIFEST.exists():
+        try:
+            previous = json.loads(MANIFEST.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            previous = {}
+    prev_clips = previous.get("clips") or {}
+    prev_letters = previous.get("letters") or {}
+    prev_silence = previous.get("silence") or {}
+
+    def kept_duration(path: Path, old: float | None, generated: bool) -> float:
+        # ffprobe builds can disagree by one MP3 frame (~0.048s). Keep the
+        # stored duration when the clip itself was not regenerated.
+        if not generated and isinstance(old, (int, float)) and old > 0:
+            return float(old)
+        return duration(path)
+
     AUDIO.mkdir(parents=True, exist_ok=True)
     clips = {}
     for raw in words:
@@ -113,33 +130,41 @@ async def main() -> int:
         en_path = AUDIO / f"{wid}-en.mp3"
         zh_path = AUDIO / f"{wid}-zh.mp3"
         ex_path = AUDIO / f"{wid}-ex.mp3"
+        old = prev_clips.get(wid) or {}
+        en_new = args.force or not (en_path.exists() and en_path.stat().st_size > 500)
         await tts(word, VOICE_EN, en_path, args.force)
         entry = {
             "en": f"audio/my-words/{wid}-en.mp3",
-            "en_s": duration(en_path),
+            "en_s": kept_duration(en_path, old.get("en_s"), en_new),
         }
         if zh:
+            zh_new = args.force or not (zh_path.exists() and zh_path.stat().st_size > 500)
             await tts(zh, VOICE_ZH, zh_path, args.force)
             entry["zh"] = f"audio/my-words/{wid}-zh.mp3"
-            entry["zh_s"] = duration(zh_path)
+            entry["zh_s"] = kept_duration(zh_path, old.get("zh_s"), zh_new)
         if example:
+            ex_new = args.force or not (ex_path.exists() and ex_path.stat().st_size > 500)
             await tts(example, VOICE_EN, ex_path, args.force)
             entry["ex"] = f"audio/my-words/{wid}-ex.mp3"
-            entry["ex_s"] = duration(ex_path)
+            entry["ex_s"] = kept_duration(ex_path, old.get("ex_s"), ex_new)
         clips[wid] = entry
         print(f"ok {wid}")
 
     letters = {}
     for ch in "abcdefghijklmnopqrstuvwxyz":
         path = AUDIO / "letters" / f"{ch}.mp3"
+        fresh = args.force or not (path.exists() and path.stat().st_size > 500)
         await tts(ch.upper(), VOICE_EN, path, args.force)
-        letters[ch] = {"src": f"audio/my-words/letters/{ch}.mp3", "s": duration(path)}
+        old_s = (prev_letters.get(ch) or {}).get("s")
+        letters[ch] = {"src": f"audio/my-words/letters/{ch}.mp3", "s": kept_duration(path, old_s, fresh)}
 
     silences = {}
     for sec in GAPS:
         path = AUDIO / "silence" / f"{sec}s.mp3"
+        fresh = args.force or not (path.exists() and path.stat().st_size > 200)
         silence(sec, path, args.force)
-        silences[str(sec)] = {"src": f"audio/my-words/silence/{sec}s.mp3", "s": duration(path)}
+        old_s = (prev_silence.get(str(sec)) or {}).get("s")
+        silences[str(sec)] = {"src": f"audio/my-words/silence/{sec}s.mp3", "s": kept_duration(path, old_s, fresh)}
 
     manifest = {
         "voice_en": VOICE_EN,
