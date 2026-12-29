@@ -238,5 +238,6 @@ textarea.study-box{min-height:140px}
 .mw-dv-set select{width:100%;padding:10px;font-size:16px;border-radius:10px;background:#1b2430;color:#fff;border:1px solid #334}
 .mw-dv-check{display:flex !important;align-items:center;gap:8px}
 .mw-dv-close{margin-top:12px;border:0;border-radius:12px;background:#1b2430;color:#fff;padding:14px;font-weight:700}
+#dvMyWords{display:block;width:100%;margin:0 0 10px;font-size:1.15rem;padding:16px 8px}
 body.mw-driving{overflow:hidden}
 body.mw-driving nav,body.mw-driving header{visibility:hidden}
