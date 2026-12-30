@@ -138,10 +138,12 @@ phone, **📝 生词 → 在手机上添加生词** accepts one line per word, f
 are merged with the JSON list. Export them before clearing site data, then paste
 the new rows into `data/my-words.json` if they should stay in the repo.
 
-Driving Mode does **not** use the Web Speech API, because iOS stops that audio
-when the screen locks. It plays pre-generated MP3s through one `<audio>`
-element (clips concatenated into a single playlist) and sets Media Session
-metadata so Bluetooth / lock-screen play, pause, next and previous work.
+Driving Mode plays pre-generated MP3s clip by clip through one `<audio>`
+element and sets Media Session metadata so Bluetooth / lock-screen play, pause,
+next and previous work. The **开始** tap unlocks audio and `speechSynthesis`.
+If a clip is missing, fails to load, or has not started within a few seconds,
+the phone speaks that item (`en-AU` / English voice, or `zh-CN` for Chinese)
+so the loop keeps auto-advancing.
 
 After `data/my-words.json` changes, generate any missing clips:
 

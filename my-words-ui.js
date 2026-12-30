@@ -1,5 +1,6 @@
-// My Words tab: daily flashcards, phone-side add/export, and MP3 Driving Mode.
+// My Words tab: daily flashcards, phone-side add/export, and Driving Mode.
 (function () {
+  const LOAD_MS = 3500;
   const MW = {
     bank: [],
     words: [],
@@ -13,9 +14,10 @@
       on: false,
       playlist: [],
       starts: [],
-      url: null,
       idx: 0,
-      building: false
+      tok: 0,
+      silent: null,
+      unlocked: false
     }
   };
 
@@ -51,26 +53,129 @@
     return clip && clip[kind];
   }
 
-  function playSrc(src) {
-    const au = player();
-    if (!au || !src) return Promise.resolve();
-    au.pause();
-    au.src = src;
-    return au.play().catch(() => {});
+  let enVoice = null;
+  let zhVoice = null;
+  function pickVoices() {
+    if (!('speechSynthesis' in window)) return;
+    const voices = speechSynthesis.getVoices() || [];
+    enVoice = voices.find(v => /en[-_]AU/i.test(v.lang))
+      || voices.find(v => /^en[-_]GB/i.test(v.lang))
+      || voices.find(v => /^en/i.test(v.lang))
+      || null;
+    zhVoice = voices.find(v => /zh[-_]CN/i.test(v.lang))
+      || voices.find(v => /^zh/i.test(v.lang))
+      || null;
+  }
+  if ('speechSynthesis' in window) {
+    pickVoices();
+    speechSynthesis.addEventListener('voiceschanged', pickVoices);
+  }
+
+  function speakOnce(text, zh) {
+    return new Promise(resolve => {
+      if (!('speechSynthesis' in window) || !text) return resolve(false);
+      pickVoices();
+      try { speechSynthesis.cancel(); } catch (e) {}
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = zh ? 'zh-CN' : (enVoice && enVoice.lang) || 'en-AU';
+      if (zh && zhVoice) u.voice = zhVoice;
+      if (!zh && enVoice) u.voice = enVoice;
+      let done = false;
+      const finish = () => { if (!done) { done = true; resolve(true); } };
+      u.onend = finish;
+      u.onerror = finish;
+      setTimeout(finish, 4000 + String(text).length * 180);
+      try { speechSynthesis.speak(u); } catch (e) { finish(); }
+    });
   }
 
   function speakFallback(text, zh) {
-    if (!('speechSynthesis' in window) || !text) return;
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = zh ? 'zh-CN' : 'en-AU';
-    speechSynthesis.speak(u);
+    speakOnce(text, zh);
   }
 
-  function hear(w, kind) {
+  let playTok = 0;
+  let hearTok = 0;
+
+  function stopSilentIfIdle() {
+    if (MW.drive.on) return;
+    if (MW.drive.silent) try { MW.drive.silent.pause(); } catch (e) {}
+  }
+
+  function waitMs(ms, tok) {
+    return new Promise(resolve => {
+      const start = Date.now();
+      const tick = () => {
+        if ((tok != null && tok !== MW.drive.tok) || Date.now() - start >= ms) resolve();
+        else setTimeout(tick, 80);
+      };
+      tick();
+    });
+  }
+
+  function playElement(au, src, loadMs) {
+    return new Promise(resolve => {
+      if (!au || !src) return resolve(false);
+      const tok = ++playTok;
+      let settled = false;
+      const finish = ok => {
+        if (settled) return;
+        settled = true;
+        au.removeEventListener('ended', onEnded);
+        au.removeEventListener('error', onError);
+        au.removeEventListener('playing', onPlaying);
+        clearTimeout(loadTimer);
+        clearTimeout(playTimer);
+        if (tok !== playTok) return resolve(false);
+        if (!ok) try { au.pause(); } catch (e) {}
+        resolve(ok);
+      };
+      const onEnded = () => finish(true);
+      const onError = () => finish(false);
+      let playTimer = 0;
+      const onPlaying = () => {
+        clearTimeout(loadTimer);
+        const dur = Number(au.duration);
+        const cap = Number.isFinite(dur) && dur > 0 ? (dur * 1000) + 2500 : 20000;
+        playTimer = setTimeout(() => {
+          const nearEnd = au.ended || (Number.isFinite(dur) && dur > 0 && au.currentTime >= dur - 0.35);
+          finish(nearEnd);
+        }, cap);
+      };
+      const loadTimer = setTimeout(() => finish(false), loadMs || LOAD_MS);
+      au.addEventListener('ended', onEnded);
+      au.addEventListener('error', onError);
+      au.addEventListener('playing', onPlaying);
+      try { au.pause(); } catch (e) {}
+      au.src = src;
+      const play = au.play();
+      if (play && play.catch) play.catch(() => finish(false));
+    });
+  }
+
+  async function playSrc(src) {
+    const au = player();
+    if (!au || !src) return false;
+    return playElement(au, src, LOAD_MS);
+  }
+
+  async function hear(w, kind) {
+    const tok = ++hearTok;
+    unlockPlayback();
     const src = clipOf(w, kind || 'en');
-    if (src) return playSrc(src);
-    speakFallback(kind === 'zh' ? w.zh : kind === 'ex' ? (w.example || w.word) : w.word, kind === 'zh');
+    if (src) {
+      const ok = await playSrc(src);
+      if (tok !== hearTok) return;
+      if (ok) {
+        stopSilentIfIdle();
+        return;
+      }
+    }
+    if (tok !== hearTok || MW.drive.on) {
+      stopSilentIfIdle();
+      return;
+    }
+    await speakOnce(kind === 'zh' ? w.zh : kind === 'ex' ? (w.example || w.word) : w.word, kind === 'zh');
+    if (tok === hearTok) stopSilentIfIdle();
   }
 
   function download(name, text, type) {
@@ -201,8 +306,42 @@
 
   function driveWords() {
     const due = MyWords.todayQueue(MW.words, MW.state, TK);
-    const withAudio = (due.length ? due : MW.words).filter(w => clipOf(w, 'en'));
-    return withAudio;
+    return due.length ? due : MW.words;
+  }
+
+  function silentLoop() {
+    if (MW.drive.silent) return MW.drive.silent;
+    const sr = 8000, n = sr * 2, b = new ArrayBuffer(44 + n * 2), v = new DataView(b);
+    const ws = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+    ws(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); ws(8, 'WAVEfmt ');
+    v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true);
+    v.setUint16(34, 16, true); ws(36, 'data'); v.setUint32(40, n * 2, true);
+    const a = new Audio(URL.createObjectURL(new Blob([b], { type: 'audio/wav' })));
+    a.loop = true;
+    a.volume = 0.01;
+    a.setAttribute('playsinline', '');
+    MW.drive.silent = a;
+    return a;
+  }
+
+  function unlockPlayback() {
+    MW.drive.unlocked = true;
+    const silent = silentLoop();
+    silent.play().catch(() => {});
+    if ('speechSynthesis' in window) {
+      try {
+        speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(' ');
+        u.volume = 0;
+        speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+    const au = driveAudio();
+    if (au) {
+      au.setAttribute('playsinline', '');
+      au.playsInline = true;
+    }
   }
 
   function setMedia(w, playing) {
@@ -228,14 +367,9 @@
   }
 
   function currentDriveWord() {
-    const au = driveAudio();
-    const t = au ? au.currentTime : 0;
-    let cur = MW.drive.starts[0] || null;
-    for (const row of MW.drive.starts) {
-      if (row.t <= t + 0.05) cur = row;
-      else break;
-    }
-    return cur;
+    const item = MW.drive.playlist[MW.drive.idx] || MW.drive.playlist[0] || null;
+    if (!item) return MW.drive.starts[0] || null;
+    return { id: item.id, word: item.word, zh: item.zh };
   }
 
   function paintDrive() {
@@ -243,7 +377,7 @@
     if (!ov || ov.hidden) return;
     const cur = currentDriveWord();
     const n = MW.drive.starts.length;
-    const i = cur ? MW.drive.starts.findIndex(x => x.id === cur.id) : 0;
+    const i = cur ? Math.max(0, MW.drive.starts.findIndex(x => x.id === cur.id)) : 0;
     const now = document.getElementById('mwDvNow');
     if (now) now.innerHTML = cur
       ? `<div class="mw-dv-kicker">${i + 1} / ${n}</div><div class="mw-dv-word">${esc(cur.word)}</div>`
@@ -253,84 +387,86 @@
     setMedia(cur, MW.drive.on);
   }
 
-  function stripId3(u8) {
-    let start = 0;
-    if (u8.length > 10 && u8[0] === 0x49 && u8[1] === 0x44 && u8[2] === 0x33) {
-      const size = (u8[6] << 21) | (u8[7] << 14) | (u8[8] << 7) | u8[9];
-      start = 10 + size;
-    }
-    let end = u8.length;
-    if (end >= 128 && u8[end - 128] === 0x54 && u8[end - 127] === 0x41 && u8[end - 126] === 0x47) end -= 128;
-    return u8.subarray(start, end);
-  }
-
-  async function concatPlaylist(playlist) {
-    const cache = new Map();
-    const parts = [];
-    for (const item of playlist) {
-      if (!cache.has(item.src)) {
-        const res = await fetch(item.src);
-        if (!res.ok) throw new Error('audio ' + item.src);
-        cache.set(item.src, stripId3(new Uint8Array(await res.arrayBuffer())));
-      }
-      parts.push(cache.get(item.src));
-    }
-    return URL.createObjectURL(new Blob(parts, { type: 'audio/mpeg' }));
-  }
-
-  async function prepareDrive() {
+  function prepareDrive() {
     const status = document.getElementById('mwDvStatus');
     const words = driveWords();
     MW.drive.playlist = MyWords.buildPlaylist(words, MW.state.drive, MW.manifest);
     MW.drive.starts = MyWords.wordStarts(MW.drive.playlist);
+    MW.drive.idx = 0;
     if (!MW.drive.playlist.length) {
-      if (status) status.textContent = '还没有可播放的音频。请先把词写进 data/my-words.json 并生成 MP3。';
+      if (status) status.textContent = '还没有可播放的词。';
       return false;
     }
-    if (status) status.textContent = '正在准备连续音频…';
-    MW.drive.building = true;
-    try {
-      if (MW.drive.url) URL.revokeObjectURL(MW.drive.url);
-      MW.drive.url = await concatPlaylist(MW.drive.playlist);
-      const au = driveAudio();
-      au.src = MW.drive.url;
-      au.loop = true;
-      if (status) status.textContent = '锁屏后也会继续播放。请不要看屏幕。';
-      return true;
-    } catch (e) {
-      if (status) status.textContent = '音频加载失败，请检查网络后重试。';
-      return false;
-    } finally {
-      MW.drive.building = false;
+    if (status) status.textContent = '点开始后立即播放。MP3 不可用时会改用手机朗读。';
+    return true;
+  }
+
+  async function playClip(item, tok) {
+    if (!item || tok !== MW.drive.tok) return;
+    if (item.role === 'pause') {
+      await waitMs(Math.max(0.4, Number(item.s) || 1) * 1000, tok);
+      return;
+    }
+    if (item.src) {
+      const ok = await playElement(driveAudio(), item.src, LOAD_MS);
+      if (ok || tok !== MW.drive.tok) return;
+    }
+    if (item.speak) await speakOnce(item.speak, item.lang === 'zh');
+  }
+
+  async function driveRun(tok) {
+    while (MW.drive.on && tok === MW.drive.tok) {
+      if (!MW.drive.playlist.length) break;
+      if (MW.drive.idx >= MW.drive.playlist.length) MW.drive.idx = 0;
+      paintDrive();
+      await playClip(MW.drive.playlist[MW.drive.idx], tok);
+      if (tok !== MW.drive.tok) return;
+      MW.drive.idx = (MW.drive.idx + 1) % MW.drive.playlist.length;
     }
   }
 
   async function drivePlay(on) {
-    const au = driveAudio();
-    if (!au) return;
     if (on) {
+      hearTok += 1;
+      unlockPlayback();
       if (window.studyStop) window.studyStop();
       if (typeof dvPlay === 'function') try { dvPlay(false); } catch (e) {}
-      if (!MW.drive.url) {
-        const ok = await prepareDrive();
-        if (!ok) return;
+      if (!MW.drive.playlist.length) prepareDrive();
+      if (!MW.drive.playlist.length) {
+        paintDrive();
+        return;
       }
       MW.drive.on = true;
-      try { await au.play(); } catch (e) { MW.drive.on = false; }
+      const tok = ++MW.drive.tok;
+      paintDrive();
+      driveRun(tok);
     } else {
       MW.drive.on = false;
-      au.pause();
+      MW.drive.tok += 1;
+      const au = driveAudio();
+      if (au) try { au.pause(); } catch (e) {}
+      if (MW.drive.silent) try { MW.drive.silent.pause(); } catch (e) {}
+      if ('speechSynthesis' in window) try { speechSynthesis.cancel(); } catch (e) {}
+      paintDrive();
     }
-    paintDrive();
   }
 
   function driveMove(dir) {
-    const au = driveAudio();
-    if (!au || !MW.drive.starts.length) return;
+    if (!MW.drive.starts.length) return;
     const cur = currentDriveWord();
     let i = cur ? MW.drive.starts.findIndex(x => x.id === cur.id) : 0;
+    if (i < 0) i = 0;
     i = (i + dir + MW.drive.starts.length) % MW.drive.starts.length;
-    au.currentTime = MW.drive.starts[i].t + 0.01;
+    const target = MW.drive.starts[i];
+    const idx = MW.drive.playlist.findIndex(item => item.id === target.id && item.role === 'en');
+    MW.drive.idx = idx >= 0 ? idx : 0;
+    if (MW.drive.on) {
+      const au = driveAudio();
+      if (au) try { au.pause(); } catch (e) {}
+      if ('speechSynthesis' in window) try { speechSynthesis.cancel(); } catch (e) {}
+      const tok = ++MW.drive.tok;
+      driveRun(tok);
+    }
     paintDrive();
   }
 
@@ -370,15 +506,15 @@
       persist();
       const was = MW.drive.on;
       drivePlay(false);
-      MW.drive.url = null;
+      prepareDrive();
       if (was) await drivePlay(true);
-      else await prepareDrive();
       paintDrive();
     };
     document.getElementById('mwDvGap').onchange = rebuild;
     document.getElementById('mwDvRep').onchange = rebuild;
     document.getElementById('mwDvSpell').onchange = rebuild;
-    prepareDrive().then(paintDrive);
+    prepareDrive();
+    paintDrive();
   }
 
   function closeDrive() {
@@ -392,14 +528,8 @@
     const au = driveAudio();
     if (!au || au.dataset.bound) return;
     au.dataset.bound = '1';
-    au.addEventListener('timeupdate', paintDrive);
-    au.addEventListener('play', () => { MW.drive.on = true; paintDrive(); });
-    au.addEventListener('pause', () => { if (!au.ended) { MW.drive.on = false; paintDrive(); } });
-    au.addEventListener('ended', () => {
-      if (!MW.drive.on) return;
-      au.currentTime = 0;
-      au.play().catch(() => {});
-    });
+    au.setAttribute('playsinline', '');
+    au.playsInline = true;
   }
 
   window.myWordsOpen = async function () {

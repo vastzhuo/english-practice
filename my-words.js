@@ -195,7 +195,17 @@
     return /\s/.test(String(word || '').trim());
   }
 
-  // Build the driving clip list. Each item: {src, role, id, word, zh}
+  function speakText(w, role, letter) {
+    if (role === 'zh') return String((w && w.zh) || '');
+    if (role === 'ex') return String((w && (w.example || w.word)) || '');
+    if (role === 'spell') return String(letter || '').toUpperCase();
+    if (role === 'pause') return '';
+    return String((w && w.word) || '');
+  }
+
+  // Build the driving clip list. Each item: {src, role, id, word, zh, speak, lang, s}
+  // Missing MP3s stay in the list with an empty src so the player can fall back
+  // to speechSynthesis instead of dropping the word.
   function buildPlaylist(words, opts, manifest) {
     opts = opts || {};
     const gap = [2, 3, 5, 8].includes(Number(opts.gap)) ? Number(opts.gap) : 3;
@@ -207,25 +217,35 @@
     const pause = silence[String(gap)] || { src: silencePath(gap), s: gap };
     const short = silence['1'] || { src: silencePath(1), s: 1 };
     const out = [];
-    const push = (src, role, w, dur) => { if (src) out.push({ src, role, id: w.id, word: w.word, zh: w.zh, s: dur || 0 }); };
+    const push = (src, role, w, dur, letter) => {
+      out.push({
+        src: src || '',
+        role,
+        id: w.id,
+        word: w.word,
+        zh: w.zh,
+        speak: speakText(w, role, letter),
+        lang: role === 'zh' ? 'zh' : 'en',
+        s: dur || 0
+      });
+    };
     (words || []).forEach(w => {
-      const clip = clips[w.id];
-      if (!clip || !clip.en) return;
+      const clip = clips[w.id] || {};
       for (let r = 0; r < rep; r++) {
         push(clip.en, 'en', w, clip.en_s);
         push(pause.src, 'pause', w, pause.s);
         if (spell && !isPhrase(w.word)) {
           spellLetters(w.word).forEach(ch => {
-            const L = letters[ch];
-            if (L) push(L.src, 'spell', w, L.s);
+            const L = letters[ch] || {};
+            push(L.src, 'spell', w, L.s, ch);
           });
           push(short.src, 'pause', w, short.s);
         }
-        if (clip.zh) {
+        if (clip.zh || w.zh) {
           push(clip.zh, 'zh', w, clip.zh_s);
           push(short.src, 'pause', w, short.s);
         }
-        if (clip.ex) {
+        if (clip.ex || w.example) {
           push(clip.ex, 'ex', w, clip.ex_s);
           push(pause.src, 'pause', w, pause.s);
         }
@@ -253,7 +273,7 @@
   const api = {
     STORE, slug, todayKey, addDays, cleanEntry, parseLine, parsePaste, merge,
     emptyState, loadState, saveState, cardOf, todayQueue, rate,
-    clipPath, letterPath, silencePath, spellLetters, isPhrase, buildPlaylist, wordStarts
+    clipPath, letterPath, silencePath, spellLetters, isPhrase, speakText, buildPlaylist, wordStarts
   };
   root.MyWords = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
