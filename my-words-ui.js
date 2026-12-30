@@ -93,6 +93,14 @@
     speakOnce(text, zh);
   }
 
+  let playTok = 0;
+  let hearTok = 0;
+
+  function stopSilentIfIdle() {
+    if (MW.drive.on) return;
+    if (MW.drive.silent) try { MW.drive.silent.pause(); } catch (e) {}
+  }
+
   function waitMs(ms, tok) {
     return new Promise(resolve => {
       const start = Date.now();
@@ -107,6 +115,7 @@
   function playElement(au, src, loadMs) {
     return new Promise(resolve => {
       if (!au || !src) return resolve(false);
+      const tok = ++playTok;
       let settled = false;
       const finish = ok => {
         if (settled) return;
@@ -116,6 +125,7 @@
         au.removeEventListener('playing', onPlaying);
         clearTimeout(loadTimer);
         clearTimeout(playTimer);
+        if (tok !== playTok) return resolve(false);
         if (!ok) try { au.pause(); } catch (e) {}
         resolve(ok);
       };
@@ -126,7 +136,10 @@
         clearTimeout(loadTimer);
         const dur = Number(au.duration);
         const cap = Number.isFinite(dur) && dur > 0 ? (dur * 1000) + 2500 : 20000;
-        playTimer = setTimeout(() => finish(true), cap);
+        playTimer = setTimeout(() => {
+          const nearEnd = au.ended || (Number.isFinite(dur) && dur > 0 && au.currentTime >= dur - 0.35);
+          finish(nearEnd);
+        }, cap);
       };
       const loadTimer = setTimeout(() => finish(false), loadMs || LOAD_MS);
       au.addEventListener('ended', onEnded);
@@ -146,13 +159,23 @@
   }
 
   async function hear(w, kind) {
+    const tok = ++hearTok;
     unlockPlayback();
     const src = clipOf(w, kind || 'en');
     if (src) {
       const ok = await playSrc(src);
-      if (ok) return;
+      if (tok !== hearTok) return;
+      if (ok) {
+        stopSilentIfIdle();
+        return;
+      }
     }
-    speakFallback(kind === 'zh' ? w.zh : kind === 'ex' ? (w.example || w.word) : w.word, kind === 'zh');
+    if (tok !== hearTok || MW.drive.on) {
+      stopSilentIfIdle();
+      return;
+    }
+    await speakOnce(kind === 'zh' ? w.zh : kind === 'ex' ? (w.example || w.word) : w.word, kind === 'zh');
+    if (tok === hearTok) stopSilentIfIdle();
   }
 
   function download(name, text, type) {
@@ -404,6 +427,7 @@
 
   async function drivePlay(on) {
     if (on) {
+      hearTok += 1;
       unlockPlayback();
       if (window.studyStop) window.studyStop();
       if (typeof dvPlay === 'function') try { dvPlay(false); } catch (e) {}

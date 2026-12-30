@@ -19,9 +19,9 @@ const manifest = JSON.parse(fs.readFileSync(path.join(root, 'data/my-words-audio
 
 test('my-words.json is a simple append-only list of the handwritten batches', () => {
   assert.equal(Array.isArray(bank), true);
-  assert.equal(bank.length, 89);
+  assert.equal(bank.length, 616);
   const words = bank.map(row => row.word);
-  for (const need of ['skeptic', 'skeptical', 'forecasters', 'strict', 'decimals', 'just on board', 'subliminal', "I don't wish to", 'What was she to you?', 'periodic', 'tolerance', 'verbatim quote', "There's still time.", 'millennials / Gen Y', 'Always just out of reach.', 'introspective']) {
+  for (const need of ['skeptic', 'skeptical', 'forecasters', 'strict', 'decimals', 'just on board', 'subliminal', "I don't wish to", 'What was she to you?', 'periodic', 'tolerance', 'verbatim quote', "There's still time.", 'millennials / Gen Y', 'Always just out of reach.', 'introspective', "have butterflies in one's stomach", 'a swallow does not make a summer', 'lay one\'s cards on the table', 'on a whim', 'lost and found']) {
     assert.ok(words.includes(need), need);
   }
   const ids = new Set();
@@ -39,7 +39,7 @@ test('my-words.json is a simple append-only list of the handwritten batches', ()
     ids.add(id);
   }
   assert.equal(bank.filter(row => row.added === '2026-12-30').length, 27);
-  assert.equal(bank.filter(row => row.added === '2026-12-31').length, 62);
+  assert.equal(bank.filter(row => row.added === '2026-12-31').length, 589);
   const strict = bank.find(row => row.word === 'strict');
   assert.equal(strict.zh, '严格的');
   const phrase = bank.find(row => row.word === 'What was she to you?');
@@ -152,6 +152,9 @@ test('My Words tab, scripts and audio workflow are wired into the static site', 
   assert.match(ui, /speechSynthesis/);
   assert.match(ui, /unlockPlayback/);
   assert.match(ui, /LOAD_MS/);
+  assert.match(ui, /playTok/);
+  assert.match(ui, /hearTok/);
+  assert.match(ui, /stopSilentIfIdle/);
   assert.equal(ui.includes('concatPlaylist'), false);
   assert.equal(ui.includes('dvSay'), false);
   const workflow = fs.readFileSync(path.join(root, '.github/workflows/my-words-audio.yml'), 'utf8');
