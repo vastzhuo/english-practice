@@ -1892,10 +1892,16 @@ test('service worker never caches byte-range or partial audio responses', async 
   assert.equal(ranged.puts.length, 0);
   assert.equal(ranged.matches.length, 0, 'a ranged audio request must never read the cache');
   // a media URL without a Range header is still network-only
-  const media = loadServiceWorker({ fetch: () => Promise.resolve(new Response('whole', { status: 200 })) });
+  const mediaFetches = [];
+  const media = loadServiceWorker({ fetch: (request, init) => {
+    mediaFetches.push({ request, init });
+    return Promise.resolve(new Response('whole', { status: 200 }));
+  } });
   const whole = await media.dispatch(new Request('https://example.test/audio/sst/sst-2.mp3'));
   assert.equal(whole.status, 200);
   assert.equal(media.puts.length, 0);
+  assert.equal(mediaFetches.length, 1);
+  assert.equal(mediaFetches[0].init && mediaFetches[0].init.cache, 'no-cache');
 });
 
 test('service worker caches only a complete 200 and survives a failing cache.put', async () => {
