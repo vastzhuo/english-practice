@@ -2042,13 +2042,13 @@
       "ex": "audio/my-words/grief-ex.mp3",
       "ex_s": 2.52
     },
-    "remove": {
-      "en": "audio/my-words/remove-en.mp3",
+    "remorse": {
+      "en": "audio/my-words/remorse-en.mp3",
       "en_s": 1.92,
-      "zh": "audio/my-words/remove-zh.mp3",
+      "zh": "audio/my-words/remorse-zh.mp3",
       "zh_s": 1.92,
-      "ex": "audio/my-words/remove-ex.mp3",
-      "ex_s": 2.952
+      "ex": "audio/my-words/remorse-ex.mp3",
+      "ex_s": 3.36
     },
     "regret": {
       "en": "audio/my-words/regret-en.mp3",
@@ -2158,15 +2158,15 @@
       "en": "audio/my-words/solvent-en.mp3",
       "en_s": 1.92,
       "zh": "audio/my-words/solvent-zh.mp3",
-      "zh_s": 2.616,
+      "zh_s": 1.92,
       "ex": "audio/my-words/solvent-ex.mp3",
-      "ex_s": 2.736
+      "ex_s": 3.336
     },
     "lumbered": {
       "en": "audio/my-words/lumbered-en.mp3",
       "en_s": 1.92,
       "zh": "audio/my-words/lumbered-zh.mp3",
-      "zh_s": 2.328,
+      "zh_s": 1.92,
       "ex": "audio/my-words/lumbered-ex.mp3",
       "ex_s": 2.952
     },
@@ -2174,7 +2174,7 @@
       "en": "audio/my-words/privatization-en.mp3",
       "en_s": 2.088,
       "zh": "audio/my-words/privatization-zh.mp3",
-      "zh_s": 1.92,
+      "zh_s": 1.992,
       "ex": "audio/my-words/privatization-ex.mp3",
       "ex_s": 3.528
     },
@@ -3230,7 +3230,7 @@
       "en": "audio/my-words/lie-under-oath-en.mp3",
       "en_s": 2.16,
       "zh": "audio/my-words/lie-under-oath-zh.mp3",
-      "zh_s": 2.064,
+      "zh_s": 2.04,
       "ex": "audio/my-words/lie-under-oath-ex.mp3",
       "ex_s": 3.0
     },
