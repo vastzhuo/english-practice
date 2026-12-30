@@ -1742,7 +1742,7 @@
       "en": "audio/my-words/grandeur-en.mp3",
       "en_s": 1.92,
       "zh": "audio/my-words/grandeur-zh.mp3",
-      "zh_s": 2.64,
+      "zh_s": 1.92,
       "ex": "audio/my-words/grandeur-ex.mp3",
       "ex_s": 3.096
     },
@@ -2038,7 +2038,7 @@
       "en": "audio/my-words/grief-en.mp3",
       "en_s": 1.92,
       "zh": "audio/my-words/grief-zh.mp3",
-      "zh_s": 3.48,
+      "zh_s": 4.056,
       "ex": "audio/my-words/grief-ex.mp3",
       "ex_s": 2.52
     },
@@ -4062,7 +4062,7 @@
       "en": "audio/my-words/destiny-en.mp3",
       "en_s": 1.92,
       "zh": "audio/my-words/destiny-zh.mp3",
-      "zh_s": 1.92,
+      "zh_s": 2.064,
       "ex": "audio/my-words/destiny-ex.mp3",
       "ex_s": 2.976
     },
@@ -4070,7 +4070,7 @@
       "en": "audio/my-words/fate-en.mp3",
       "en_s": 1.92,
       "zh": "audio/my-words/fate-zh.mp3",
-      "zh_s": 3.24,
+      "zh_s": 2.88,
       "ex": "audio/my-words/fate-ex.mp3",
       "ex_s": 3.144
     },
@@ -4078,7 +4078,7 @@
       "en": "audio/my-words/fortune-en.mp3",
       "en_s": 1.92,
       "zh": "audio/my-words/fortune-zh.mp3",
-      "zh_s": 2.136,
+      "zh_s": 1.92,
       "ex": "audio/my-words/fortune-ex.mp3",
       "ex_s": 2.904
     },
@@ -4170,13 +4170,13 @@
       "ex": "audio/my-words/cannibals-ex.mp3",
       "ex_s": 3.816
     },
-    "anthropologist": {
-      "en": "audio/my-words/anthropologist-en.mp3",
-      "en_s": 2.112,
-      "zh": "audio/my-words/anthropologist-zh.mp3",
+    "anthropophagites": {
+      "en": "audio/my-words/anthropophagites-en.mp3",
+      "en_s": 2.256,
+      "zh": "audio/my-words/anthropophagites-zh.mp3",
       "zh_s": 1.92,
-      "ex": "audio/my-words/anthropologist-ex.mp3",
-      "ex_s": 3.36
+      "ex": "audio/my-words/anthropophagites-ex.mp3",
+      "ex_s": 3.648
     },
     "cannibalism": {
       "en": "audio/my-words/cannibalism-en.mp3",
@@ -4222,7 +4222,7 @@
       "en": "audio/my-words/mug-for-en.mp3",
       "en_s": 1.92,
       "zh": "audio/my-words/mug-for-zh.mp3",
-      "zh_s": 2.184,
+      "zh_s": 1.92,
       "ex": "audio/my-words/mug-for-ex.mp3",
       "ex_s": 2.448
     },
@@ -4230,7 +4230,7 @@
       "en": "audio/my-words/custom-en.mp3",
       "en_s": 1.92,
       "zh": "audio/my-words/custom-zh.mp3",
-      "zh_s": 2.064,
+      "zh_s": 1.92,
       "ex": "audio/my-words/custom-ex.mp3",
       "ex_s": 3.24
     },
@@ -4238,7 +4238,7 @@
       "en": "audio/my-words/custom-made-en.mp3",
       "en_s": 1.944,
       "zh": "audio/my-words/custom-made-zh.mp3",
-      "zh_s": 1.92,
+      "zh_s": 1.944,
       "ex": "audio/my-words/custom-made-ex.mp3",
       "ex_s": 2.832
     },
@@ -4246,7 +4246,7 @@
       "en": "audio/my-words/a-custom-tailor-en.mp3",
       "en_s": 2.16,
       "zh": "audio/my-words/a-custom-tailor-zh.mp3",
-      "zh_s": 2.184,
+      "zh_s": 1.92,
       "ex": "audio/my-words/a-custom-tailor-ex.mp3",
       "ex_s": 3.0
     },
