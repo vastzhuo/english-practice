@@ -217,6 +217,502 @@
       "zh_s": 2.472,
       "ex": "audio/my-words/what-was-she-to-you-ex.mp3",
       "ex_s": 4.248
+    },
+    "periodic": {
+      "en": "audio/my-words/periodic-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/periodic-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/periodic-ex.mp3",
+      "ex_s": 3.336
+    },
+    "tolerance": {
+      "en": "audio/my-words/tolerance-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/tolerance-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/tolerance-ex.mp3",
+      "ex_s": 3.336
+    },
+    "retrieve": {
+      "en": "audio/my-words/retrieve-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/retrieve-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/retrieve-ex.mp3",
+      "ex_s": 3.144
+    },
+    "chronic": {
+      "en": "audio/my-words/chronic-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/chronic-zh.mp3",
+      "zh_s": 2.328,
+      "ex": "audio/my-words/chronic-ex.mp3",
+      "ex_s": 2.448
+    },
+    "rusty": {
+      "en": "audio/my-words/rusty-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/rusty-zh.mp3",
+      "zh_s": 2.448,
+      "ex": "audio/my-words/rusty-ex.mp3",
+      "ex_s": 2.664
+    },
+    "rustiness": {
+      "en": "audio/my-words/rustiness-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/rustiness-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/rustiness-ex.mp3",
+      "ex_s": 3.36
+    },
+    "rust": {
+      "en": "audio/my-words/rust-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/rust-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/rust-ex.mp3",
+      "ex_s": 3.048
+    },
+    "shepherd": {
+      "en": "audio/my-words/shepherd-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/shepherd-zh.mp3",
+      "zh_s": 2.016,
+      "ex": "audio/my-words/shepherd-ex.mp3",
+      "ex_s": 3.144
+    },
+    "tremendous": {
+      "en": "audio/my-words/tremendous-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/tremendous-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/tremendous-ex.mp3",
+      "ex_s": 2.952
+    },
+    "tremendous-trust": {
+      "en": "audio/my-words/tremendous-trust-en.mp3",
+      "en_s": 2.184,
+      "zh": "audio/my-words/tremendous-trust-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/tremendous-trust-ex.mp3",
+      "ex_s": 3.288
+    },
+    "confidentiality": {
+      "en": "audio/my-words/confidentiality-en.mp3",
+      "en_s": 2.304,
+      "zh": "audio/my-words/confidentiality-zh.mp3",
+      "zh_s": 1.992,
+      "ex": "audio/my-words/confidentiality-ex.mp3",
+      "ex_s": 3.672
+    },
+    "deep-commitment": {
+      "en": "audio/my-words/deep-commitment-en.mp3",
+      "en_s": 2.04,
+      "zh": "audio/my-words/deep-commitment-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/deep-commitment-ex.mp3",
+      "ex_s": 3.648
+    },
+    "participant": {
+      "en": "audio/my-words/participant-en.mp3",
+      "en_s": 1.944,
+      "zh": "audio/my-words/participant-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/participant-ex.mp3",
+      "ex_s": 3.36
+    },
+    "verbatim-report": {
+      "en": "audio/my-words/verbatim-report-en.mp3",
+      "en_s": 2.28,
+      "zh": "audio/my-words/verbatim-report-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/verbatim-report-ex.mp3",
+      "ex_s": 3.408
+    },
+    "verbatim-transcript": {
+      "en": "audio/my-words/verbatim-transcript-en.mp3",
+      "en_s": 2.496,
+      "zh": "audio/my-words/verbatim-transcript-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/verbatim-transcript-ex.mp3",
+      "ex_s": 3.456
+    },
+    "verbatim-quote": {
+      "en": "audio/my-words/verbatim-quote-en.mp3",
+      "en_s": 2.232,
+      "zh": "audio/my-words/verbatim-quote-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/verbatim-quote-ex.mp3",
+      "ex_s": 4.008
+    },
+    "theres-still-time": {
+      "en": "audio/my-words/theres-still-time-en.mp3",
+      "en_s": 2.208,
+      "zh": "audio/my-words/theres-still-time-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/theres-still-time-ex.mp3",
+      "ex_s": 3.96
+    },
+    "bicker": {
+      "en": "audio/my-words/bicker-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/bicker-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/bicker-ex.mp3",
+      "ex_s": 3.672
+    },
+    "bickering": {
+      "en": "audio/my-words/bickering-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/bickering-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/bickering-ex.mp3",
+      "ex_s": 2.592
+    },
+    "constant-bickering": {
+      "en": "audio/my-words/constant-bickering-en.mp3",
+      "en_s": 2.088,
+      "zh": "audio/my-words/constant-bickering-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/constant-bickering-ex.mp3",
+      "ex_s": 3.336
+    },
+    "political-bickering": {
+      "en": "audio/my-words/political-bickering-en.mp3",
+      "en_s": 2.064,
+      "zh": "audio/my-words/political-bickering-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/political-bickering-ex.mp3",
+      "ex_s": 3.048
+    },
+    "heartburnings": {
+      "en": "audio/my-words/heartburnings-en.mp3",
+      "en_s": 1.992,
+      "zh": "audio/my-words/heartburnings-zh.mp3",
+      "zh_s": 1.992,
+      "ex": "audio/my-words/heartburnings-ex.mp3",
+      "ex_s": 3.936
+    },
+    "call-sb-to-account": {
+      "en": "audio/my-words/call-sb-to-account-en.mp3",
+      "en_s": 2.64,
+      "zh": "audio/my-words/call-sb-to-account-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/call-sb-to-account-ex.mp3",
+      "ex_s": 3.24
+    },
+    "millennials-gen-y": {
+      "en": "audio/my-words/millennials-gen-y-en.mp3",
+      "en_s": 2.64,
+      "zh": "audio/my-words/millennials-gen-y-zh.mp3",
+      "zh_s": 3.624,
+      "ex": "audio/my-words/millennials-gen-y-ex.mp3",
+      "ex_s": 4.344
+    },
+    "gen-z": {
+      "en": "audio/my-words/gen-z-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/gen-z-zh.mp3",
+      "zh_s": 3.408,
+      "ex": "audio/my-words/gen-z-ex.mp3",
+      "ex_s": 3.48
+    },
+    "generation-alpha": {
+      "en": "audio/my-words/generation-alpha-en.mp3",
+      "en_s": 2.304,
+      "zh": "audio/my-words/generation-alpha-zh.mp3",
+      "zh_s": 3.672,
+      "ex": "audio/my-words/generation-alpha-ex.mp3",
+      "ex_s": 3.84
+    },
+    "fame": {
+      "en": "audio/my-words/fame-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/fame-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/fame-ex.mp3",
+      "ex_s": 3.384
+    },
+    "practical": {
+      "en": "audio/my-words/practical-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/practical-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/practical-ex.mp3",
+      "ex_s": 2.712
+    },
+    "borders": {
+      "en": "audio/my-words/borders-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/borders-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/borders-ex.mp3",
+      "ex_s": 3.192
+    },
+    "extend-across": {
+      "en": "audio/my-words/extend-across-en.mp3",
+      "en_s": 2.112,
+      "zh": "audio/my-words/extend-across-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/extend-across-ex.mp3",
+      "ex_s": 3.528
+    },
+    "barely": {
+      "en": "audio/my-words/barely-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/barely-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/barely-ex.mp3",
+      "ex_s": 2.856
+    },
+    "old-enough-to-do-sth": {
+      "en": "audio/my-words/old-enough-to-do-sth-en.mp3",
+      "en_s": 2.952,
+      "zh": "audio/my-words/old-enough-to-do-sth-zh.mp3",
+      "zh_s": 2.544,
+      "ex": "audio/my-words/old-enough-to-do-sth-ex.mp3",
+      "ex_s": 2.712
+    },
+    "pursue": {
+      "en": "audio/my-words/pursue-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/pursue-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/pursue-ex.mp3",
+      "ex_s": 2.784
+    },
+    "necessarily": {
+      "en": "audio/my-words/necessarily-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/necessarily-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/necessarily-ex.mp3",
+      "ex_s": 3.384
+    },
+    "not-necessarily": {
+      "en": "audio/my-words/not-necessarily-en.mp3",
+      "en_s": 2.232,
+      "zh": "audio/my-words/not-necessarily-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/not-necessarily-ex.mp3",
+      "ex_s": 3.552
+    },
+    "harassment": {
+      "en": "audio/my-words/harassment-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/harassment-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/harassment-ex.mp3",
+      "ex_s": 3.504
+    },
+    "check-off": {
+      "en": "audio/my-words/check-off-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/check-off-zh.mp3",
+      "zh_s": 2.352,
+      "ex": "audio/my-words/check-off-ex.mp3",
+      "ex_s": 2.928
+    },
+    "bombarded": {
+      "en": "audio/my-words/bombarded-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/bombarded-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/bombarded-ex.mp3",
+      "ex_s": 3.264
+    },
+    "bombarded-with-phone-calls-text-messages": {
+      "en": "audio/my-words/bombarded-with-phone-calls-text-messages-en.mp3",
+      "en_s": 3.72,
+      "zh": "audio/my-words/bombarded-with-phone-calls-text-messages-zh.mp3",
+      "zh_s": 2.232,
+      "ex": "audio/my-words/bombarded-with-phone-calls-text-messages-ex.mp3",
+      "ex_s": 4.152
+    },
+    "pursue-a-career": {
+      "en": "audio/my-words/pursue-a-career-en.mp3",
+      "en_s": 2.136,
+      "zh": "audio/my-words/pursue-a-career-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/pursue-a-career-ex.mp3",
+      "ex_s": 3.72
+    },
+    "pursue-a-degree": {
+      "en": "audio/my-words/pursue-a-degree-en.mp3",
+      "en_s": 2.112,
+      "zh": "audio/my-words/pursue-a-degree-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/pursue-a-degree-ex.mp3",
+      "ex_s": 3.144
+    },
+    "intend-to-pursue": {
+      "en": "audio/my-words/intend-to-pursue-en.mp3",
+      "en_s": 2.208,
+      "zh": "audio/my-words/intend-to-pursue-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/intend-to-pursue-ex.mp3",
+      "ex_s": 3.384
+    },
+    "explicit": {
+      "en": "audio/my-words/explicit-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/explicit-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/explicit-ex.mp3",
+      "ex_s": 3.048
+    },
+    "be-woven-into-the-fabric-of-daily-living": {
+      "en": "audio/my-words/be-woven-into-the-fabric-of-daily-living-en.mp3",
+      "en_s": 3.432,
+      "zh": "audio/my-words/be-woven-into-the-fabric-of-daily-living-zh.mp3",
+      "zh_s": 2.088,
+      "ex": "audio/my-words/be-woven-into-the-fabric-of-daily-living-ex.mp3",
+      "ex_s": 4.032
+    },
+    "scroll": {
+      "en": "audio/my-words/scroll-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/scroll-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/scroll-ex.mp3",
+      "ex_s": 3.432
+    },
+    "leave-sb-with-a-sense-that": {
+      "en": "audio/my-words/leave-sb-with-a-sense-that-en.mp3",
+      "en_s": 2.832,
+      "zh": "audio/my-words/leave-sb-with-a-sense-that-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/leave-sb-with-a-sense-that-ex.mp3",
+      "ex_s": 3.84
+    },
+    "over-time": {
+      "en": "audio/my-words/over-time-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/over-time-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/over-time-ex.mp3",
+      "ex_s": 3.216
+    },
+    "subtle": {
+      "en": "audio/my-words/subtle-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/subtle-zh.mp3",
+      "zh_s": 2.304,
+      "ex": "audio/my-words/subtle-ex.mp3",
+      "ex_s": 3.024
+    },
+    "subtle-difference": {
+      "en": "audio/my-words/subtle-difference-en.mp3",
+      "en_s": 2.088,
+      "zh": "audio/my-words/subtle-difference-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/subtle-difference-ex.mp3",
+      "ex_s": 2.784
+    },
+    "obvious": {
+      "en": "audio/my-words/obvious-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/obvious-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/obvious-ex.mp3",
+      "ex_s": 3.216
+    },
+    "hard-to-shake": {
+      "en": "audio/my-words/hard-to-shake-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/hard-to-shake-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/hard-to-shake-ex.mp3",
+      "ex_s": 3.072
+    },
+    "lingering": {
+      "en": "audio/my-words/lingering-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/lingering-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/lingering-ex.mp3",
+      "ex_s": 3.192
+    },
+    "always-just-out-of-reach": {
+      "en": "audio/my-words/always-just-out-of-reach-en.mp3",
+      "en_s": 2.736,
+      "zh": "audio/my-words/always-just-out-of-reach-zh.mp3",
+      "zh_s": 2.208,
+      "ex": "audio/my-words/always-just-out-of-reach-ex.mp3",
+      "ex_s": 3.696
+    },
+    "segregate": {
+      "en": "audio/my-words/segregate-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/segregate-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/segregate-ex.mp3",
+      "ex_s": 3.84
+    },
+    "dramatically": {
+      "en": "audio/my-words/dramatically-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/dramatically-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/dramatically-ex.mp3",
+      "ex_s": 3.624
+    },
+    "undertaking": {
+      "en": "audio/my-words/undertaking-en.mp3",
+      "en_s": 1.944,
+      "zh": "audio/my-words/undertaking-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/undertaking-ex.mp3",
+      "ex_s": 3.408
+    },
+    "racially": {
+      "en": "audio/my-words/racially-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/racially-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/racially-ex.mp3",
+      "ex_s": 3.528
+    },
+    "guidance": {
+      "en": "audio/my-words/guidance-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/guidance-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/guidance-ex.mp3",
+      "ex_s": 3.168
+    },
+    "substitute": {
+      "en": "audio/my-words/substitute-en.mp3",
+      "en_s": 1.992,
+      "zh": "audio/my-words/substitute-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/substitute-ex.mp3",
+      "ex_s": 2.976
+    },
+    "held-back": {
+      "en": "audio/my-words/held-back-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/held-back-zh.mp3",
+      "zh_s": 2.04,
+      "ex": "audio/my-words/held-back-ex.mp3",
+      "ex_s": 2.76
+    },
+    "depressing": {
+      "en": "audio/my-words/depressing-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/depressing-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/depressing-ex.mp3",
+      "ex_s": 3.12
+    },
+    "introspective": {
+      "en": "audio/my-words/introspective-en.mp3",
+      "en_s": 1.992,
+      "zh": "audio/my-words/introspective-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/introspective-ex.mp3",
+      "ex_s": 3.552
     }
   },
   "letters": {

@@ -17,13 +17,14 @@ const MyWords = loadMyWords();
 const bank = JSON.parse(fs.readFileSync(path.join(root, 'data/my-words.json'), 'utf8'));
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'data/my-words-audio.json'), 'utf8'));
 
-test('my-words.json is a simple append-only list of the first handwritten batch', () => {
+test('my-words.json is a simple append-only list of the handwritten batches', () => {
   assert.equal(Array.isArray(bank), true);
-  assert.equal(bank.length, 27);
+  assert.equal(bank.length, 89);
   const words = bank.map(row => row.word);
-  for (const need of ['skeptic', 'skeptical', 'forecasters', 'strict', 'decimals', 'just on board', 'subliminal', "I don't wish to", 'What was she to you?']) {
+  for (const need of ['skeptic', 'skeptical', 'forecasters', 'strict', 'decimals', 'just on board', 'subliminal', "I don't wish to", 'What was she to you?', 'periodic', 'tolerance', 'verbatim quote', "There's still time.", 'millennials / Gen Y', 'Always just out of reach.', 'introspective']) {
     assert.ok(words.includes(need), need);
   }
+  const ids = new Set();
   for (const row of bank) {
     assert.equal(typeof row.word, 'string');
     assert.ok(row.word.trim());
@@ -31,13 +32,21 @@ test('my-words.json is a simple append-only list of the first handwritten batch'
     assert.equal(typeof row.zh, 'string');
     assert.ok(row.zh.trim(), row.word + ' needs a Chinese meaning');
     assert.match(row.added, /^\d{4}-\d{2}-\d{2}$/);
-    assert.equal(row.added, '2026-12-30');
+    assert.ok(row.added === '2026-12-30' || row.added === '2026-12-31', row.word);
     if (row.example) assert.equal(typeof row.example, 'string');
+    const id = MyWords.slug(row.word);
+    assert.equal(ids.has(id), false, 'duplicate slug ' + id);
+    ids.add(id);
   }
+  assert.equal(bank.filter(row => row.added === '2026-12-30').length, 27);
+  assert.equal(bank.filter(row => row.added === '2026-12-31').length, 62);
   const strict = bank.find(row => row.word === 'strict');
   assert.equal(strict.zh, '严格的');
   const phrase = bank.find(row => row.word === 'What was she to you?');
   assert.match(phrase.zh, /她/);
+  const later = bank.find(row => row.word === 'tolerance');
+  assert.equal(later.zh, '宽容/容忍');
+  assert.equal(later.added, '2026-12-31');
 });
 
 test('paste parser reads phone lines and slugifies phrases', () => {
@@ -57,7 +66,7 @@ test('local extra words merge without duplicating the JSON bank', () => {
     MyWords.cleanEntry({ word: 'hesitant', pos: 'adj.', zh: '犹豫的', added: '2026-12-31' })
   ];
   const merged = MyWords.merge(bank, extra);
-  assert.equal(merged.length, 28);
+  assert.equal(merged.length, bank.length + 1);
   assert.equal(merged.filter(row => row.id === 'strict').length, 1);
   assert.ok(merged.some(row => row.word === 'hesitant'));
 });
@@ -66,12 +75,12 @@ test('daily queue is new words plus due words, and Know schedules tomorrow', () 
   const words = bank.map(row => MyWords.cleanEntry(row));
   const state = MyWords.emptyState();
   const day = '2026-12-30';
-  assert.equal(MyWords.todayQueue(words, state, day).length, 27);
+  assert.equal(MyWords.todayQueue(words, state, day).length, bank.length);
   MyWords.rate(state, 'skeptic', true, day);
   assert.equal(state.srs.skeptic.due, '2026-12-31');
   assert.equal(state.srs.skeptic.interval, 1);
   const left = MyWords.todayQueue(words, state, day);
-  assert.equal(left.length, 26);
+  assert.equal(left.length, bank.length - 1);
   assert.equal(left.some(row => row.id === 'skeptic'), false);
   MyWords.rate(state, 'skeptical', false, day);
   assert.equal(state.srs.skeptical.due, day);
@@ -114,6 +123,16 @@ test('driving playlist walks word, pause, Chinese, example, word again', () => {
   assert.ok(spelled.some(item => item.role === 'spell'));
 });
 
+test('driving playlist keeps words that have no MP3 yet so speech can fall back', () => {
+  const words = [MyWords.cleanEntry({ word: 'periodic', pos: 'adj.', zh: '定期的', added: '2026-12-31', example: 'We have a periodic review every month.' })];
+  const playlist = MyWords.buildPlaylist(words, { gap: 3, rep: 1, spell: false }, { clips: {}, letters: {}, silence: {} });
+  assert.ok(playlist.length > 0);
+  assert.equal(playlist[0].role, 'en');
+  assert.equal(playlist[0].src, '');
+  assert.equal(playlist[0].speak, 'periodic');
+  assert.ok(playlist.some(item => item.role === 'zh' && item.speak === '定期的'));
+});
+
 test('My Words tab, scripts and audio workflow are wired into the static site', () => {
   const index = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
@@ -130,8 +149,10 @@ test('My Words tab, scripts and audio workflow are wired into the static site', 
   assert.match(sw, /data\/my-words\.json/);
   assert.match(app, /t==='mywords'/);
   assert.match(ui, /mediaSession/);
-  assert.match(ui, /concatPlaylist/);
   assert.match(ui, /speechSynthesis/);
+  assert.match(ui, /unlockPlayback/);
+  assert.match(ui, /LOAD_MS/);
+  assert.equal(ui.includes('concatPlaylist'), false);
   assert.equal(ui.includes('dvSay'), false);
   const workflow = fs.readFileSync(path.join(root, '.github/workflows/my-words-audio.yml'), 'utf8');
   assert.match(workflow, /data\/my-words\.json/);
