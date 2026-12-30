@@ -24,7 +24,9 @@ self.addEventListener('fetch',e=>{
   try{url=String(req.url||'')}catch(err){}
   const ranged=!!(req.headers&&typeof req.headers.get==='function'&&req.headers.get('range'));
   if(ranged||MEDIA.test(url)){
-    e.respondWith(fetch(req).then(r=>r||offline()).catch(()=>offline()));
+    // Revalidate with the server. GitHub Pages marks MP3s fresh for 10 minutes,
+    // so a default fetch can replay a clip whose words were just corrected.
+    e.respondWith(fetch(req,{cache:'no-cache'}).then(r=>r||offline()).catch(()=>offline()));
     return;
   }
   e.respondWith(fetch(req,{cache:'no-cache'}).then(r=>{
