@@ -46,7 +46,7 @@ test('my-words.json is a simple append-only list of the handwritten batches', ()
   assert.equal(delay.example, 'delay gratification');
   assert.equal(delay.added, '2027-01-02');
   assert.equal(bank.some(row => row.word === 'barley'), false);
-  assert.equal(bank.find(row => row.word === 'chamber').zh, '房间，议事厅');
+  assert.equal(bank.find(row => row.word === 'chamber').zh, '房间，议事厅；洞穴，枪膛');
   const strict = bank.find(row => row.word === 'strict');
   assert.equal(strict.zh, '严格的');
   const phrase = bank.find(row => row.word === 'What was she to you?');
