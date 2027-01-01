@@ -307,33 +307,31 @@
     const w = current();
     const done = !w;
     const reviewed = MW.state.reviewed[TK] || 0;
-    let card = '';
-    if (done) {
-      card = `<div class="card mw-card"><b>今天的生词复习完成</b><p class="mw-note">共 ${total} 个词 · 今日已标记 ${reviewed} 次。到期的词明天还会再来。</p>
-        <button class="btn" id="mwAgain">再练一遍到期词</button></div>`;
-    } else {
-      card = `<div class="card mw-card">
-        <small>${MW.i + 1} / ${MW.queue.length} · 今日新词和到期词</small>
+    el.innerHTML = `<div class="card">
+        <b>我的生词</b>
+        <p class="mw-note">每天手写的新词。先看英文，点喇叭听读音，再显示中文。开车请用下面的开车模式，锁屏也能继续播。</p>
+        <div class="stats"><div class="stat"><b id="mwLeft"></b>今日待复习</div><div class="stat"><b id="mwTotal"></b>词库总数</div></div>
+        <button class="btn study-go" id="mwDriveOpen" type="button">🚗 开车复习</button>
+      </div>
+      <div class="card mw-card" id="mwDone" hidden><b>今天的生词复习完成</b><p class="mw-note" id="mwDoneNote"></p>
+        <button class="btn" id="mwAgain">再练一遍到期词</button></div>
+      <div class="card mw-card" id="mwActive" hidden>
+        <small id="mwProgress"></small>
         <div class="word mw-word"><span id="mwWordText"></span> <button class="spk" id="mwHear" type="button" aria-label="播放读音">🔊</button></div>
         <div class="mw-pos" id="mwPos"></div>
-        ${MW.revealed ? `<div class="mean" id="mwMean"></div>
+        <div id="mwRevealBox" hidden>
+          <div class="mean" id="mwMean"></div>
           <div id="mwColloc"></div>
-          ${w.example ? `<div class="ex" lang="en"><span id="mwExText"></span> <button class="spk" id="mwHearEx" type="button">🔊</button><div class="mw-ex-zh" id="mwExZh"></div></div>` : ''}
-          <button class="btn alt" id="mwHearZh" type="button">🔊 中文</button>`
-        : `<button class="btn alt" id="mwReveal" type="button">显示中文、搭配和例句</button>`}
+          <div class="ex" lang="en" id="mwExBox" hidden><span id="mwExText"></span> <button class="spk" id="mwHearEx" type="button">🔊</button><div class="mw-ex-zh" id="mwExZh"></div></div>
+          <button class="btn alt" id="mwHearZh" type="button">🔊 中文</button>
+        </div>
+        <button class="btn alt" id="mwReveal" type="button">显示中文、搭配和例句</button>
         <div class="mw-rate">
           <button class="btn mw-know" id="mwKnow" type="button">认识</button>
           <button class="btn alt mw-dont" id="mwDont" type="button">不认识</button>
         </div>
-      </div>`;
-    }
-    el.innerHTML = `<div class="card">
-        <b>我的生词</b>
-        <p class="mw-note">每天手写的新词。先看英文，点喇叭听读音，再显示中文。开车请用下面的开车模式，锁屏也能继续播。</p>
-        <div class="stats"><div class="stat"><b>${left}</b>今日待复习</div><div class="stat"><b>${total}</b>词库总数</div></div>
-        <button class="btn study-go" id="mwDriveOpen" type="button">🚗 开车复习</button>
-      </div>` + card +
-      `<details class="card mw-add"><summary>在手机上添加生词</summary>
+      </div>
+      <details class="card mw-add"><summary>在手机上添加生词</summary>
         <p class="mw-note">每行一个，格式：<code>word adj. 中文</code>。保存在这台手机里。长期保存请导出，或把词补进仓库的 <code>data/my-words.json</code>。</p>
         <textarea id="mwPaste" class="mw-box" rows="5" placeholder="strict adj. 严格的&#10;I don't wish to 我不想…"></textarea>
         <button class="btn" id="mwAdd" type="button">加入列表</button>
@@ -341,9 +339,22 @@
         <button class="btn alt" id="mwExportLocal" type="button">导出手机新增的词</button>
         <button class="btn alt" id="mwExportAll" type="button">导出全部词（JSON）</button>
       </details>
-      <details class="card" id="mwAllWords"><summary>全部生词（${total}）</summary>
+      <details class="card" id="mwAllWords"><summary id="mwAllSummary"></summary>
         <div class="mw-list" id="mwList"></div>
       </details>`;
+    document.getElementById('mwLeft').textContent = String(left);
+    document.getElementById('mwTotal').textContent = String(total);
+    document.getElementById('mwAllSummary').textContent = '全部生词（' + total + '）';
+    document.getElementById('mwDone').hidden = !done;
+    document.getElementById('mwActive').hidden = done;
+    if (done) {
+      document.getElementById('mwDoneNote').textContent = '共 ' + total + ' 个词 · 今日已标记 ' + reviewed + ' 次。到期的词明天还会再来。';
+    } else {
+      document.getElementById('mwProgress').textContent = (MW.i + 1) + ' / ' + MW.queue.length + ' · 今日新词和到期词';
+      document.getElementById('mwRevealBox').hidden = !MW.revealed;
+      document.getElementById('mwReveal').hidden = MW.revealed;
+      document.getElementById('mwExBox').hidden = !w.example;
+    }
     const allWords = document.getElementById('mwAllWords');
     if (allWords) allWords.ontoggle = () => {
       const list = document.getElementById('mwList');
