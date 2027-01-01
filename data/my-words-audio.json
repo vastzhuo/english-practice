@@ -4929,6 +4929,318 @@
       "zh_s": 1.92,
       "ex": "audio/my-words/best-seller-ex.mp3",
       "ex_s": 3.144
+    },
+    "ridicule": {
+      "en": "audio/my-words/ridicule-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/ridicule-zh.mp3",
+      "zh_s": 4.68,
+      "ex": "audio/my-words/ridicule-ex.mp3",
+      "ex_s": 3.936
+    },
+    "mock": {
+      "en": "audio/my-words/mock-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/mock-zh.mp3",
+      "zh_s": 3.48,
+      "ex": "audio/my-words/mock-ex.mp3",
+      "ex_s": 3.096
+    },
+    "scoff": {
+      "en": "audio/my-words/scoff-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/scoff-zh.mp3",
+      "zh_s": 3.96,
+      "ex": "audio/my-words/scoff-ex.mp3",
+      "ex_s": 3.144
+    },
+    "sneer": {
+      "en": "audio/my-words/sneer-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/sneer-zh.mp3",
+      "zh_s": 3.288,
+      "ex": "audio/my-words/sneer-ex.mp3",
+      "ex_s": 2.472
+    },
+    "inspiring": {
+      "en": "audio/my-words/inspiring-en.mp3",
+      "en_s": 1.968,
+      "zh": "audio/my-words/inspiring-zh.mp3",
+      "zh_s": 2.904,
+      "ex": "audio/my-words/inspiring-ex.mp3",
+      "ex_s": 3.096
+    },
+    "earthly": {
+      "en": "audio/my-words/earthly-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/earthly-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/earthly-ex.mp3",
+      "ex_s": 2.928
+    },
+    "afford": {
+      "en": "audio/my-words/afford-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/afford-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/afford-ex.mp3",
+      "ex_s": 3.432
+    },
+    "spiritual": {
+      "en": "audio/my-words/spiritual-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/spiritual-zh.mp3",
+      "zh_s": 2.256,
+      "ex": "audio/my-words/spiritual-ex.mp3",
+      "ex_s": 3.552
+    },
+    "heavenly": {
+      "en": "audio/my-words/heavenly-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/heavenly-zh.mp3",
+      "zh_s": 2.376,
+      "ex": "audio/my-words/heavenly-ex.mp3",
+      "ex_s": 2.904
+    },
+    "prosperous": {
+      "en": "audio/my-words/prosperous-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/prosperous-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/prosperous-ex.mp3",
+      "ex_s": 3.96
+    },
+    "excavate": {
+      "en": "audio/my-words/excavate-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/excavate-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/excavate-ex.mp3",
+      "ex_s": 3.72
+    },
+    "every-other-day": {
+      "en": "audio/my-words/every-other-day-en.mp3",
+      "en_s": 2.04,
+      "zh": "audio/my-words/every-other-day-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/every-other-day-ex.mp3",
+      "ex_s": 3.048
+    },
+    "during-the-week": {
+      "en": "audio/my-words/during-the-week-en.mp3",
+      "en_s": 1.968,
+      "zh": "audio/my-words/during-the-week-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/during-the-week-ex.mp3",
+      "ex_s": 3.744
+    },
+    "plentiful": {
+      "en": "audio/my-words/plentiful-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/plentiful-zh.mp3",
+      "zh_s": 2.328,
+      "ex": "audio/my-words/plentiful-ex.mp3",
+      "ex_s": 3.0
+    },
+    "biography": {
+      "en": "audio/my-words/biography-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/biography-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/biography-ex.mp3",
+      "ex_s": 3.432
+    },
+    "autonomous": {
+      "en": "audio/my-words/autonomous-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/autonomous-zh.mp3",
+      "zh_s": 2.256,
+      "ex": "audio/my-words/autonomous-ex.mp3",
+      "ex_s": 4.08
+    },
+    "every-couple-of-days": {
+      "en": "audio/my-words/every-couple-of-days-en.mp3",
+      "en_s": 2.328,
+      "zh": "audio/my-words/every-couple-of-days-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/every-couple-of-days-ex.mp3",
+      "ex_s": 3.288
+    },
+    "overcrowded": {
+      "en": "audio/my-words/overcrowded-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/overcrowded-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/overcrowded-ex.mp3",
+      "ex_s": 3.432
+    },
+    "govern": {
+      "en": "audio/my-words/govern-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/govern-zh.mp3",
+      "zh_s": 2.016,
+      "ex": "audio/my-words/govern-ex.mp3",
+      "ex_s": 3.624
+    },
+    "be-governed-by": {
+      "en": "audio/my-words/be-governed-by-en.mp3",
+      "en_s": 2.016,
+      "zh": "audio/my-words/be-governed-by-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/be-governed-by-ex.mp3",
+      "ex_s": 3.456
+    },
+    "acquisition": {
+      "en": "audio/my-words/acquisition-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/acquisition-zh.mp3",
+      "zh_s": 2.088,
+      "ex": "audio/my-words/acquisition-ex.mp3",
+      "ex_s": 3.6
+    },
+    "m-a": {
+      "en": "audio/my-words/m-a-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/m-a-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/m-a-ex.mp3",
+      "ex_s": 4.872
+    },
+    "acquisition-cost": {
+      "en": "audio/my-words/acquisition-cost-en.mp3",
+      "en_s": 2.328,
+      "zh": "audio/my-words/acquisition-cost-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/acquisition-cost-ex.mp3",
+      "ex_s": 3.96
+    },
+    "rival-team": {
+      "en": "audio/my-words/rival-team-en.mp3",
+      "en_s": 2.04,
+      "zh": "audio/my-words/rival-team-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/rival-team-ex.mp3",
+      "ex_s": 3.504
+    },
+    "rival-company": {
+      "en": "audio/my-words/rival-company-en.mp3",
+      "en_s": 2.088,
+      "zh": "audio/my-words/rival-company-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/rival-company-ex.mp3",
+      "ex_s": 3.384
+    },
+    "ambition": {
+      "en": "audio/my-words/ambition-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/ambition-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/ambition-ex.mp3",
+      "ex_s": 3.6
+    },
+    "delightful": {
+      "en": "audio/my-words/delightful-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/delightful-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/delightful-ex.mp3",
+      "ex_s": 3.384
+    },
+    "parable": {
+      "en": "audio/my-words/parable-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/parable-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/parable-ex.mp3",
+      "ex_s": 3.552
+    },
+    "a-set-of-parables": {
+      "en": "audio/my-words/a-set-of-parables-en.mp3",
+      "en_s": 2.232,
+      "zh": "audio/my-words/a-set-of-parables-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/a-set-of-parables-ex.mp3",
+      "ex_s": 3.264
+    },
+    "baffle": {
+      "en": "audio/my-words/baffle-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/baffle-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/baffle-ex.mp3",
+      "ex_s": 3.864
+    },
+    "ahead-of-you-stretches-your-future": {
+      "en": "audio/my-words/ahead-of-you-stretches-your-future-en.mp3",
+      "en_s": 2.856,
+      "zh": "audio/my-words/ahead-of-you-stretches-your-future-zh.mp3",
+      "zh_s": 2.568,
+      "ex": "audio/my-words/ahead-of-you-stretches-your-future-ex.mp3",
+      "ex_s": 3.912
+    },
+    "ahead-of-us-lies-a-long-journey": {
+      "en": "audio/my-words/ahead-of-us-lies-a-long-journey-en.mp3",
+      "en_s": 3.0,
+      "zh": "audio/my-words/ahead-of-us-lies-a-long-journey-zh.mp3",
+      "zh_s": 2.64,
+      "ex": "audio/my-words/ahead-of-us-lies-a-long-journey-ex.mp3",
+      "ex_s": 4.032
+    },
+    "accomplish": {
+      "en": "audio/my-words/accomplish-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/accomplish-zh.mp3",
+      "zh_s": 2.136,
+      "ex": "audio/my-words/accomplish-ex.mp3",
+      "ex_s": 3.24
+    },
+    "gratify": {
+      "en": "audio/my-words/gratify-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/gratify-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/gratify-ex.mp3",
+      "ex_s": 3.312
+    },
+    "instant-gratification": {
+      "en": "audio/my-words/instant-gratification-en.mp3",
+      "en_s": 2.424,
+      "zh": "audio/my-words/instant-gratification-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/instant-gratification-ex.mp3",
+      "ex_s": 3.624
+    },
+    "delay-gratification": {
+      "en": "audio/my-words/delay-gratification-en.mp3",
+      "en_s": 2.424,
+      "zh": "audio/my-words/delay-gratification-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/delay-gratification-ex.mp3",
+      "ex_s": 4.032
+    },
+    "delayed-gratification": {
+      "en": "audio/my-words/delayed-gratification-en.mp3",
+      "en_s": 2.496,
+      "zh": "audio/my-words/delayed-gratification-zh.mp3",
+      "zh_s": 1.92,
+      "ex": "audio/my-words/delayed-gratification-ex.mp3",
+      "ex_s": 4.2
+    },
+    "social-media-feeds-instant-gratification": {
+      "en": "audio/my-words/social-media-feeds-instant-gratification-en.mp3",
+      "en_s": 3.624,
+      "zh": "audio/my-words/social-media-feeds-instant-gratification-zh.mp3",
+      "zh_s": 3.12,
+      "ex": "audio/my-words/social-media-feeds-instant-gratification-ex.mp3",
+      "ex_s": 4.968
+    },
+    "delay": {
+      "en": "audio/my-words/delay-en.mp3",
+      "en_s": 1.92,
+      "zh": "audio/my-words/delay-zh.mp3",
+      "zh_s": 2.136,
+      "ex": "audio/my-words/delay-ex.mp3",
+      "ex_s": 2.424
     }
   },
   "letters": {

@@ -19,9 +19,9 @@ const manifest = JSON.parse(fs.readFileSync(path.join(root, 'data/my-words-audio
 
 test('my-words.json is a simple append-only list of the handwritten batches', () => {
   assert.equal(Array.isArray(bank), true);
-  assert.equal(bank.length, 616);
+  assert.equal(bank.length, 655);
   const words = bank.map(row => row.word);
-  for (const need of ['skeptic', 'skeptical', 'forecasters', 'strict', 'decimals', 'just on board', 'subliminal', "I don't wish to", 'What was she to you?', 'periodic', 'tolerance', 'verbatim quote', "There's still time.", 'millennials / Gen Y', 'Always just out of reach.', 'introspective', "have butterflies in one's stomach", 'a swallow does not make a summer', 'lay one\'s cards on the table', 'on a whim', 'lost and found']) {
+  for (const need of ['skeptic', 'skeptical', 'forecasters', 'strict', 'decimals', 'just on board', 'subliminal', "I don't wish to", 'What was she to you?', 'periodic', 'tolerance', 'verbatim quote', "There's still time.", 'millennials / Gen Y', 'Always just out of reach.', 'introspective', "have butterflies in one's stomach", 'a swallow does not make a summer', 'lay one\'s cards on the table', 'on a whim', 'lost and found', 'ridicule', 'delay', 'M&A', 'instant gratification']) {
     assert.ok(words.includes(need), need);
   }
   const ids = new Set();
@@ -32,7 +32,7 @@ test('my-words.json is a simple append-only list of the handwritten batches', ()
     assert.equal(typeof row.zh, 'string');
     assert.ok(row.zh.trim(), row.word + ' needs a Chinese meaning');
     assert.match(row.added, /^\d{4}-\d{2}-\d{2}$/);
-    assert.ok(row.added === '2026-12-30' || row.added === '2026-12-31', row.word);
+    assert.ok(row.added === '2026-12-30' || row.added === '2026-12-31' || row.added === '2027-01-02', row.word);
     if (row.example) assert.equal(typeof row.example, 'string');
     const id = MyWords.slug(row.word);
     assert.equal(ids.has(id), false, 'duplicate slug ' + id);
@@ -40,6 +40,13 @@ test('my-words.json is a simple append-only list of the handwritten batches', ()
   }
   assert.equal(bank.filter(row => row.added === '2026-12-30').length, 27);
   assert.equal(bank.filter(row => row.added === '2026-12-31').length, 589);
+  assert.equal(bank.filter(row => row.added === '2027-01-02').length, 39);
+  const delay = bank.find(row => row.word === 'delay');
+  assert.equal(delay.zh, '推迟，延迟');
+  assert.equal(delay.example, 'delay gratification');
+  assert.equal(delay.added, '2027-01-02');
+  assert.equal(bank.some(row => row.word === 'barley'), false);
+  assert.equal(bank.find(row => row.word === 'chamber').zh, '房间，议事厅');
   const strict = bank.find(row => row.word === 'strict');
   assert.equal(strict.zh, '严格的');
   const phrase = bank.find(row => row.word === 'What was she to you?');
