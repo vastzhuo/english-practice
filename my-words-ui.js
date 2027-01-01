@@ -314,8 +314,8 @@
     } else {
       card = `<div class="card mw-card">
         <small>${MW.i + 1} / ${MW.queue.length} · 今日新词和到期词</small>
-        <div class="word mw-word">${esc(w.word)} <button class="spk" id="mwHear" type="button" aria-label="播放读音">🔊</button></div>
-        ${w.pos ? `<div class="mw-pos">${esc(w.pos)}</div>` : ''}
+        <div class="word mw-word"><span id="mwWordText"></span> <button class="spk" id="mwHear" type="button" aria-label="播放读音">🔊</button></div>
+        <div class="mw-pos" id="mwPos"></div>
         ${MW.revealed ? `<div class="mean" id="mwMean"></div>
           <div id="mwColloc"></div>
           ${w.example ? `<div class="ex" lang="en"><span id="mwExText"></span> <button class="spk" id="mwHearEx" type="button">🔊</button><div class="mw-ex-zh" id="mwExZh"></div></div>` : ''}
@@ -345,6 +345,10 @@
         <div class="mw-list" id="mwList"></div>
       </details>`;
     fillWordList(document.getElementById('mwList'));
+    const wordText = document.getElementById('mwWordText');
+    if (wordText && w) wordText.textContent = w.word || '';
+    const posEl = document.getElementById('mwPos');
+    if (posEl && w) posEl.textContent = w.pos || '';
     const mean = document.getElementById('mwMean');
     if (mean && w) mean.textContent = w.zh || '（还没有中文）';
     fillCollocations(document.getElementById('mwColloc'), w);
