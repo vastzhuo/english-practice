@@ -225,10 +225,61 @@
     if (note) note.textContent = n ? ('已加入 ' + n + ' 个词。开车朗读要等这些词写进 data/my-words.json 并生成音频。') : '这些词已经在列表里了。';
   }
 
-  function collocationHtml(w) {
+  function fillCollocations(host, w) {
     const rows = (w && w.collocations) || [];
-    if (!rows.length) return '';
-    return `<div class="mw-colloc"><small>搭配</small>${rows.map(item => `<div><span lang="en">${esc(item.en)}</span> <span class="mw-colloc-zh">${esc(item.zh)}</span></div>`).join('')}</div>`;
+    if (!host || !rows.length) return;
+    const box = document.createElement('div');
+    box.className = 'mw-colloc';
+    const label = document.createElement('small');
+    label.textContent = '搭配';
+    box.appendChild(label);
+    rows.forEach(item => {
+      const line = document.createElement('div');
+      const en = document.createElement('span');
+      en.lang = 'en';
+      en.textContent = item.en || '';
+      const zh = document.createElement('span');
+      zh.className = 'mw-colloc-zh';
+      zh.textContent = item.zh || '';
+      line.appendChild(en);
+      line.appendChild(document.createTextNode(' '));
+      line.appendChild(zh);
+      box.appendChild(line);
+    });
+    host.appendChild(box);
+  }
+
+  function fillWordList(host) {
+    if (!host) return;
+    MW.words.forEach(item => {
+      const row = document.createElement('div');
+      row.className = 'mw-row';
+      const word = document.createElement('b');
+      word.textContent = item.word || '';
+      const pos = document.createElement('small');
+      pos.textContent = item.pos || '';
+      const zh = document.createElement('div');
+      zh.textContent = item.zh || '';
+      row.appendChild(word);
+      row.appendChild(document.createTextNode(' '));
+      row.appendChild(pos);
+      row.appendChild(zh);
+      fillCollocations(row, item);
+      if (item.example) {
+        const ex = document.createElement('div');
+        ex.className = 'ex';
+        ex.lang = 'en';
+        ex.textContent = item.example;
+        row.appendChild(ex);
+      }
+      if (item.example_zh) {
+        const exZh = document.createElement('div');
+        exZh.className = 'mw-ex-zh';
+        exZh.textContent = item.example_zh;
+        row.appendChild(exZh);
+      }
+      host.appendChild(row);
+    });
   }
 
   function current() { return MW.queue[MW.i]; }
@@ -265,9 +316,9 @@
         <small>${MW.i + 1} / ${MW.queue.length} · 今日新词和到期词</small>
         <div class="word mw-word">${esc(w.word)} <button class="spk" id="mwHear" type="button" aria-label="播放读音">🔊</button></div>
         ${w.pos ? `<div class="mw-pos">${esc(w.pos)}</div>` : ''}
-        ${MW.revealed ? `<div class="mean">${esc(w.zh || '（还没有中文）')}</div>
-          ${collocationHtml(w)}
-          ${w.example ? `<div class="ex" lang="en">${esc(w.example)} <button class="spk" id="mwHearEx" type="button">🔊</button>${w.example_zh ? `<div class="mw-ex-zh">${esc(w.example_zh)}</div>` : ''}</div>` : ''}
+        ${MW.revealed ? `<div class="mean" id="mwMean"></div>
+          <div id="mwColloc"></div>
+          ${w.example ? `<div class="ex" lang="en"><span id="mwExText"></span> <button class="spk" id="mwHearEx" type="button">🔊</button><div class="mw-ex-zh" id="mwExZh"></div></div>` : ''}
           <button class="btn alt" id="mwHearZh" type="button">🔊 中文</button>`
         : `<button class="btn alt" id="mwReveal" type="button">显示中文、搭配和例句</button>`}
         <div class="mw-rate">
@@ -291,8 +342,16 @@
         <button class="btn alt" id="mwExportAll" type="button">导出全部词（JSON）</button>
       </details>
       <details class="card"><summary>全部生词（${total}）</summary>
-        <div class="mw-list">${MW.words.map(item => `<div class="mw-row"><b>${esc(item.word)}</b> <small>${esc(item.pos || '')}</small><div>${esc(item.zh || '')}</div>${collocationHtml(item)}${item.example ? `<div class="ex" lang="en">${esc(item.example)}</div>` : ''}${item.example_zh ? `<div class="mw-ex-zh">${esc(item.example_zh)}</div>` : ''}</div>`).join('')}</div>
+        <div class="mw-list" id="mwList"></div>
       </details>`;
+    fillWordList(document.getElementById('mwList'));
+    const mean = document.getElementById('mwMean');
+    if (mean && w) mean.textContent = w.zh || '（还没有中文）';
+    fillCollocations(document.getElementById('mwColloc'), w);
+    const exText = document.getElementById('mwExText');
+    if (exText && w) exText.textContent = w.example || '';
+    const exZh = document.getElementById('mwExZh');
+    if (exZh && w) exZh.textContent = w.example_zh || '';
     const hearBtn = document.getElementById('mwHear');
     if (hearBtn) hearBtn.onclick = () => hear(w, 'en');
     const rev = document.getElementById('mwReveal');

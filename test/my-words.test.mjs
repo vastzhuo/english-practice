@@ -172,7 +172,8 @@ test('My Words tab, scripts and audio workflow are wired into the static site', 
   assert.match(ui, /playTok/);
   assert.match(ui, /hearTok/);
   assert.match(ui, /stopSilentIfIdle/);
-  assert.match(ui, /collocationHtml/);
+  assert.match(ui, /fillCollocations/);
+  assert.match(ui, /textContent/);
   assert.match(ui, /example_zh/);
   assert.equal(ui.includes('concatPlaylist'), false);
   assert.equal(ui.includes('dvSay'), false);
