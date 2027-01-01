@@ -35,8 +35,21 @@
     const zh = String(raw.zh || '').trim();
     const added = /^\d{4}-\d{2}-\d{2}$/.test(raw.added) ? raw.added : (fallbackDate || todayKey());
     const example = String(raw.example || '').trim();
+    const exampleZh = String(raw.example_zh || '').trim();
+    const collocations = [];
+    if (Array.isArray(raw.collocations)) {
+      raw.collocations.forEach(item => {
+        if (!item || typeof item !== 'object') return;
+        if (typeof item.en !== 'string' || typeof item.zh !== 'string') return;
+        const en = item.en.trim();
+        const gloss = item.zh.trim();
+        if (en && gloss) collocations.push({ en, zh: gloss });
+      });
+    }
     const out = { word, pos, zh, added };
     if (example) out.example = example;
+    if (exampleZh) out.example_zh = exampleZh;
+    if (collocations.length) out.collocations = collocations;
     out.id = slug(word);
     return out;
   }
@@ -96,6 +109,8 @@
         if (!cur.zh && item.zh) cur.zh = item.zh;
         if (!cur.pos && item.pos) cur.pos = item.pos;
         if (!cur.example && item.example) cur.example = item.example;
+        if (!cur.example_zh && item.example_zh) cur.example_zh = item.example_zh;
+        if ((!cur.collocations || !cur.collocations.length) && item.collocations) cur.collocations = item.collocations;
       }
     });
     return [...map.values()];

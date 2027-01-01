@@ -221,6 +221,11 @@ textarea.study-box{min-height:140px}
 .mw-box{width:100%;min-height:120px;padding:12px;border:2px solid #e0e7ff;border-radius:12px;font:inherit;font-size:1rem}
 .mw-list{display:grid;gap:8px;margin-top:10px}
 .mw-row{background:#f8fafc;border-radius:10px;padding:8px 10px}
+.mw-colloc{margin:8px 0;line-height:1.45}
+.mw-colloc small{display:block;color:#3730a3;font-weight:700;margin-bottom:2px}
+.mw-colloc-zh,.mw-ex-zh{color:#475569}
+.mw-ex-zh{margin-top:4px}
+.mw-card .ex,.mw-row .ex,.mw-colloc{overflow-wrap:anywhere}
 .mw-add summary,.card summary{cursor:pointer;font-weight:700}
 #mwPlayer,#mwDrivePlayer{display:none}
 #mwDriveOverlay{position:fixed;inset:0;z-index:95;background:#05070a;color:#fff;display:flex;flex-direction:column;box-sizing:border-box;padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}

@@ -191,6 +191,8 @@
     const rows = MW.words.map(w => {
       const row = { word: w.word, pos: w.pos || '', zh: w.zh || '', added: w.added };
       if (w.example) row.example = w.example;
+      if (w.example_zh) row.example_zh = w.example_zh;
+      if (w.collocations && w.collocations.length) row.collocations = w.collocations;
       return row;
     });
     download('my-words-export.json', JSON.stringify(rows, null, 2) + '\n');
@@ -223,6 +225,63 @@
     if (note) note.textContent = n ? ('已加入 ' + n + ' 个词。开车朗读要等这些词写进 data/my-words.json 并生成音频。') : '这些词已经在列表里了。';
   }
 
+  function fillCollocations(host, w) {
+    const rows = (w && w.collocations) || [];
+    if (!host || !rows.length) return;
+    const box = document.createElement('div');
+    box.className = 'mw-colloc';
+    const label = document.createElement('small');
+    label.textContent = '搭配';
+    box.appendChild(label);
+    rows.forEach(item => {
+      const line = document.createElement('div');
+      const en = document.createElement('span');
+      en.lang = 'en';
+      en.textContent = item.en || '';
+      const zh = document.createElement('span');
+      zh.className = 'mw-colloc-zh';
+      zh.textContent = item.zh || '';
+      line.appendChild(en);
+      line.appendChild(document.createTextNode(' '));
+      line.appendChild(zh);
+      box.appendChild(line);
+    });
+    host.appendChild(box);
+  }
+
+  function fillWordList(host) {
+    if (!host) return;
+    MW.words.forEach(item => {
+      const row = document.createElement('div');
+      row.className = 'mw-row';
+      const word = document.createElement('b');
+      word.textContent = item.word || '';
+      const pos = document.createElement('small');
+      pos.textContent = item.pos || '';
+      const zh = document.createElement('div');
+      zh.textContent = item.zh || '';
+      row.appendChild(word);
+      row.appendChild(document.createTextNode(' '));
+      row.appendChild(pos);
+      row.appendChild(zh);
+      fillCollocations(row, item);
+      if (item.example) {
+        const ex = document.createElement('div');
+        ex.className = 'ex';
+        ex.lang = 'en';
+        ex.textContent = item.example;
+        row.appendChild(ex);
+      }
+      if (item.example_zh) {
+        const exZh = document.createElement('div');
+        exZh.className = 'mw-ex-zh';
+        exZh.textContent = item.example_zh;
+        row.appendChild(exZh);
+      }
+      host.appendChild(row);
+    });
+  }
+
   function current() { return MW.queue[MW.i]; }
 
   function mark(know) {
@@ -248,32 +307,31 @@
     const w = current();
     const done = !w;
     const reviewed = MW.state.reviewed[TK] || 0;
-    let card = '';
-    if (done) {
-      card = `<div class="card mw-card"><b>今天的生词复习完成</b><p class="mw-note">共 ${total} 个词 · 今日已标记 ${reviewed} 次。到期的词明天还会再来。</p>
-        <button class="btn" id="mwAgain">再练一遍到期词</button></div>`;
-    } else {
-      card = `<div class="card mw-card">
-        <small>${MW.i + 1} / ${MW.queue.length} · 今日新词和到期词</small>
-        <div class="word mw-word">${esc(w.word)} <button class="spk" id="mwHear" type="button" aria-label="播放读音">🔊</button></div>
-        ${w.pos ? `<div class="mw-pos">${esc(w.pos)}</div>` : ''}
-        ${MW.revealed ? `<div class="mean">${esc(w.zh || '（还没有中文）')}</div>
-          ${w.example ? `<div class="ex" lang="en">${esc(w.example)} <button class="spk" id="mwHearEx" type="button">🔊</button></div>` : ''}
-          <button class="btn alt" id="mwHearZh" type="button">🔊 中文</button>`
-        : `<button class="btn alt" id="mwReveal" type="button">显示中文和例句</button>`}
+    el.innerHTML = `<div class="card">
+        <b>我的生词</b>
+        <p class="mw-note">每天手写的新词。先看英文，点喇叭听读音，再显示中文。开车请用下面的开车模式，锁屏也能继续播。</p>
+        <div class="stats"><div class="stat"><b id="mwLeft"></b>今日待复习</div><div class="stat"><b id="mwTotal"></b>词库总数</div></div>
+        <button class="btn study-go" id="mwDriveOpen" type="button">🚗 开车复习</button>
+      </div>
+      <div class="card mw-card" id="mwDone" hidden><b>今天的生词复习完成</b><p class="mw-note" id="mwDoneNote"></p>
+        <button class="btn" id="mwAgain">再练一遍到期词</button></div>
+      <div class="card mw-card" id="mwActive" hidden>
+        <small id="mwProgress"></small>
+        <div class="word mw-word"><span id="mwWordText"></span> <button class="spk" id="mwHear" type="button" aria-label="播放读音">🔊</button></div>
+        <div class="mw-pos" id="mwPos"></div>
+        <div id="mwRevealBox" hidden>
+          <div class="mean" id="mwMean"></div>
+          <div id="mwColloc"></div>
+          <div class="ex" lang="en" id="mwExBox" hidden><span id="mwExText"></span> <button class="spk" id="mwHearEx" type="button">🔊</button><div class="mw-ex-zh" id="mwExZh"></div></div>
+          <button class="btn alt" id="mwHearZh" type="button">🔊 中文</button>
+        </div>
+        <button class="btn alt" id="mwReveal" type="button">显示中文、搭配和例句</button>
         <div class="mw-rate">
           <button class="btn mw-know" id="mwKnow" type="button">认识</button>
           <button class="btn alt mw-dont" id="mwDont" type="button">不认识</button>
         </div>
-      </div>`;
-    }
-    el.innerHTML = `<div class="card">
-        <b>我的生词</b>
-        <p class="mw-note">每天手写的新词。先看英文，点喇叭听读音，再显示中文。开车请用下面的开车模式，锁屏也能继续播。</p>
-        <div class="stats"><div class="stat"><b>${left}</b>今日待复习</div><div class="stat"><b>${total}</b>词库总数</div></div>
-        <button class="btn study-go" id="mwDriveOpen" type="button">🚗 开车复习</button>
-      </div>` + card +
-      `<details class="card mw-add"><summary>在手机上添加生词</summary>
+      </div>
+      <details class="card mw-add"><summary>在手机上添加生词</summary>
         <p class="mw-note">每行一个，格式：<code>word adj. 中文</code>。保存在这台手机里。长期保存请导出，或把词补进仓库的 <code>data/my-words.json</code>。</p>
         <textarea id="mwPaste" class="mw-box" rows="5" placeholder="strict adj. 严格的&#10;I don't wish to 我不想…"></textarea>
         <button class="btn" id="mwAdd" type="button">加入列表</button>
@@ -281,9 +339,38 @@
         <button class="btn alt" id="mwExportLocal" type="button">导出手机新增的词</button>
         <button class="btn alt" id="mwExportAll" type="button">导出全部词（JSON）</button>
       </details>
-      <details class="card"><summary>全部生词（${total}）</summary>
-        <div class="mw-list">${MW.words.map(item => `<div class="mw-row"><b>${esc(item.word)}</b> <small>${esc(item.pos || '')}</small><div>${esc(item.zh || '')}</div></div>`).join('')}</div>
+      <details class="card" id="mwAllWords"><summary id="mwAllSummary"></summary>
+        <div class="mw-list" id="mwList"></div>
       </details>`;
+    document.getElementById('mwLeft').textContent = String(left);
+    document.getElementById('mwTotal').textContent = String(total);
+    document.getElementById('mwAllSummary').textContent = '全部生词（' + total + '）';
+    document.getElementById('mwDone').hidden = !done;
+    document.getElementById('mwActive').hidden = done;
+    if (done) {
+      document.getElementById('mwDoneNote').textContent = '共 ' + total + ' 个词 · 今日已标记 ' + reviewed + ' 次。到期的词明天还会再来。';
+    } else {
+      document.getElementById('mwProgress').textContent = (MW.i + 1) + ' / ' + MW.queue.length + ' · 今日新词和到期词';
+      document.getElementById('mwRevealBox').hidden = !MW.revealed;
+      document.getElementById('mwReveal').hidden = MW.revealed;
+      document.getElementById('mwExBox').hidden = !w.example;
+    }
+    const allWords = document.getElementById('mwAllWords');
+    if (allWords) allWords.ontoggle = () => {
+      const list = document.getElementById('mwList');
+      if (allWords.open && list && !list.childNodes.length) fillWordList(list);
+    };
+    const wordText = document.getElementById('mwWordText');
+    if (wordText && w) wordText.textContent = w.word || '';
+    const posEl = document.getElementById('mwPos');
+    if (posEl && w) posEl.textContent = w.pos || '';
+    const mean = document.getElementById('mwMean');
+    if (mean && w) mean.textContent = w.zh || '（还没有中文）';
+    fillCollocations(document.getElementById('mwColloc'), w);
+    const exText = document.getElementById('mwExText');
+    if (exText && w) exText.textContent = w.example || '';
+    const exZh = document.getElementById('mwExZh');
+    if (exZh && w) exZh.textContent = w.example_zh || '';
     const hearBtn = document.getElementById('mwHear');
     if (hearBtn) hearBtn.onclick = () => hear(w, 'en');
     const rev = document.getElementById('mwReveal');
