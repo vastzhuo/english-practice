@@ -191,6 +191,8 @@
     const rows = MW.words.map(w => {
       const row = { word: w.word, pos: w.pos || '', zh: w.zh || '', added: w.added };
       if (w.example) row.example = w.example;
+      if (w.example_zh) row.example_zh = w.example_zh;
+      if (w.collocations && w.collocations.length) row.collocations = w.collocations;
       return row;
     });
     download('my-words-export.json', JSON.stringify(rows, null, 2) + '\n');
@@ -221,6 +223,12 @@
     myWords();
     const note = document.getElementById('mwAddNote');
     if (note) note.textContent = n ? ('已加入 ' + n + ' 个词。开车朗读要等这些词写进 data/my-words.json 并生成音频。') : '这些词已经在列表里了。';
+  }
+
+  function collocationHtml(w) {
+    const rows = (w && w.collocations) || [];
+    if (!rows.length) return '';
+    return `<div class="mw-colloc"><small>搭配</small>${rows.map(item => `<div><span lang="en">${esc(item.en)}</span> <span class="mw-colloc-zh">${esc(item.zh)}</span></div>`).join('')}</div>`;
   }
 
   function current() { return MW.queue[MW.i]; }
@@ -258,9 +266,10 @@
         <div class="word mw-word">${esc(w.word)} <button class="spk" id="mwHear" type="button" aria-label="播放读音">🔊</button></div>
         ${w.pos ? `<div class="mw-pos">${esc(w.pos)}</div>` : ''}
         ${MW.revealed ? `<div class="mean">${esc(w.zh || '（还没有中文）')}</div>
-          ${w.example ? `<div class="ex" lang="en">${esc(w.example)} <button class="spk" id="mwHearEx" type="button">🔊</button></div>` : ''}
+          ${collocationHtml(w)}
+          ${w.example ? `<div class="ex" lang="en">${esc(w.example)} <button class="spk" id="mwHearEx" type="button">🔊</button>${w.example_zh ? `<div class="mw-ex-zh">${esc(w.example_zh)}</div>` : ''}</div>` : ''}
           <button class="btn alt" id="mwHearZh" type="button">🔊 中文</button>`
-        : `<button class="btn alt" id="mwReveal" type="button">显示中文和例句</button>`}
+        : `<button class="btn alt" id="mwReveal" type="button">显示中文、搭配和例句</button>`}
         <div class="mw-rate">
           <button class="btn mw-know" id="mwKnow" type="button">认识</button>
           <button class="btn alt mw-dont" id="mwDont" type="button">不认识</button>
@@ -282,7 +291,7 @@
         <button class="btn alt" id="mwExportAll" type="button">导出全部词（JSON）</button>
       </details>
       <details class="card"><summary>全部生词（${total}）</summary>
-        <div class="mw-list">${MW.words.map(item => `<div class="mw-row"><b>${esc(item.word)}</b> <small>${esc(item.pos || '')}</small><div>${esc(item.zh || '')}</div></div>`).join('')}</div>
+        <div class="mw-list">${MW.words.map(item => `<div class="mw-row"><b>${esc(item.word)}</b> <small>${esc(item.pos || '')}</small><div>${esc(item.zh || '')}</div>${collocationHtml(item)}${item.example ? `<div class="ex" lang="en">${esc(item.example)}</div>` : ''}${item.example_zh ? `<div class="mw-ex-zh">${esc(item.example_zh)}</div>` : ''}</div>`).join('')}</div>
       </details>`;
     const hearBtn = document.getElementById('mwHear');
     if (hearBtn) hearBtn.onclick = () => hear(w, 'en');

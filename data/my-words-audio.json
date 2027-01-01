@@ -216,7 +216,7 @@
       "zh": "audio/my-words/what-was-she-to-you-zh.mp3",
       "zh_s": 2.472,
       "ex": "audio/my-words/what-was-she-to-you-ex.mp3",
-      "ex_s": 4.248
+      "ex_s": 3.6
     },
     "periodic": {
       "en": "audio/my-words/periodic-en.mp3",
@@ -352,7 +352,7 @@
       "zh": "audio/my-words/theres-still-time-zh.mp3",
       "zh_s": 1.92,
       "ex": "audio/my-words/theres-still-time-ex.mp3",
-      "ex_s": 3.96
+      "ex_s": 3.432
     },
     "bicker": {
       "en": "audio/my-words/bicker-en.mp3",
@@ -736,7 +736,7 @@
       "zh": "audio/my-words/more-beef-zh.mp3",
       "zh_s": 1.92,
       "ex": "audio/my-words/more-beef-ex.mp3",
-      "ex_s": 4.008
+      "ex_s": 3.168
     },
     "are-you-still-beefing-about-that": {
       "en": "audio/my-words/are-you-still-beefing-about-that-en.mp3",
@@ -1104,7 +1104,7 @@
       "zh": "audio/my-words/fancy-meeting-you-here-zh.mp3",
       "zh_s": 2.688,
       "ex": "audio/my-words/fancy-meeting-you-here-ex.mp3",
-      "ex_s": 4.656
+      "ex_s": 3.864
     },
     "fancy-that": {
       "en": "audio/my-words/fancy-that-en.mp3",
@@ -1112,7 +1112,7 @@
       "zh": "audio/my-words/fancy-that-zh.mp3",
       "zh_s": 1.92,
       "ex": "audio/my-words/fancy-that-ex.mp3",
-      "ex_s": 3.864
+      "ex_s": 3.144
     },
     "a-passing-fancy": {
       "en": "audio/my-words/a-passing-fancy-en.mp3",
@@ -2000,7 +2000,7 @@
       "zh": "audio/my-words/whats-the-score-zh.mp3",
       "zh_s": 3.792,
       "ex": "audio/my-words/whats-the-score-ex.mp3",
-      "ex_s": 4.368
+      "ex_s": 3.744
     },
     "score": {
       "en": "audio/my-words/score-en.mp3",
@@ -4304,7 +4304,7 @@
       "zh": "audio/my-words/it-depends-zh.mp3",
       "zh_s": 1.92,
       "ex": "audio/my-words/it-depends-ex.mp3",
-      "ex_s": 3.48
+      "ex_s": 2.376
     },
     "foodie": {
       "en": "audio/my-words/foodie-en.mp3",
@@ -4456,7 +4456,7 @@
       "zh": "audio/my-words/its-not-my-kind-of-thing-zh.mp3",
       "zh_s": 2.352,
       "ex": "audio/my-words/its-not-my-kind-of-thing-ex.mp3",
-      "ex_s": 4.368
+      "ex_s": 3.24
     },
     "24-7": {
       "en": "audio/my-words/24-7-en.mp3",
@@ -4848,7 +4848,7 @@
       "zh": "audio/my-words/photogenic-zh.mp3",
       "zh_s": 1.92,
       "ex": "audio/my-words/photogenic-ex.mp3",
-      "ex_s": 3.096
+      "ex_s": 4.464
     },
     "reading": {
       "en": "audio/my-words/reading-en.mp3",

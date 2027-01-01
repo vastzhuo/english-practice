@@ -34,6 +34,14 @@ test('my-words.json is a simple append-only list of the handwritten batches', ()
     assert.match(row.added, /^\d{4}-\d{2}-\d{2}$/);
     assert.ok(row.added === '2026-12-30' || row.added === '2026-12-31' || row.added === '2027-01-02', row.word);
     if (row.example) assert.equal(typeof row.example, 'string');
+    assert.equal(typeof row.example_zh, 'string');
+    assert.ok(row.example_zh.trim(), row.word + ' needs an example translation');
+    assert.ok(Array.isArray(row.collocations), row.word + ' needs collocations');
+    const phraseEntry = /\s/.test(row.word) || row.pos === 'phrase' || /[.?!]$/.test(row.word);
+    assert.ok(row.collocations.length >= (phraseEntry ? 1 : 2) && row.collocations.length <= 3, row.word + ' collocation count');
+    row.collocations.forEach(item => {
+      assert.ok(item && String(item.en || '').trim() && String(item.zh || '').trim(), row.word + ' collocation');
+    });
     const id = MyWords.slug(row.word);
     assert.equal(ids.has(id), false, 'duplicate slug ' + id);
     ids.add(id);
@@ -43,7 +51,9 @@ test('my-words.json is a simple append-only list of the handwritten batches', ()
   assert.equal(bank.filter(row => row.added === '2027-01-02').length, 39);
   const delay = bank.find(row => row.word === 'delay');
   assert.equal(delay.zh, '推迟，延迟');
-  assert.equal(delay.example, 'delay gratification');
+  assert.match(delay.example, /[.!?]$/);
+  assert.ok(delay.example_zh);
+  assert.ok(Array.isArray(delay.collocations) && delay.collocations.length >= 2);
   assert.equal(delay.added, '2027-01-02');
   assert.equal(bank.some(row => row.word === 'barley'), false);
   assert.equal(bank.find(row => row.word === 'chamber').zh, '房间，议事厅；洞穴，枪膛');
@@ -162,6 +172,8 @@ test('My Words tab, scripts and audio workflow are wired into the static site', 
   assert.match(ui, /playTok/);
   assert.match(ui, /hearTok/);
   assert.match(ui, /stopSilentIfIdle/);
+  assert.match(ui, /collocationHtml/);
+  assert.match(ui, /example_zh/);
   assert.equal(ui.includes('concatPlaylist'), false);
   assert.equal(ui.includes('dvSay'), false);
   const workflow = fs.readFileSync(path.join(root, '.github/workflows/my-words-audio.yml'), 'utf8');
