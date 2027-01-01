@@ -123,7 +123,7 @@ dynamically, so bumping the version does not require editing tests.
 Keep this file a plain JSON array. Append new objects; do not rename fields:
 
 ```json
-{"word": "strict", "pos": "adj.", "zh": "严格的", "added": "2026-12-30", "example": "Our teacher is strict but fair."}
+{"word": "strict", "pos": "adj.", "zh": "严格的", "added": "2026-12-30", "example": "Our teacher is strict but fair.", "example_zh": "我们的老师严格但公正。", "collocations": [{"en": "strict rules", "zh": "严格的规定"}, {"en": "strict with", "zh": "对…严格"}]}
 ```
 
 - `word` — the English headword or phrase (required)
@@ -131,6 +131,8 @@ Keep this file a plain JSON array. Append new objects; do not rename fields:
 - `zh` — Chinese meaning, or empty
 - `added` — `YYYY-MM-DD`
 - `example` — optional short English sentence
+- `example_zh` — Chinese translation of `example`
+- `collocations` — 2–3 common pairs for a word, or fewer for a phrase; each item is `{"en":"...","zh":"..."}`
 
 The usual way to add a day's list is to commit new rows to this file. On the
 phone, **📝 生词 → 在手机上添加生词** accepts one line per word, for example

@@ -40,7 +40,9 @@ test('my-words.json is a simple append-only list of the handwritten batches', ()
     const phraseEntry = /\s/.test(row.word) || row.pos === 'phrase' || /[.?!]$/.test(row.word);
     assert.ok(row.collocations.length >= (phraseEntry ? 1 : 2) && row.collocations.length <= 3, row.word + ' collocation count');
     row.collocations.forEach(item => {
-      assert.ok(item && String(item.en || '').trim() && String(item.zh || '').trim(), row.word + ' collocation');
+      assert.equal(typeof item.en, 'string', row.word + ' collocation en');
+      assert.equal(typeof item.zh, 'string', row.word + ' collocation zh');
+      assert.ok(item.en.trim() && item.zh.trim(), row.word + ' collocation');
     });
     const id = MyWords.slug(row.word);
     assert.equal(ids.has(id), false, 'duplicate slug ' + id);

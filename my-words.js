@@ -40,8 +40,9 @@
     if (Array.isArray(raw.collocations)) {
       raw.collocations.forEach(item => {
         if (!item || typeof item !== 'object') return;
-        const en = String(item.en || '').trim();
-        const gloss = String(item.zh || '').trim();
+        if (typeof item.en !== 'string' || typeof item.zh !== 'string') return;
+        const en = item.en.trim();
+        const gloss = item.zh.trim();
         if (en && gloss) collocations.push({ en, zh: gloss });
       });
     }

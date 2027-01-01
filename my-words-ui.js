@@ -341,10 +341,14 @@
         <button class="btn alt" id="mwExportLocal" type="button">导出手机新增的词</button>
         <button class="btn alt" id="mwExportAll" type="button">导出全部词（JSON）</button>
       </details>
-      <details class="card"><summary>全部生词（${total}）</summary>
+      <details class="card" id="mwAllWords"><summary>全部生词（${total}）</summary>
         <div class="mw-list" id="mwList"></div>
       </details>`;
-    fillWordList(document.getElementById('mwList'));
+    const allWords = document.getElementById('mwAllWords');
+    if (allWords) allWords.ontoggle = () => {
+      const list = document.getElementById('mwList');
+      if (allWords.open && list && !list.childNodes.length) fillWordList(list);
+    };
     const wordText = document.getElementById('mwWordText');
     if (wordText && w) wordText.textContent = w.word || '';
     const posEl = document.getElementById('mwPos');
